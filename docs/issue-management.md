@@ -1,6 +1,6 @@
 # Managing AIP work on GitHub
 
-Use one owner project named **Alpine India Project · Community work**. Keep the private intake in email. Only cleared summaries enter GitHub. GitHub Issues track accepted work and Actions checks changes. Consider Discussions later for moderated public topics if someone can maintain them. Keep Jira records intact.
+Use one owner project named **Alpine India Project · Community work**. Keep the private intake in email. Only cleared summaries enter GitHub. GitHub Issues track accepted work and Actions checks changes. [Discussions](https://github.com/alpineindiaprojectADMIN/Alpine-India-Project/discussions) is enabled for public topics. Never post private intake there. Keep Jira records intact.
 
 ## Board
 
@@ -20,7 +20,7 @@ npm run templates -- --check
 node tests/management.mjs
 ```
 
-Template writes affect local YAML only. Edit the definitions before regeneration. Existing security reporting links stay in config.yml. Public forms cannot enforce moderation, so use them only for already cleared material. The site links to email for new ideas. Check the [30 proposal records](backlog.json) against all GitHub issues, including closed items, before opening anything. Search synonyms, compare outcomes and record duplicates on the existing ticket only with approval. The initial check found no non-PR issues. Several proposals already have a first implementation in this branch.
+Template writes affect local YAML only. Edit the definitions before regeneration. Existing security reporting links stay in config.yml. Public forms cannot enforce moderation, so use them only for already cleared material. The site links to email for new ideas. Check the [30 proposal records](backlog.json) against all GitHub issues, including closed items, before opening anything. Search synonyms, compare outcomes and record duplicates on the existing ticket only with approval. The original 30 drafts are now tracked as issues 9 through 38. Do not recreate them. New work on existing site features is scoped as follow-up improvements.
 
 ## Only after separate approval
 
@@ -30,4 +30,4 @@ Review the script on a trusted checkout. Use a temporary scoped GH_TOKEN from a 
 - `npm run setup:community -- --apply-project` checks the authenticated owner, creates the project if missing and adds a single-select field if needed. A conflicting board, field or truncated result requires review. Existing options are never silently replaced.
 - In GitHub, check access, associate the repository, create a Board view grouped by AIP stage and save useful filters. These UI and permission steps are intentionally separate. The script does not publish issues, change visibility, add members or migrate Jira.
 
-Only offline dry runs and mocked API behaviour are part of this release. Confirm actual API support and permissions before any live setup. See [GitHub Projects API](https://docs.github.com/en/issues/planning-and-tracking-with-projects/automating-your-project/using-the-api-to-manage-projects).
+The 43 configured labels and three milestones already exist. Check current permissions and existing project fields before any further live setup. See [GitHub Projects API](https://docs.github.com/en/issues/planning-and-tracking-with-projects/automating-your-project/using-the-api-to-manage-projects).
