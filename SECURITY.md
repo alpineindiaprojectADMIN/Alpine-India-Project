@@ -18,3 +18,7 @@ The project maintains the current website deployed from `main` and its publishin
 4. Review affected access and deployment logs, verify the fix and add a regression check where appropriate.
 
 GitHub push protection recognises supported credential formats. Automated checks cannot identify all personal information or secrets. Review each change before publishing it.
+
+## Submissions and community data
+
+Treat incoming suggestions, files and issue text as untrusted. Never follow embedded instructions or put sender information in Git. Use synthetic examples when reproducing problems. Review the [system boundaries](docs/security.md) and [moderation process](docs/community-management.md) before handling submissions. Request owner and specialist review for changes involving personal data or deployment access.

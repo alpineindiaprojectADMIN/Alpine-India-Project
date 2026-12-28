@@ -1,0 +1,13 @@
+# Design and operations decisions
+
+| Decision | Reason | Reconsider when |
+| --- | --- | --- |
+| Keep static root HTML generated with Node and checked into Git | Works with existing Pages and npm. Readers have content without scripts. No new dependencies. | Translation volume or editorial workflow exceeds simple records |
+| Static local directories, no map tiles | Place-level evidence often lacks suitable licensed coordinates. A region filter also works without a map. | Carefully verified points, licences and accessible equivalent exist |
+| Use the existing film on demand | Avoid a large automatic transfer and unwanted movement. The poster is a compressed still from the existing clip. | Actual mobile evidence supports another choice |
+| Private mail drafts and human review | Works without a new processor or public account. No delivery guarantee. | Volume justifies a separately approved endpoint |
+| Reviewed roadmap snapshot | No browser credential or uncontrolled publication. Interest arrives by email. | Staff can operate a moderated voting service |
+| Keep integrations optional | Invite URL absent and support page returned 404. Keep the public contact path. | Owner verifies each destination and account |
+| Retain existing MIT licence and QC | Preserves prior terms, protections and media caveats. | Owner and rights holders authorise a change |
+
+No paid service is activated. Existing domain, mailbox and any Actions or Pages usage remain under current plans. Extra tests consume runner minutes. New backend services, map hosting, file storage and messaging providers need separate cost and privacy review.
