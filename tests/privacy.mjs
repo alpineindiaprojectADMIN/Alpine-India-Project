@@ -30,6 +30,12 @@ export function checkText(text) {
   return privatePatterns.find(([, pattern]) => pattern.test(text))?.[0];
 }
 
+// Dependabot includes this public support address in its standard Git trailer.
+// Keep the exception out of file scans and all other message text.
+export function checkCommitMessage(message) {
+  return checkText(message.replace(/^Signed-off-by: dependabot\[bot\] <support@github\.com>$/gm, ""));
+}
+
 export function checkMedia(bytes) {
   const [tags] = JSON.parse(execFileSync("perl", [exiftool, "-config", "", "-j", "-a", "-G1", "-"], {
     input: bytes, stdio: ["pipe", "pipe", "pipe"], maxBuffer: 8 * 1024 * 1024,
@@ -108,7 +114,7 @@ export function scan() {
     } else if (result === "reject") {
       record("use GitHub no-reply commit email");
     }
-    record(checkText(message));
+    record(checkCommitMessage(message));
   }
 
   // Check each new version once, including files deleted before the PR's final commit.

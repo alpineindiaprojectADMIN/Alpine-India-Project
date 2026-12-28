@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { checkName, checkText, isNoReply, checkIdentity } from "./privacy.mjs";
+import { checkCommitMessage, checkName, checkText, isNoReply, checkIdentity } from "./privacy.mjs";
 
 for (const path of ["config/.env.local", ".aws/credentials", "keys/id_ed25519", "cert.p12", "dump.sql"]) {
   assert.equal(checkName(path), "private filename");
@@ -28,3 +28,13 @@ assert.equal(checkIdentity(privateAddress, "noreply@github.com", knownAuthors), 
 assert.equal(checkIdentity(privateAddress, "noreply@github.com", new Set()), "reject");
 assert.equal(checkIdentity(privateAddress, privateAddress, knownAuthors), "reject");
 assert.equal(checkIdentity("example@users.noreply.github.com", "noreply@github.com"), "accept");
+
+const support = ["support", "github.com"].join("@");
+const signoff = "Signed-off-by: dependabot[bot] <" + support + ">";
+assert.equal(checkCommitMessage("Bump package\n\n" + signoff + "\n"), undefined);
+assert.equal(checkText(signoff), "unapproved email");
+assert.equal(checkCommitMessage(support), "unapproved email");
+assert.equal(checkCommitMessage(signoff.replace("dependabot[bot]", "someone")), "unapproved email");
+assert.equal(checkCommitMessage(signoff.replace(support, privateAddress)), "unapproved email");
+assert.equal(checkCommitMessage(privateAddress + "\n" + signoff), "unapproved email");
+assert.equal(checkCommitMessage(signoff + "\n" + privateAddress), "unapproved email");
