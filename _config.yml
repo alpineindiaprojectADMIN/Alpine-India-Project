@@ -1,0 +1,15 @@
+# Keep development tools and community documents out of the GitHub Pages build.
+exclude:
+  - node_modules
+  - tests
+  - test-results
+  - playwright-report
+  - package.json
+  - package-lock.json
+  - eslint.config.mjs
+  - playwright.config.mjs
+  - CONTRIBUTING.md
+  - CODE_OF_CONDUCT.md
+  - SECURITY.md
+  - README.md
+  - docs

@@ -1,56 +1,45 @@
 # Alpine India Project
 
-[Visit the website](https://alpineindiaproject.com/) · [Architecture and email routing](docs/architecture.md) · [Deployment history](https://github.com/alpineindiaprojectADMIN/Alpine-India-Project/deployments)
+[Website](https://alpineindiaproject.com/) · [Contribute](CONTRIBUTING.md) · [Report an issue](https://github.com/alpineindiaprojectADMIN/Alpine-India-Project/issues/new/choose) · [Security](SECURITY.md)
 
-Alpine India Project (AIP) promotes winter sports in India by highlighting athletes, mountain communities and opportunities to support them. This repository contains the public website.
-
-The site is a single HTML page with responsive CSS and a small JavaScript menu. **GitHub Pages publishes the website from `main`**. GoDaddy manages the domain and DNS, and AWS handles project email.
-
-## How a change goes live
-
-```mermaid
-flowchart TD
-    edit["Edit a page, style or asset"] --> preview["Preview locally on desktop and mobile"]
-    preview --> check{"Do the checks pass?"}
-    check -->|No| edit
-    check -->|Yes| commit["Commit the changes"]
-    commit --> main["Push or merge into main"]
-    main --> pages["GitHub Pages builds and deploys"]
-    pages --> live["Verify alpineindiaproject.com"]
-```
+Alpine India Project brings attention to Indian winter athletes and mountain communities. This repository contains the public website, including the project’s mission, its priorities for the season and ways to get involved.
 
 ## Preview locally
 
-From the repository root, start a local server with Python 3.
+The website is a single HTML page with CSS and JavaScript. To preview it, run this command from the repository root with Python 3 installed.
 
 ```sh
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-Open [the local site](http://127.0.0.1:8000/) and refresh after editing. Press **Ctrl+C** to stop the server. There is no build step or package installation.
+Open [localhost on port 8000](http://127.0.0.1:8000/). Refresh after making changes and press **Ctrl+C** to stop the server. The preview needs no build step, credentials or cloud account.
 
-## Where to make changes
+## Make a contribution
 
-| To change | Edit |
+A useful first contribution can be a correction to a story, a reproducible mobile layout issue or an improvement to keyboard navigation. Check [open issues](https://github.com/alpineindiaprojectADMIN/Alpine-India-Project/issues) before starting work. For a larger change, describe the problem and your proposed approach first.
+
+```mermaid
+flowchart LR
+    A["Fork and edit"] --> B["Open a pull request"]
+    B --> C["Checks and review"]
+    C --> D["Publish on merge"]
+```
+
+Anyone can submit a pull request from a fork. The [contributor guide](CONTRIBUTING.md) covers setup and testing. A repository administrator reviews the change and merges it after the required checks pass.
+
+## Find your way around
+
+| Task | Start here |
 | --- | --- |
-| Page title, search description, Mission, Focus, Stories or Connect links | [index.html](index.html) |
-| Colours, spacing, typography, animations and mobile layout | [css/style.css](css/style.css) |
-| Mobile menu behaviour and accessibility state | [js/main.js](js/main.js) |
-| Hero video and poster | [hero-video.mp4](assets/videos/hero-video.mp4) and [hero-alpine.png](assets/images/hero-alpine.png) |
-| Focus card photos and site logo | [assets/images](assets/images) and [assets/logos](assets/logos) |
-| Website domain | [CNAME](CNAME) and the [domain settings](docs/architecture.md#website-and-dns) |
+| Edit copy, navigation, metadata or external links | [index.html](index.html) |
+| Adjust typography, spacing or breakpoints | [css/style.css](css/style.css) |
+| Change mobile navigation or motion behaviour | [js/main.js](js/main.js) |
+| Update photos, the logo or the hero video | [assets](assets) and [media guidelines](CONTRIBUTING.md#content-and-media) |
+| Understand the domain, hosting and email | [Architecture](docs/architecture.md) |
+| Review a change, diagnose a check or roll back a release | [Maintainer guide](docs/development-workflow.md) |
 
-When replacing media, keep the filename and letter case or update the matching path in `index.html`. Update image descriptions when the subject changes.
+## Community and licence
 
-## Before publishing
+Follow the [code of conduct](CODE_OF_CONDUCT.md). Report security concerns [privately](SECURITY.md).
 
-- Check the hero video and its poster, the logo and the two Focus images.
-- Follow the scroll arrow and each navigation link. At 780 px wide or narrower, open the menu and confirm it closes after selecting a section.
-- Check that the donation and social links open the intended pages. The Email link should open a draft addressed to `contactus@alpineindiaproject.com`.
-- Review the diff and stage only the intended files. Keep credentials and private account information out of this public repository.
-
-After the change reaches `main`, check the [Pages deployment](https://github.com/alpineindiaprojectADMIN/Alpine-India-Project/actions) for your commit and verify the live page. See [troubleshooting and rollback](docs/architecture.md#troubleshooting-and-rollback) if the result differs from your preview.
-
-## License
-
-[MIT](LICENSE)
+The software and documentation are available under the [MIT licence](LICENSE). Check the rights and attribution requirements for photographs, video and branding before reusing them.

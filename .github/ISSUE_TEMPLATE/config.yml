@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security or privacy concern privately
+    url: https://github.com/alpineindiaprojectADMIN/Alpine-India-Project/security/policy
+    about: Use the private reporting options. Never post credentials or personal details in an issue.
