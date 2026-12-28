@@ -29,7 +29,7 @@ Choose a short branch name that describes your change. Use `origin` for your for
 
 ## Preview and test
 
-[Preview the website](README.md#preview-locally) with Python 3. To run the full checks, use macOS, Linux or Windows with WSL. Install Git, Bash, Perl, Python 3, Node.js 22.19 or later in the 22.x series, npm and [Gitleaks 8.30.1](https://github.com/gitleaks/gitleaks/releases/tag/v8.30.1).
+[Preview the website](README.md#preview-locally) with Python 3. To run the full checks, use macOS, Linux or Windows with WSL. Install Git, Bash, Perl, Python 3, Node.js 22.22.2 or later in the 22.x series, npm and [Gitleaks 8.30.1](https://github.com/gitleaks/gitleaks/releases/tag/v8.30.1).
 
 ```sh
 npm ci --ignore-scripts
