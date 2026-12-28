@@ -1,0 +1,36 @@
+name: "New training institute"
+description: "Which provider, venue and courses?"
+labels: ["type:research"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Public tracking only. Send new community submissions to contactus@alpineindiaproject.com for private review first.
+        Never post original submissions, personal information or consent records.
+        Report security or privacy concerns via the [security policy](https://github.com/alpineindiaprojectADMIN/Alpine-India-Project/security/policy).
+  - type: textarea
+    id: scope
+    attributes:
+      label: "Which provider, venue and courses?"
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: "Link official programme, entry rules, fees and calendar"
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: "Acceptance criteria"
+      value: "Verify course scope and registration. No implied affiliation."
+    validations:
+      required: true
+  - type: checkboxes
+    id: permission
+    attributes:
+      label: "Publication review"
+      options:
+        - label: "This material is cleared for public discussion and contains no private information."
+          required: true

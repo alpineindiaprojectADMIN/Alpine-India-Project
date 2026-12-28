@@ -1,26 +1,36 @@
-name: Improvement or content correction
-description: Suggest a change to the website, content or documentation.
+name: "Website feature"
+description: "Which page and user task need improving?"
+labels: ["type:feature"]
 body:
   - type: markdown
     attributes:
       value: |
-        Use public sources only. Please keep personal details and permission records private.
+        Public tracking only. Send new community submissions to contactus@alpineindiaproject.com for private review first.
+        Never post original submissions, personal information or consent records.
+        Report security or privacy concerns via the [security policy](https://github.com/alpineindiaprojectADMIN/Alpine-India-Project/security/policy).
   - type: textarea
-    id: need
+    id: scope
     attributes:
-      label: What should change?
-      description: Identify the affected section and explain who would benefit.
+      label: "Which page and user task need improving?"
     validations:
       required: true
   - type: textarea
     id: proposal
     attributes:
-      label: Suggested outcome
-      description: Describe the result you would like to see.
+      label: "Describe the change, references and fallback"
     validations:
       required: true
   - type: textarea
-    id: references
+    id: acceptance
     attributes:
-      label: Supporting references
-      description: Link to a public source for a factual correction.
+      label: "Acceptance criteria"
+      value: "Works on mobile, with a keyboard and with scripts unavailable."
+    validations:
+      required: true
+  - type: checkboxes
+    id: permission
+    attributes:
+      label: "Publication review"
+      options:
+        - label: "This material is cleared for public discussion and contains no private information."
+          required: true

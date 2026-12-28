@@ -13,3 +13,6 @@ exclude:
   - SECURITY.md
   - README.md
   - docs
+  - tools
+  - content
+  - AGENTS.md
