@@ -1,0 +1,19 @@
+import assert from "node:assert/strict";
+import { checkName, checkText } from "./privacy.mjs";
+
+for (const path of ["config/.env.local", ".aws/credentials", "keys/id_ed25519", "cert.p12", "dump.sql"]) {
+  assert.equal(checkName(path), "private filename");
+}
+for (const [value, reason] of [
+  [["personal", "example.invalid"].join("@"), "unapproved email"],
+  ["1".repeat(12), "AWS account number"],
+  ["+" + "4".repeat(11), "possible international phone number"],
+  ["https://" + "user:pass" + "@host", "credential in URL"],
+  ["ghp_" + "x".repeat(36), "GitHub credential"],
+  [["-----BEGIN", "PRIVATE KEY-----"].join(" "), "private key"],
+  [["", "Users", "example", "file"].join("/"), "local user directory"],
+]) {
+  assert.equal(checkText(value), reason);
+}
+assert.equal(checkText("contactus@alpineindiaproject.com"), undefined);
+assert.equal(checkText("example@users.noreply.github.com"), undefined);

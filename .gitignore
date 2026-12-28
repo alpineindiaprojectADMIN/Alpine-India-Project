@@ -421,3 +421,22 @@ FodyWeavers.xsd
 # Local quality checks
 /test-results/
 /playwright-report/
+
+# Private configuration, credentials and local exports
+.env*
+.aws/
+.ssh/
+.npmrc
+.netrc
+*.pem
+*.key
+*.p12
+*.jks
+*.keystore
+id_rsa*
+id_ed25519*
+credentials*
+secrets.*
+*.tfstate*
+*.sqlite*
+*.sql

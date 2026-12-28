@@ -16,16 +16,28 @@ flowchart TD
 
 ## What the check covers
 
-The [workflow](../.github/workflows/quality-checks.yml) runs on pull requests targeting `main`. It also runs on pushes to the initial setup branch so GitHub can discover the check before the first merge.
+The [workflow](../.github/workflows/quality-checks.yml) runs as **AIP quality** on pull requests targeting `main` and as **AIP push audit** on pushes. Both use the same checks. Only the pull request job satisfies the required status on `main`.
 
 | Local command | Fails when |
 | --- | --- |
 | `npm run lint` | HTML, CSS or JavaScript violates the configured validation rules. |
 | `npm run check:site` | The Pages domain differs from `alpineindiaproject.com`, a linked local file is empty or missing from Git, or an internal HTML anchor is missing. |
-| `npm run check:secrets` | Secretlint recognises credential patterns in tracked files. This does not scan Git history or detect every kind of secret. |
+| `npm run check:secrets` | Secretlint recognises a credential pattern in a tracked file. |
+| `npm run check:privacy` | A privacy rule flags a tracked file, a new commit identity or message, or a file added or modified in a new commit. |
+| `npm run check:history` | Gitleaks detects a likely credential in reachable Git patches or commit messages. CI runs this separately from local `npm run qc`. |
 | `npm test` | The local server fails to start, Chromium detects tested layout or navigation failures, axe reports a tested WCAG violation, or Lighthouse mobile performance is below 70/100. |
 
 Browser tests exercise widths of 320, 390, 780, 781 and 1440 pixels. They use a local preview without Google Fonts to reduce third-party variability. Manually check typography with the live fonts, video playback, external destinations, visual changes and the meaning of the content. Automated checks cannot certify accessibility or guarantee a correct deployment.
+
+## Privacy checks
+
+GitHub push protection checks supported credential types before accepting a push. A CI scan runs after GitHub receives the commits. Review the staged diff locally to avoid publishing sensitive data in the first place.
+
+The [privacy rules](../tests/privacy.mjs) check for private configuration and database files, email addresses outside the public contact and GitHub no-reply addresses, account numbers, international phone patterns, local home directories, credential-bearing URLs and selected media metadata such as GPS and creator fields. The initial Git history is the baseline for commit identity and historical file privacy checks. The current tracked files and full Gitleaks scan have no historical cutoff.
+
+If a check fails, inspect the affected files and commits privately. Never paste a matched value into a pull request. If a credential reached GitHub, revoke or rotate it immediately and notify the maintainer privately. Deleting a file in a later commit leaves earlier versions accessible. Coordinate any [history cleanup](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository) with the owner.
+
+These checks recognise patterns. Review images, video, documents and free-form text for personal data before publishing. Avoid adding broad exclusions to make a check pass.
 
 ## GitHub enforcement
 
