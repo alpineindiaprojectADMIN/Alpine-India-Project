@@ -33,7 +33,7 @@ A pull request must use no-reply identities for all new commits. On a completed 
 
 ## Dependency updates
 
-[Dependabot](../.github/dependabot.yml) checks npm packages and GitHub Actions weekly. Review release notes and lockfile changes before merging. Keep third-party actions pinned to full commit hashes. Use the same review and testing process for automated pull requests.
+[Dependabot](../.github/dependabot.yml) checks npm packages and GitHub Actions weekly. Review Stylelint and its recommended configuration together because the configuration requires a compatible linter version. Review release notes and lockfile changes before merging. Keep third-party actions pinned to full commit hashes. Use the same review and testing process for automated pull requests.
 
 ## Branch protection
 

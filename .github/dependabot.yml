@@ -6,6 +6,9 @@ updates:
       interval: weekly
     open-pull-requests-limit: 3
     groups:
+      # Keep the linter and its matching peer configuration together, including major updates.
+      stylelint:
+        patterns: ["stylelint", "stylelint-config-recommended"]
       development-tools:
         dependency-type: development
         update-types: [minor, patch]

@@ -2,7 +2,7 @@
   "name": "alpine-india-project",
   "private": true,
   "engines": {
-    "node": ">=22.19"
+    "node": "^22.22.2 || ^24.15.0 || >=26.0.0"
   },
   "scripts": {
     "lint": "html-validate index.html && stylelint 'css/**/*.css' && eslint js tests *.mjs",
@@ -24,7 +24,7 @@
     "lighthouse": "13.9.1",
     "parse5": "8.1.1",
     "secretlint": "15.4.0",
-    "stylelint": "16.26.1",
-    "stylelint-config-recommended": "16.0.0"
+    "stylelint": "18.3.0",
+    "stylelint-config-recommended": "19.1.0"
   }
 }
