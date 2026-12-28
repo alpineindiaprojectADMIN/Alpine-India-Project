@@ -8,6 +8,6 @@
 
 ## Before release
 
-Confirm the inbox and moderation owner, original image and film rights, founder text, planned public summaries and course notices. The submitted and lowercase Buy Me a Coffee paths returned HTTP 404. Confirm the account independently before enabling the support setting. Supply a verified public WhatsApp invitation only if group administrators want one. Review all seasonal facts again on release day.
+Confirm the inbox and moderation owner, original image and film rights, founder text, planned public summaries and course notices. The [support button](transparency.md#support-button) uses the lowercase profile URL confirmed by the owner. Supply a verified public WhatsApp invitation only if group administrators want one. Review all seasonal facts again on release day.
 
 See [progress](../progress.html) for the public wording. Update this file on each release. Keep private confirmation records outside Git.

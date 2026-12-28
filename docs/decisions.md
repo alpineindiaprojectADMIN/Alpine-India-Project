@@ -7,7 +7,7 @@
 | Use the existing film on demand | Avoid a large automatic transfer and unwanted movement. The poster is a compressed still from the existing clip. | Actual mobile evidence supports another choice |
 | Private mail drafts and human review | Works without a new processor or public account. No delivery guarantee. | Volume justifies a separately approved endpoint |
 | Reviewed roadmap snapshot | No browser credential or uncontrolled publication. Interest arrives by email. | Staff can operate a moderated voting service |
-| Keep integrations optional | Invite URL absent and support page returned 404. Keep the public contact path. | Owner verifies each destination and account |
+| Keep integrations optional | The owner confirmed the external support link. Visitors can also contact the community directly. | A destination changes or visitors report access problems |
 | Retain existing MIT licence and QC | Preserves prior terms, protections and media caveats. | Owner and rights holders authorise a change |
 
 No paid service is activated. Existing domain, mailbox and any Actions or Pages usage remain under current plans. Extra tests consume runner minutes. New backend services, map hosting, file storage and messaging providers need separate cost and privacy review.

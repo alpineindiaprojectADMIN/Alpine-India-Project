@@ -1,8 +1,8 @@
 export const site = {
   email: "contactus@alpineindiaproject.com",
   whatsapp: null, // Only enable a founder-approved public invitation.
-  supportVerified: false,
-  support: "https://buymeacoffee.com/AlpineIndiaProject",
+  supportVerified: true,
+  support: "https://buymeacoffee.com/alpineindiaproject",
   instagram: "https://www.instagram.com/alpineindiaproject/",
   facebook: "https://www.facebook.com/profile.php?id=61588651088217",
   linkedin: "https://www.linkedin.com/company/alpine-india-project/?viewAsMember=true",
