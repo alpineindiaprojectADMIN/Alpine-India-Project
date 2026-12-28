@@ -17,7 +17,7 @@ const list = !roadmap.length
         fields: { Category: i.category, Initiative: i.initiative, Status: i.status },
         html: `<article id="${i.id}"><p class="eyebrow">${i.status} · ${escape(i.initiative)} · ${i.category}</p>
 <h3>${escape(i.title)}</h3><p>${escape(i.progress)}</p>
-<div class="actions">${link(offer(i), "Offer to help")}${link("/ideas.html?topic=" + i.id, "Suggest an improvement")}${i.issue ? link("https://github.com/" + repository + "/issues/" + i.issue, "Public discussion") : ""}</div></article>`,
+<div class="actions">${link(offer(i), "Offer to help")}${link("/ideas.html?topic=" + i.id, "Suggest an improvement")}${i.issue ? link("https://github.com/" + repository + "/issues/" + i.issue, "GitHub issue #" + i.issue) : ""}</div></article>`,
       })),
     );
 if (site.whatsapp && !/^https:\/\/chat\.whatsapp\.com\/[a-zA-Z0-9_-]+$/.test(site.whatsapp))
@@ -111,7 +111,7 @@ export const community = {
     intro(
       "Public roadmap",
       "Ideas and progress.",
-      "AIP’s starting proposals for community discussion. Suggestions carry no funding or delivery promise. Only reviewed summaries appear here.",
+      "AIP’s starting proposals for community discussion. Suggestions carry no funding or delivery promise. Only reviewed summaries appear here. GitHub issue comments are public. Use the idea form for private suggestions.",
     ) + section("Find an idea", link("/ideas.html", "Propose something new") + list),
   ],
   ideas: [
