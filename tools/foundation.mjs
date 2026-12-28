@@ -99,6 +99,16 @@ ${link(roadmap.some((i) => i.id === "cleanup") ? "/roadmap.html#cleanup" : "/ide
     "dark",
   );
 
+export function supportActions(verified) {
+  const cup = `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h13v4a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6ZM17 10h2a3 3 0 0 1 0 6h-2M3 22h16M7 2c-2 2 2 2 0 4m6-4c-2 2 2 2 0 4"/></svg>`;
+  const label = cup + "Buy me a coffee";
+  const button = verified
+    ? `<a class="btn bright" href="${escape(site.support)}">${label}</a>`
+    : `<button class="btn" type="button" aria-describedby="coffee-status" disabled>${label}</button>`;
+  const status = verified ? "" : '<p id="coffee-status">Our Buy Me a Coffee page is currently unavailable.</p>';
+  return `${status}<div class="actions">${button}${link("/community.html#join", "Other ways to help")}</div>`;
+}
+
 const transparency =
   intro(
     "Transparency",
@@ -130,7 +140,7 @@ const transparency =
       ],
       [
         "Supporting AIP",
-        `Support is voluntary. It does not automatically qualify as a tax-deductible charitable donation. AIP makes no pledge about a particular use of future contributions. <p>${site.supportVerified ? link(site.support, "Support via Buy Me a Coffee", "btn") : "The listed support address, " + escape(site.support) + ", is awaiting confirmation. " + link("/community.html#join", "Ask how to help")}</p>`,
+        `<p>Support is voluntary. It does not automatically qualify as a tax-deductible charitable donation. AIP makes no pledge about a particular use of future contributions.</p>${supportActions(site.supportVerified)}`,
         "support",
       ],
       [
