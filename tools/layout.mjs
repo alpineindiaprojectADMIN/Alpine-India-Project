@@ -26,6 +26,7 @@ export const rows = (entries) =>
     )
     .join("\n");
 export const contact = (label = "Email") => `<a href="mailto:${site.email}">${label}</a>`;
+const supportPath = "/transparency.html#support";
 const nav = {
   explore: "Explore",
   learn: "Learn",
@@ -84,7 +85,10 @@ export function page(slug, title, description, content) {
   <a class="brand" href="/" aria-label="Alpine India Project home"><img src="/assets/logos/mark.webp" width="65" height="65" alt="" /><span>Alpine India<br />Project</span></a>
   <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Toggle navigation" hidden><span></span><span></span><span></span></button>
   <nav id="main-nav" aria-label="Main">${links(nav)}</nav>
-  ${link("/community.html#join", "Get involved", "btn")}
+  <div class="header-actions">
+    <a class="btn bright" href="${supportPath}"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 21 3 12C-3 5 6-1 12 5 18-1 27 5 21 12Z"></path></svg>Support AIP</a>
+    ${link("/community.html#join", "Get involved", "btn")}
+  </div>
 </div></header>
 <main id="main">
 ${content}
@@ -93,7 +97,7 @@ ${content}
   <div class="foot"><div><strong>Alpine India Project</strong><p>Winter sports in India</p>
   ${contact()} · <a href="${site.instagram}">Instagram</a> · <a href="${site.linkedin}">LinkedIn</a> · <a href="${site.facebook}">Facebook</a></div>
   <div>${links(nav)}</div><div>${links(other)}<a href="/about.html#stories">Stories</a></div></div>
-  <div class="end"><span>© 2026 Alpine India Project</span>${link("/transparency.html", "Support AIP")}</div>
+  <div class="end"><span>© 2026 Alpine India Project</span>${link(supportPath, "Support AIP")}</div>
 </div></footer>
 </body>
 </html>

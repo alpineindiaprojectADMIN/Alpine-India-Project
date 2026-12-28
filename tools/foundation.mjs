@@ -131,6 +131,7 @@ const transparency =
       [
         "Supporting AIP",
         `Support is voluntary. It does not automatically qualify as a tax-deductible charitable donation. AIP makes no pledge about a particular use of future contributions. <p>${site.supportVerified ? link(site.support, "Support via Buy Me a Coffee", "btn") : "The listed support address, " + escape(site.support) + ", is awaiting confirmation. " + link("/community.html#join", "Ask how to help")}</p>`,
+        "support",
       ],
       [
         "Public reports",
