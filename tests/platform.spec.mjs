@@ -20,8 +20,11 @@ for (const file of readdirSync(".").filter((f) => f.endsWith(".html"))) {
     );
     await expect(page.locator('meta[property="og:description"]')).toHaveAttribute("content", /.+/);
     if (file === "explore.html") await page.locator("summary").first().click();
-    for (const width of [320, 390, 768, 781, 1024, 1440]) {
+    const support = page.locator("header").getByRole("link", { name: "Support AIP" });
+    await expect(support).toHaveAttribute("href", "/transparency.html#support");
+    for (const width of [320, 366, 390, 466, 541, 768, 781, 961, 1024, 1261, 1440]) {
       await page.setViewportSize({ width, height: 830 });
+      await expect(support).toBeInViewport({ ratio: 1 });
       expect(
         await page.locator("html").evaluate((el) => el.scrollWidth),
         file + " " + width,
