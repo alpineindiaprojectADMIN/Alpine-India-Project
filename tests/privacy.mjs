@@ -68,7 +68,10 @@ export function scan() {
   const exclusions = legacy.filter(id => {
     try { git("cat-file", "-e", id); return true; } catch { return false; }
   }).map(id => "^" + id);
-  const log = git("log", "-z", "--format=%ae%x00%ce%x00%B", "HEAD", ...exclusions).split("\0");
+  // Actions checks out a synthetic merge on pull_request. GitHub can reuse an old
+  // author address for that commit. Check the actual commits on both sides.
+  const revisions = process.env.GITHUB_EVENT_NAME === "pull_request" ? ["HEAD^1", "HEAD^2"] : ["HEAD"];
+  const log = git("log", "-z", "--format=%ae%x00%ce%x00%B", ...revisions, ...exclusions).split("\0");
   for (let i = 0; i < log.length - 1; i += 3) {
     if (!noReply.test(log[i]) || !noReply.test(log[i + 1])) record("use GitHub no-reply commit email");
     record(checkText(log[i + 2]));
