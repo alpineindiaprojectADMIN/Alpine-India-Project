@@ -227,8 +227,25 @@ test("Unavailable coffee payments offer an explanation without an external link"
 test("The enabled coffee button links directly to the approved AIP profile", async ({ page }) => {
   await page.setContent(supportActions(true));
   const coffee = page.getByRole("link", { name: "Buy me a coffee" });
-  await expect(coffee).toHaveAttribute("href", "https://buymeacoffee.com/AlpineIndiaProject");
+  await expect(coffee).toHaveAttribute("href", "https://buymeacoffee.com/alpineindiaproject");
   await expect(page.locator("#coffee-status")).toHaveCount(0);
   await page.keyboard.press("Tab");
   await expect(coffee).toBeFocused();
+});
+
+test("Support AIP opens the coffee profile only after the visitor activates the button", async ({ page }) => {
+  const profile = "https://buymeacoffee.com/alpineindiaproject";
+  await page.route(profile, (route) => route.fulfill({ contentType: "text/plain", body: "Profile" }));
+  for (const width of [320, 1440]) {
+    await page.setViewportSize({ width, height: 720 });
+    await page.goto("/");
+    await page.locator("header").getByRole("link", { name: "Support AIP" }).click();
+    await expect(page).toHaveURL(/transparency\.html#support$/);
+    const coffee = page.locator("#support").getByRole("link", { name: "Buy me a coffee" });
+    await expect(coffee).toHaveAttribute("href", profile);
+    await expect(page.locator("#coffee-status")).toHaveCount(0);
+    if (width === 320) await coffee.click();
+    else await coffee.press("Enter");
+    await expect(page).toHaveURL(profile);
+  }
 });

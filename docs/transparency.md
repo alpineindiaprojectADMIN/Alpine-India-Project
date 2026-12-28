@@ -4,9 +4,9 @@
 
 ## Support button
 
-The header opens [Supporting AIP](../transparency.html#support). On 28 December 2026, the owner confirmed the Buy Me a Coffee address. The provider still returned HTTP 404 after redirecting to the lowercase path. The button stays disabled and visitors can follow “Other ways to help” to the community page.
+The header opens [Supporting AIP](../transparency.html#support). Visitors can choose “Buy me a coffee” to open the [AIP profile](https://buymeacoffee.com/alpineindiaproject) or “Other ways to help” to contact the community. AIP embeds no checkout or tracking scripts.
 
-Before enabling payments, open the profile while signed out and confirm it identifies Alpine India Project. Set `supportVerified` to `true` in [site configuration](../content/site.mjs), run `npm run build` and `npm run qc`, then review the generated page in a pull request. The enabled button links directly to the provider. AIP embeds no checkout or tracking scripts.
+The owner confirmed that the lowercase profile URL works in their browser on 28 December 2026. An automated request returned HTTP 404. Browser tests intercept the external navigation to check its destination without starting a payment. Check the profile while signed out if visitors report a problem.
 
 ## Funding records
 
