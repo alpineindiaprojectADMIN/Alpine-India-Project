@@ -3,7 +3,8 @@ import { lstatSync, readFileSync } from "node:fs";
 import exiftool from "exiftool-vendored.pl";
 
 const publicEmail = "contactus@alpineindiaproject.com";
-const noReply = /^(?:noreply@github\.com|(?:\d+\+)?[a-z\d-]+@users\.noreply\.github\.com)$/i;
+const noReply = /^(?:noreply@github\.com|(?:\d+\+)?[a-z\d-]+(?:\[bot\])?@users\.noreply\.github\.com)$/i;
+export const isNoReply = address => noReply.test(address);
 const email = /[\w.+%-]+@[a-z\d-]+(?:\.[a-z\d-]+)+/gi;
 const sensitiveName = /(?:^|\/)(?:\.env(?:\..*)?|\.aws|\.ssh|\.netrc|\.npmrc|credentials(?:[._-].*)?|secrets?(?:[._-].*)?|id_(?:rsa|ed25519|ecdsa).*|.*\.(?:pem|key|pfx|p12|jks|keystore|tfstate(?:\..*)?|sqlite\d*|sql))(?:\/|$)/i;
 const privatePatterns = [
@@ -24,7 +25,7 @@ export function checkName(path) {
 
 export function checkText(text) {
   for (const address of text.match(email) ?? []) {
-    if (address.toLowerCase() !== publicEmail && !noReply.test(address)) return "unapproved email";
+    if (address.toLowerCase() !== publicEmail && !isNoReply(address)) return "unapproved email";
   }
   return privatePatterns.find(([, pattern]) => pattern.test(text))?.[0];
 }
@@ -73,7 +74,7 @@ export function scan() {
   const revisions = process.env.GITHUB_EVENT_NAME === "pull_request" ? ["HEAD^1", "HEAD^2"] : ["HEAD"];
   const log = git("log", "-z", "--format=%ae%x00%ce%x00%B", ...revisions, ...exclusions).split("\0");
   for (let i = 0; i < log.length - 1; i += 3) {
-    if (!noReply.test(log[i]) || !noReply.test(log[i + 1])) record("use GitHub no-reply commit email");
+    if (!isNoReply(log[i]) || !isNoReply(log[i + 1])) record("use GitHub no-reply commit email");
     record(checkText(log[i + 2]));
   }
 

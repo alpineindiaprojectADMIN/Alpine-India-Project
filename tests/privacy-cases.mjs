@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { checkName, checkText } from "./privacy.mjs";
+import { checkName, checkText, isNoReply } from "./privacy.mjs";
 
 for (const path of ["config/.env.local", ".aws/credentials", "keys/id_ed25519", "cert.p12", "dump.sql"]) {
   assert.equal(checkName(path), "private filename");
@@ -17,3 +17,6 @@ for (const [value, reason] of [
 }
 assert.equal(checkText("contactus@alpineindiaproject.com"), undefined);
 assert.equal(checkText("example@users.noreply.github.com"), undefined);
+assert(isNoReply("123+dependabot[bot]@users.noreply.github.com"));
+assert(!isNoReply(["dependabot[bot]", "example.invalid"].join("@")));
+assert(!isNoReply("contactus@alpineindiaproject.com"));

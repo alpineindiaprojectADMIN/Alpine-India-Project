@@ -1,59 +1,59 @@
-# Reviewing a website change
+# Maintainer guide
 
-[Contributor guide](../CONTRIBUTING.md) · [Production architecture](architecture.md)
+[Contributing](../CONTRIBUTING.md) · [Architecture](architecture.md) · [Security policy](../SECURITY.md)
 
-```mermaid
-flowchart TD
-    branch["Create a branch from main"] --> local["Edit and run npm run qc"]
-    local --> pr["Open or update a pull request"]
-    pr --> checks{"AIP quality passes on current code?"}
-    checks -->|No| local
-    checks -->|Yes| review{"Admin reviews the final changes"}
-    review -->|Changes requested| local
-    review -->|Ready and discussions resolved| merge["Admin merges the PR into main"]
-    merge --> deploy["Check GitHub Pages and the live site"]
-```
+## Access and review
 
-## What the check covers
+Direct new contributors to the [fork workflow](../CONTRIBUTING.md#set-up-a-fork). Public contributors can file issues, submit changes and participate in reviews without repository write access. Reserve collaborator access for trusted maintainers who need it. A collaborator with write access can change workflows on a branch, so protecting `main` alone does not isolate repository secrets.
 
-The [workflow](../.github/workflows/quality-checks.yml) runs as **AIP quality** on pull requests targeting `main` and as **AIP push audit** on pushes. Both use the same checks. Only the pull request job satisfies the required status on `main`.
+1. **Inspect the diff before approving a run.** For an external fork, check workflows, package scripts, dependencies, tests and configuration before allowing GitHub Actions to execute them. Use GitHub-hosted runners. Keep credentials out of the review environment.
+2. **Review the proposed change.** Check the problem, scope and evidence. Confirm the use of media is authorised, verify any external destinations and look for private information in screenshots and commits. Review changes to the domain, donation links and security checks especially closely.
+3. **Check the latest revision.** Resolve review threads and confirm **AIP quality** passed against the current `main`. Recheck the diff after new commits. A green check covers only what the workflow actually tested.
+4. **Merge as an administrator.** Prefer a squash merge with a clear summary for a single change. Use a GitHub no-reply address. Watch the [Pages deployment](https://github.com/alpineindiaprojectADMIN/Alpine-India-Project/deployments) for the merge commit.
 
-| Local command | Fails when |
+## Quality checks
+
+The [Actions workflow](../.github/workflows/quality-checks.yml) runs on every push and on pull requests targeting `main`. The required PR job is **AIP quality**. **AIP push audit** also runs on branch pushes. A passing push audit alone cannot satisfy the PR requirement.
+
+| Command | Coverage |
 | --- | --- |
-| `npm run lint` | HTML, CSS or JavaScript violates the configured validation rules. |
-| `npm run check:site` | The Pages domain differs from `alpineindiaproject.com`, a linked local file is empty or missing from Git, or an internal HTML anchor is missing. |
-| `npm run check:secrets` | Secretlint recognises a credential pattern in a tracked file. |
-| `npm run check:privacy` | A privacy rule flags a tracked file, a new commit identity or message, or a file added or modified in a new commit. |
-| `npm run check:history` | Gitleaks detects a likely credential in reachable Git patches or commit messages. CI runs this separately from local `npm run qc`. |
-| `npm test` | The local server fails to start, Chromium detects tested layout or navigation failures, axe reports a tested WCAG violation, or Lighthouse mobile performance is below 70/100. |
+| `npm run check:history` | Gitleaks scans reachable Git patches and commit messages. Requires a full clone. |
+| `npm run check:privacy` | Checks tracked files, media metadata, new commit identities and intermediate file versions for sensitive information. |
+| `npm run check:secrets` | Secretlint scans tracked files for recognised credentials. |
+| `npm run lint` | Validates the homepage, CSS and JavaScript. |
+| `npm run check:site` | Verifies the production domain, local links, anchors and assets. |
+| `npm test` | Runs Chromium layout and navigation tests, axe accessibility checks, reduced-motion checks and a Lighthouse mobile performance threshold of 70/100. |
 
-Browser tests exercise widths of 320, 390, 780, 781 and 1440 pixels. They use a local preview without Google Fonts to reduce third-party variability. Manually check typography with the live fonts, video playback, external destinations, visual changes and the meaning of the content. Automated checks cannot certify accessibility or guarantee a correct deployment.
+`npm run qc` runs the checks above except Gitleaks, which runs separately. The browser tests use widths of 320, 390, 780, 781 and 1440 pixels. They block external fonts to reduce variability. Check live typography, multimedia, keyboard use and third-party links manually.
 
-## Privacy checks
+The [privacy rules](../tests/privacy.mjs) use a baseline for historical identities and previously committed files. The current file scan and the Gitleaks history scan have no historical cutoff. For a suspected leak, follow the [security policy](../SECURITY.md).
 
-GitHub push protection checks supported credential types before accepting a push. A CI scan runs after GitHub receives the commits. Review the staged diff locally to avoid publishing sensitive data in the first place.
+## Dependency updates
 
-The [privacy rules](../tests/privacy.mjs) check for private configuration and database files, email addresses outside the public contact and GitHub no-reply addresses, account numbers, international phone patterns, local home directories, credential-bearing URLs and selected media metadata such as GPS and creator fields. The initial Git history is the baseline for commit identity and historical file privacy checks. The current tracked files and full Gitleaks scan have no historical cutoff.
+[Dependabot](../.github/dependabot.yml) checks npm packages and GitHub Actions weekly. Review release notes and lockfile changes before merging. Keep third-party actions pinned to full commit hashes. Use the same review and testing process for automated pull requests.
 
-If a check fails, inspect the affected files and commits privately. Never paste a matched value into a pull request. If a credential reached GitHub, revoke or rotate it immediately and notify the maintainer privately. Deleting a file in a later commit leaves earlier versions accessible. Coordinate any [history cleanup](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository) with the owner.
+## Branch protection
 
-These checks recognise patterns. Review images, video, documents and free-form text for personal data before publishing. Avoid adding broad exclusions to make a check pass.
+Check [live repository rules](https://github.com/alpineindiaprojectADMIN/Alpine-India-Project/rules) when changing permissions. The versioned JSON files are recovery templates. Edits to those files alone do not update GitHub.
 
-## GitHub enforcement
+| Ruleset | Purpose |
+| --- | --- |
+| [AIP main quality](../.github/rulesets/main-quality.json) | Requires a PR, resolved conversations, a current branch and the GitHub Actions check. Blocks force pushes and deletion. No bypass. |
+| [AIP admin merges](../.github/rulesets/main-merge.json) | Restricts updates to administrators through pull requests only. The quality rules still apply. |
 
-The JSON files below are configuration templates. **Committing them does not turn on protection.** Check [repository rules](https://github.com/alpineindiaprojectADMIN/Alpine-India-Project/rules) for the live policy.
+[CODEOWNERS](../.github/CODEOWNERS) requests the owner’s review. The project currently relies on an administrator’s merge decision and requires zero additional approvals. An administrator can merge their own passing PR. If an independent review becomes necessary, add a second trusted reviewer before requiring one approval.
 
-After a successful Actions run, a repository administrator can create the two active branch rulesets in [Settings → Rules → Rulesets](https://github.com/alpineindiaprojectADMIN/Alpine-India-Project/settings/rules). Both target only `main`. Use **New ruleset → Import a ruleset** with the downloaded JSON or configure the equivalent settings.
+When renaming a required job, run the new name successfully and update the [rulesets](https://github.com/alpineindiaprojectADMIN/Alpine-India-Project/settings/rules) before removing the previous name.
 
-1. [AIP main quality](../.github/rulesets/main-quality.json) requires a PR, resolved discussions, an up-to-date branch and **AIP quality** from GitHub Actions. It blocks deletion and force pushes. Keep its bypass list empty.
-2. [AIP admin merges](../.github/rulesets/main-merge.json) restricts updates. Its sole bypass is the repository administrator role, **For pull requests only**. This permits administrators to merge while keeping the separate quality rules in force.
+## Release verification and rollback
 
-[CODEOWNERS](../.github/CODEOWNERS) requests the project owner's review after it reaches `main`. The configuration uses the administrator's merge as the decision point. It requires zero additional approvals because an author cannot approve their own PR. If a second trusted reviewer joins, consider requiring one independent approval and dismissing stale approvals on new commits.
+After deployment, open the [production homepage](https://alpineindiaproject.com/) and its [www alias](https://www.alpineindiaproject.com/). Confirm HTTPS, the canonical hostname, the changed content, navigation and media on desktop and mobile.
 
-Before merging, inspect changes to workflows, tests, package scripts and thresholds. A contributor can propose edits that weaken the checks. Restrict administrator access to trusted maintainers who need to manage these settings.
+| Symptom | First check |
+| --- | --- |
+| PR checks are waiting | Look for a pending fork approval, an outdated branch or a required job name that differs from the workflow. |
+| The site shows older content | Compare the latest successful Pages deployment with `main` and inspect the [Actions log](https://github.com/alpineindiaprojectADMIN/Alpine-India-Project/actions). |
+| An asset is missing | Confirm the path, letter case and filename in Git match the HTML. |
+| A domain or mailbox stops working | Compare the affected service with the [DNS and email configuration](architecture.md). |
 
-## Verify enforcement
-
-Check both rulesets are **Active** and apply to `main`. On a disposable branch, change an internal link to a nonexistent anchor and open a PR. Confirm that **AIP quality** fails and GitHub blocks merging, including for an administrator. Restore the link, push again and confirm the check passes. Verify a non-admin still cannot merge. Close the test PR without merging.
-
-When changing the required job name, run the new check successfully first and update the required status in GitHub before retiring the old name. See [GitHub ruleset documentation](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets).
+For a faulty squash merge, start a branch from the latest `main`, run `git revert COMMIT_SHA` with the affected commit ID, and submit the revert through the same PR process. For a merge commit, verify the parent to keep before reverting. Check the new deployment. Reverting Git changes does not undo changes in GoDaddy or AWS.

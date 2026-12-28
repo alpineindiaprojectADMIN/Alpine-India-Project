@@ -1,0 +1,27 @@
+name: Website bug
+description: Report a problem with the page, navigation or accessibility.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This report is public. Remove personal information from screenshots and logs.
+        For security or privacy issues, follow the [security policy](https://github.com/alpineindiaprojectADMIN/Alpine-India-Project/security/policy).
+  - type: input
+    id: location
+    attributes:
+      label: Page or section
+      placeholder: Home page, mobile navigation
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: What did you do, what happened and what did you expect?
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Browser and device
+      description: Include the screen size or assistive technology if relevant.

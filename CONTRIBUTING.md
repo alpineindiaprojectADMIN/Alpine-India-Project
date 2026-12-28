@@ -1,47 +1,71 @@
 # Contributing to Alpine India Project
 
-Start each change from the latest `main`. Use a separate branch even for documentation, emergency fixes and reversions. For example, to update the contact section, run these commands in a clean checkout.
+We welcome fixes, accessibility improvements, documentation, tests and corrections to the website. You can contribute through a fork without access to the project’s hosting, domain or email accounts.
+
+## Choose how to contribute
+
+- **Found a bug?** [Report it](https://github.com/alpineindiaprojectADMIN/Alpine-India-Project/issues/new/choose) with steps to reproduce it and what you expected.
+- **Suggesting content or a feature?** Explain who would benefit and link to a public source for factual corrections. Discuss larger changes before building them.
+- **Found a security or privacy concern?** Use the [private reporting process](SECURITY.md). Keep sensitive details out of public issues and pull requests.
+
+Please follow the [code of conduct](CODE_OF_CONDUCT.md).
+
+## Set up a fork
+
+1. [Fork the repository](https://github.com/alpineindiaprojectADMIN/Alpine-India-Project/fork) into your GitHub account.
+2. Replace `YOUR-USERNAME` below with your GitHub username. Clone the full history so the security checks can inspect it.
+3. Set your repository-local Git email to the no-reply address shown in [GitHub email settings](https://github.com/settings/emails). Replace the quoted placeholder before running the command.
 
 ```sh
-git switch main
-git pull --ff-only
-git switch -c fix/contact-links
+git clone https://github.com/YOUR-USERNAME/Alpine-India-Project.git
+cd Alpine-India-Project
+git remote add upstream https://github.com/alpineindiaprojectADMIN/Alpine-India-Project.git
+git config --local user.email "YOUR-GITHUB-NOREPLY-ADDRESS"
+git fetch upstream
+git switch --no-track -c fix/mobile-navigation upstream/main
 ```
 
-## Run the checks
+Choose a short branch name that describes your change. Use `origin` for your fork and `upstream` for the project repository. Check your identity locally with `git var GIT_AUTHOR_IDENT` and `git var GIT_COMMITTER_IDENT` before committing.
 
-Use Node.js 22.19 or newer in the 22.x line, npm, Perl and Python 3. These tools are for development only. The website still runs as static files.
+## Preview and test
+
+[Preview the website](README.md#preview-locally) with Python 3. To run the full checks, use macOS, Linux or Windows with WSL. Install Git, Bash, Perl, Python 3, Node.js 22.19 or later in the 22.x series, npm and [Gitleaks 8.30.1](https://github.com/gitleaks/gitleaks/releases/tag/v8.30.1).
 
 ```sh
 npm ci --ignore-scripts
-npx playwright install --only-shell chromium
+npx --no-install playwright install --only-shell chromium
 ```
 
-[Preview the site](README.md#preview-locally), make your changes, then stage your intended files. The link validator and secret scanner use Git's file list, so stage new files before running QC. They inspect working copies, not just staged changes.
+On Linux, add `--with-deps` to the Playwright command if browser libraries are missing. The tests use local ports 4173 and 9417. GitHub runs the same checks on the pull request.
+
+Stage the files you changed. The following example assumes a change to the mobile menu.
 
 ```sh
-git add -- index.html
+git add -- js/main.js
 git diff --cached
 npm run qc
 ```
 
-Leave ports 4173 and 9417 free for the test server and Lighthouse. Review [what the checks cover](docs/development-workflow.md) if a check fails.
+The checks read the working copies of tracked files. Stage new files and review any unstaged edits too. For a visual change, inspect both a phone and a desktop layout. Test the affected links, keyboard navigation and reduced-motion behaviour. See the [check reference](docs/development-workflow.md#quality-checks) for individual commands.
 
-## Protect private information
+## Content and media
 
-Use your [GitHub no-reply email](https://docs.github.com/en/account-and-profile/how-tos/email-preferences/setting-your-commit-email-address) for both the Git author and committer. Copy it from your GitHub email settings and set it with `git config --local user.email` followed by the address before committing. Check `git var GIT_AUTHOR_IDENT` and `git var GIT_COMMITTER_IDENT` locally.
+- Verify names, dates, results and quotations against public sources. Respect how athletes and communities describe themselves.
+- Submit work you have permission to publish. Identify the source, credit and applicable licence in the pull request. Obtain consent before publishing identifiable personal stories or images. Keep permission records private.
+- Remove location and author metadata from exported media. Check screenshots for personal information and browser tabs. Add useful alternative text for meaningful images.
+- Keep file names and letter case consistent with the paths in [index.html](index.html). Check that a replacement video still has a working poster image.
 
-Stage only intended files. Review the diff for private information, including media metadata, filenames and screenshots. Use the published contact address for enquiries. Keep other contact details, account numbers, private exports and credentials out of commits, issues, PRs and logs.
+## Submit a pull request
 
-Run `npm run qc` before committing. After committing and before pushing, rerun `npm run check:privacy` and run `npm run check:history` with [Gitleaks 8.30.1](https://github.com/gitleaks/gitleaks/releases/tag/v8.30.1) on your PATH. The history check needs a full checkout. See the [privacy checks](docs/development-workflow.md#privacy-checks) for what to do if a scan fails.
-
-## Submit the change
+Keep a change focused enough to review on its own. The history checks run after the commit so they can detect information that was added and then removed.
 
 ```sh
-git commit -m "Update contact links"
+git commit -m "Keep mobile navigation in sync after resizing"
 npm run check:privacy && npm run check:history && git push -u origin HEAD
 ```
 
-Open a pull request into `main`, describe the change and include screenshots for visual edits. Review the **AIP quality** result on the latest revision, address feedback and resolve discussions. If GitHub reports the branch is behind, update it from `main` and rerun QC.
+Open a pull request from your branch to `alpineindiaprojectADMIN/Alpine-India-Project:main`. Explain the user impact, link the issue and describe the tests you ran. Mention any checks you could not run.
 
-The project administrator reviews the final diff and merges the PR. GitHub Pages then publishes the site. Confirm the [deployment](https://github.com/alpineindiaprojectADMIN/Alpine-India-Project/deployments) and check the affected sections on the [live site](https://alpineindiaproject.com/).
+A maintainer may need to approve the workflow before it starts. Respond to feedback with commits on the same branch. If the base changes, run `git fetch upstream` and `git merge upstream/main` on your branch, resolve conflicts, rerun the checks and push again.
+
+By contributing code or documentation, you agree to make your contribution available under the project’s [MIT licence](LICENSE).

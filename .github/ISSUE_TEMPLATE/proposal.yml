@@ -1,0 +1,26 @@
+name: Improvement or content correction
+description: Suggest a change to the website, content or documentation.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use public sources only. Please keep personal details and permission records private.
+  - type: textarea
+    id: need
+    attributes:
+      label: What should change?
+      description: Identify the affected section and explain who would benefit.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Suggested outcome
+      description: Describe the result you would like to see.
+    validations:
+      required: true
+  - type: textarea
+    id: references
+    attributes:
+      label: Supporting references
+      description: Link to a public source for a factual correction.

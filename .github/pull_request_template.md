@@ -1,15 +1,13 @@
-## What changed and why?
+## Summary
 
-<!-- Mention any changes to the domain, external links, workflows or test thresholds. -->
+<!-- Describe the problem, who it affects and what changed. Link the related issue if available. -->
 
 ## Verification
 
-- [ ] Ran `npm run qc` and reviewed the results.
-- [ ] Checked the relevant desktop and mobile views, or explained why this is unnecessary.
-- [ ] Checked the affected links, media and contact details.
-- [ ] Checked commits, attachments and media metadata for credentials and personal information.
-- [ ] Included screenshots for visual changes.
+<!-- List checks run, devices tested and any gaps. For visual changes, add redacted screenshots. -->
 
-## Deployment considerations
+## Review checklist
 
-<!-- Note any extra steps and how to undo the change. -->
+- [ ] I reviewed the diff and commits for credentials, personal data and sensitive media metadata.
+- [ ] I documented any changes to workflows, dependencies, DNS or external destinations.
+- [ ] I have permission to publish any new content and included the relevant credits.
