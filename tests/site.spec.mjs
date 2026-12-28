@@ -21,8 +21,8 @@ for (const width of [320, 390, 780, 781, 1440]) {
       await expect(toggle).toBeHidden();
     }
     await expect(nav).toBeVisible();
-    await nav.getByRole("link", { name: "Focus" }).click();
-    await expect(page).toHaveURL(/#focus$/);
+    await nav.getByRole("link", { name: "Explore" }).click();
+    await expect(page).toHaveURL(/explore[.]html$/);
     if (width <= 780) {
       await expect(nav).toBeHidden();
       await expect(toggle).toHaveAttribute("aria-expanded", "false");
@@ -34,18 +34,19 @@ for (const width of [320, 390, 780, 781, 1440]) {
 }
 
 test("Homepage loads media, styles, contact links and scroll navigation", async ({ page }) => {
-  await expect(page).toHaveTitle("Alpine India Project");
+  await expect(page).toHaveTitle(/Skiing and snowboarding in India .* Alpine India Project/);
   await expect(page.locator(".site-header")).toHaveCSS("position", "fixed");
-  await expect(page.locator("img")).toHaveCount(3);
+  await expect(page.locator("img")).toHaveCount(2);
   for (const image of await page.locator("img").all()) {
+    await image.scrollIntoViewIfNeeded();
     await expect.poll(() => image.evaluate(el => el.naturalWidth)).toBeGreaterThan(0);
   }
   const video = page.locator("video");
-  await expect(video).toHaveAttribute("poster", /\.png$/);
+  await expect(video).toHaveAttribute("poster", /\.jpg$/);
   await expect(video.locator("source")).toHaveAttribute("src", /\.mp4$/);
   await expect(page.getByRole("link", { name: "Email" })).toHaveAttribute("href", "mailto:contactus@alpineindiaproject.com");
-  await expect(page.getByRole("link", { name: /Donate/ })).toHaveAttribute("href", "https://buymeacoffee.com/alpineindiaproject");
-  await page.getByRole("link", { name: "Scroll Down to mission section" }).click();
+  await expect(page.getByRole("link", { name: /Support AIP/ })).toHaveAttribute("href", "/transparency.html");
+  await page.getByRole("link", { name: "Start here" }).click();
   await expect(page).toHaveURL(/#mission$/);
 });
 
