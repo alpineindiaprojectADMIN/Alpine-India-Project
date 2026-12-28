@@ -2,6 +2,8 @@ import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import { readdirSync } from "node:fs";
 import { published, sync } from "../tools/public.mjs";
+import { supportActions } from "../tools/foundation.mjs";
+import { site } from "../content/site.mjs";
 import { places, institutes, opportunities, sources, checked } from "../content/guide.mjs";
 
 test.beforeEach(async ({ page }) => {
@@ -200,12 +202,33 @@ test("The private draft can be copied, cleared and never submitted as a page req
   expect(new URL(page.url()).search).toBe("");
 });
 
-test("Fallback contacts remain available without an invite or confirmed payment account", async ({
-  page,
-}) => {
+test("The support section offers the configured coffee option and a way to volunteer", async ({ page }) => {
   await page.goto("/community.html");
   await expect(page.getByRole("link", { name: /WhatsApp/ })).toHaveAttribute("href", /^mailto:/);
   await page.goto("/transparency.html");
+  const payments = page.locator('a[href*="buymeacoffee"]');
+  await expect(payments).toHaveCount(site.supportVerified ? 1 : 0);
+  if (site.supportVerified) await expect(payments).toHaveAttribute("href", site.support);
+  else await expect(page.getByRole("button", { name: "Buy me a coffee" })).toBeDisabled();
+  const help = page.getByRole("link", { name: "Other ways to help" });
+  await help.click();
+  await expect(page).toHaveURL(/community\.html#join$/);
+  await expect(page.locator("#join")).toBeInViewport();
+});
+
+test("Unavailable coffee payments offer an explanation without an external link", async ({ page }) => {
+  await page.setContent(supportActions(false));
   await expect(page.locator('a[href*="buymeacoffee"]')).toHaveCount(0);
-  await expect(page.getByText(/awaiting confirmation/)).toBeVisible();
+  const coffee = page.getByRole("button", { name: "Buy me a coffee" });
+  await expect(coffee).toBeDisabled();
+  await expect(coffee).toHaveAccessibleDescription(/currently unavailable/);
+});
+
+test("The enabled coffee button links directly to the approved AIP profile", async ({ page }) => {
+  await page.setContent(supportActions(true));
+  const coffee = page.getByRole("link", { name: "Buy me a coffee" });
+  await expect(coffee).toHaveAttribute("href", "https://buymeacoffee.com/AlpineIndiaProject");
+  await expect(page.locator("#coffee-status")).toHaveCount(0);
+  await page.keyboard.press("Tab");
+  await expect(coffee).toBeFocused();
 });

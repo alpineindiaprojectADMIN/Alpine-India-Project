@@ -197,6 +197,11 @@ nav {
   background: #ffc37b;
   color: var(--green);
 }
+button.btn:disabled {
+  background: #e5e9e3;
+  color: var(--muted);
+  cursor: not-allowed;
+}
 .menu-toggle {
   display: none;
 }
