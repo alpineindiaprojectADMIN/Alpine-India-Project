@@ -9,7 +9,8 @@ Direct new contributors to the [fork workflow](../CONTRIBUTING.md#set-up-a-fork)
 1. **Inspect the diff before approving a run.** For an external fork, check workflows, package scripts, dependencies, tests and configuration before allowing GitHub Actions to execute them. Use GitHub-hosted runners. Keep credentials out of the review environment.
 2. **Review the proposed change.** Check the problem, scope and evidence. Confirm the use of media is authorised, verify any external destinations and look for private information in screenshots and commits. Review changes to the domain, donation links and security checks especially closely.
 3. **Check the latest revision.** Resolve review threads and confirm **AIP quality** passed against the current `main`. Recheck the diff after new commits. A green check covers only what the workflow actually tested.
-4. **Merge as an administrator.** Prefer a squash merge with a clear summary for a single change. Use a GitHub no-reply address. Watch the [Pages deployment](https://github.com/alpineindiaprojectADMIN/Alpine-India-Project/deployments) for the merge commit.
+4. **Merge as an administrator.** Prefer a squash merge with a clear summary for a single change. Enable **Keep my email addresses private** in [GitHub email settings](https://github.com/settings/emails). Check the author and any co-author lines in the merge preview. Preserve attribution using the contributors’ GitHub no-reply addresses. Local Git settings do not control web merges.
+5. **Verify the release.** Check the [Pages deployment](https://github.com/alpineindiaprojectADMIN/Alpine-India-Project/deployments) and the push audit for the merge commit. The final commit’s author and message are created at merge time, after the PR checks.
 
 ## Quality checks
 
@@ -26,7 +27,9 @@ The [Actions workflow](../.github/workflows/quality-checks.yml) runs on every pu
 
 `npm run qc` runs the checks above except Gitleaks, which runs separately. The browser tests use widths of 320, 390, 780, 781 and 1440 pixels. They block external fonts to reduce variability. Check live typography, multimedia, keyboard use and third-party links manually.
 
-The [privacy rules](../tests/privacy.mjs) use a baseline for historical identities and previously committed files. The current file scan and the Gitleaks history scan have no historical cutoff. For a suspected leak, follow the [security policy](../SECURITY.md).
+The [privacy rules](../tests/privacy.mjs) scan every tracked file. For identities, messages and intermediate file versions, they check the commits that the contributor adds to the base branch. The local comparison uses `upstream/main` when available, then `origin/main`. Fetch the latest base before testing. Gitleaks separately scans the entire reachable history.
+
+A pull request must use no-reply identities for all new commits. On a completed push to `main`, the audit compares the merge against the previous tip. If GitHub reused an existing author address during a web merge, the audit warns the maintainer to review email settings. A newly exposed address still fails the check. Commit messages and co-author lines are always checked in the new range. For a suspected leak, follow the [security policy](../SECURITY.md).
 
 ## Dependency updates
 
