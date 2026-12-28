@@ -30,6 +30,12 @@ export function checkText(text) {
   return privatePatterns.find(([, pattern]) => pattern.test(text))?.[0];
 }
 
+// Dependabot includes this public support address in its standard Git trailer.
+// Keep the exception out of file scans and all other message text.
+export function checkCommitMessage(message) {
+  return checkText(message.replace(/^Signed-off-by: dependabot\[bot\] <support@github\.com>$/gm, ""));
+}
+
 export function checkMedia(bytes) {
   const [tags] = JSON.parse(execFileSync("perl", [exiftool, "-config", "", "-j", "-a", "-G1", "-"], {
     input: bytes, stdio: ["pipe", "pipe", "pipe"], maxBuffer: 8 * 1024 * 1024,
@@ -40,6 +46,38 @@ export function checkMedia(bytes) {
 
 function git(...args) {
   return execFileSync("git", args, { encoding: "utf8", stdio: "pipe" });
+}
+
+// New contributor commits must always use no-reply identities. On a completed
+// GitHub web merge only, distinguish a repeated author from a newly exposed one.
+export function checkIdentity(author, committer, previousMainAuthors = new Set()) {
+  if (!isNoReply(committer)) return "reject";
+  if (isNoReply(author)) return "accept";
+  if (committer === "noreply@github.com" && previousMainAuthors.has(author)) return "reused";
+  return "reject";
+}
+
+function contributionRange() {
+  // A pull_request checkout is GitHub's temporary merge of base and head.
+  if (process.env.GITHUB_EVENT_NAME === "pull_request") {
+    return { revisions: ["HEAD^1..HEAD^2"] };
+  }
+  if (process.env.GITHUB_EVENT_NAME === "push" && process.env.GITHUB_REF === "refs/heads/main") {
+    const { before } = JSON.parse(readFileSync(process.env.GITHUB_EVENT_PATH, "utf8"));
+    if (!/^[0-9a-f]{40}$/.test(before)) throw new Error("Invalid push base");
+    if (/^0+$/.test(before)) return { revisions: ["HEAD"] };
+    return { revisions: [before + "..HEAD"], previousMain: before };
+  }
+  // Prefer the project remote over a contributor's potentially outdated fork.
+  for (const base of ["refs/remotes/upstream/main", "refs/remotes/origin/main"]) {
+    try {
+      git("rev-parse", "--verify", base);
+      return { revisions: [base + "..HEAD"] };
+    } catch {
+      // A standalone repository may have no remotes.
+    }
+  }
+  return { revisions: ["HEAD"] };
 }
 
 export function scan() {
@@ -63,24 +101,25 @@ export function scan() {
     inspect(file, readFileSync(file));
   }
 
-  // Existing identities are public history. Do not reprint them or require a force push.
-  // The second boundary also works after a squash merge of the initial QC branch.
-  const legacy = ["93511e025145c1ff985d3e00d1f329bbe948fc4f", "8106f064111703e62f9e7239adac2d401b806c41"];
-  const exclusions = legacy.filter(id => {
-    try { git("cat-file", "-e", id); return true; } catch { return false; }
-  }).map(id => "^" + id);
-  // Actions checks out a synthetic merge on pull_request. GitHub can reuse an old
-  // author address for that commit. Check the actual commits on both sides.
-  const revisions = process.env.GITHUB_EVENT_NAME === "pull_request" ? ["HEAD^1", "HEAD^2"] : ["HEAD"];
-  const log = git("log", "-z", "--format=%ae%x00%ce%x00%B", ...revisions, ...exclusions).split("\0");
+  const { revisions, previousMain } = contributionRange();
+  const existing = previousMain
+    ? new Set(git("log", "--format=%ae", previousMain).trim().split("\n"))
+    : new Set();
+  const log = git("log", "-z", "--format=%ae%x00%ce%x00%B", ...revisions).split("\0");
   for (let i = 0; i < log.length - 1; i += 3) {
-    if (!isNoReply(log[i]) || !isNoReply(log[i + 1])) record("use GitHub no-reply commit email");
-    record(checkText(log[i + 2]));
+    const [author, committer, message] = log.slice(i, i + 3);
+    const result = checkIdentity(author, committer, existing);
+    if (result === "reused") {
+      console.warn("GitHub reused a public author identity on main. Review web email privacy settings.");
+    } else if (result === "reject") {
+      record("use GitHub no-reply commit email");
+    }
+    record(checkCommitMessage(message));
   }
 
   // Check each new version once, including files deleted before the PR's final commit.
   const changes = git("log", "--format=", "--no-abbrev", "--raw", "-z", "-m",
-    "--no-renames", "--diff-filter=AMT", "HEAD", ...exclusions).split("\0");
+    "--no-renames", "--diff-filter=AMT", ...revisions).split("\0");
   const seen = new Set();
   for (let i = 0; i < changes.length - 1; i += 2) {
     const [, mode, , id] = changes[i].split(" ");
