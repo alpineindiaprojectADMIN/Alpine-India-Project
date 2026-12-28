@@ -27,7 +27,9 @@ The [Actions workflow](../.github/workflows/quality-checks.yml) runs on every pu
 
 `npm run qc` runs the checks above except Gitleaks, which runs separately. The browser tests use widths of 320, 390, 780, 781 and 1440 pixels. They block external fonts to reduce variability. Check live typography, multimedia, keyboard use and third-party links manually.
 
-The [privacy rules](../tests/privacy.mjs) use a baseline for historical identities and previously committed files. The current file scan and the Gitleaks history scan have no historical cutoff. For a suspected leak, follow the [security policy](../SECURITY.md).
+The [privacy rules](../tests/privacy.mjs) scan every tracked file. For identities, messages and intermediate file versions, they check the commits that the contributor adds to the base branch. The local comparison uses `upstream/main` when available, then `origin/main`. Fetch the latest base before testing. Gitleaks separately scans the entire reachable history.
+
+A pull request must use no-reply identities for all new commits. On a completed push to `main`, the audit compares the merge against the previous tip. If GitHub reused an existing author address during a web merge, the audit warns the maintainer to review email settings. A newly exposed address still fails the check. Commit messages and co-author lines are always checked in the new range. For a suspected leak, follow the [security policy](../SECURITY.md).
 
 ## Dependency updates
 
