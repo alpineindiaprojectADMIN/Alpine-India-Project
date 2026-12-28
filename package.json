@@ -25,6 +25,6 @@
     "parse5": "8.1.1",
     "secretlint": "15.4.0",
     "stylelint": "16.26.1",
-    "stylelint-config-recommended": "16.0.0"
+    "stylelint-config-recommended": "19.1.0"
   }
 }
