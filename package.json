@@ -5,13 +5,18 @@
     "node": "^22.22.2 || ^24.15.0 || >=26.0.0"
   },
   "scripts": {
-    "lint": "html-validate index.html && stylelint 'css/**/*.css' && eslint js tests *.mjs",
-    "check:site": "node tests/check-site.mjs",
+    "lint": "html-validate '*.html' && stylelint 'css/**/*.css' && eslint js tests tools content *.mjs",
+    "check:site": "node tools/build.mjs --check && node tests/check-site.mjs && node tools/templates.mjs --check && node tests/management.mjs && node tools/review.mjs",
     "check:secrets": "git ls-files -z | xargs -0 secretlint --no-glob --no-gitignore --",
     "check:privacy": "node tests/privacy-cases.mjs && node tests/check-privacy.mjs",
     "check:history": "bash tests/scan-history.sh",
     "test": "playwright test",
-    "qc": "npm run check:privacy && npm run check:secrets && npm run lint && npm run check:site && npm test"
+    "qc": "npm run check:privacy && npm run check:secrets && npm run lint && npm run check:site && npm test",
+    "build": "node tools/build.mjs",
+    "roadmap": "node tools/sync.mjs",
+    "templates": "node tools/templates.mjs",
+    "setup:community": "node tools/setup.mjs",
+    "review:content": "node tools/review.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",

@@ -2,17 +2,17 @@
 
 [Website](https://alpineindiaproject.com/) · [Contribute](CONTRIBUTING.md) · [Report an issue](https://github.com/alpineindiaprojectADMIN/Alpine-India-Project/issues/new/choose) · [Security](SECURITY.md)
 
-Alpine India Project brings attention to Indian winter athletes and mountain communities. This repository contains the public website, including the project’s mission, its priorities for the season and ways to get involved.
+AIP helps people find skiing and snowboarding information in India. The website brings together first-day guides, source-dated listings, a founder story, project disclosures and ways to help. The [current status](docs/current-status.md) distinguishes the development preview from the live release.
 
 ## Preview locally
 
-The website is a single HTML page with CSS and JavaScript. To preview it, run this command from the repository root with Python 3 installed.
+The generated HTML works directly from the repository root. Use Python 3 for a local preview. Only bind the preview to your own machine.
 
 ```sh
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-Open [localhost on port 8000](http://127.0.0.1:8000/). Refresh after making changes and press **Ctrl+C** to stop the server. The preview needs no build step, credentials or cloud account.
+Open [localhost on port 8000](http://127.0.0.1:8000/). Refresh after making changes and press **Ctrl+C** to stop the server. No cloud account or credentials are required. To edit content, install the pinned tools following [setup](CONTRIBUTING.md#preview-and-test) and run `npm run build` before refreshing. Include the generated HTML in your change.
 
 ## Make a contribution
 
@@ -31,12 +31,22 @@ Anyone can submit a pull request from a fork. The [contributor guide](CONTRIBUTI
 
 | Task | Start here |
 | --- | --- |
-| Edit copy, navigation, metadata or external links | [index.html](index.html) |
+| Edit navigation or metadata | [Shared layout](tools/layout.mjs) and [build](tools/build.mjs) |
+| Edit course dates, fees or locations | [Guide data](content/guide.mjs) and [source register](docs/research-sources.md) |
+| Check the roadmap or triage a suggestion | [Roadmap](docs/roadmap.md) and [private workflow](docs/community-management.md) |
 | Adjust typography, spacing or breakpoints | [css/style.css](css/style.css) |
 | Change mobile navigation or motion behaviour | [js/main.js](js/main.js) |
 | Update photos, the logo or the hero video | [assets](assets) and [media guidelines](CONTRIBUTING.md#content-and-media) |
 | Understand the domain, hosting and email | [Architecture](docs/architecture.md) |
 | Review a change, diagnose a check or roll back a release | [Maintainer guide](docs/development-workflow.md) |
+
+## Project handbook
+
+[Founder review and release decisions](docs/founder-review.md)
+
+- [Vision](docs/project-vision.md) · [Audit](docs/audit.md) · [Decisions](docs/decisions.md) · [Governance](docs/governance.md) · [Transparency](docs/transparency.md)
+- [Volunteer onboarding](docs/volunteer-onboarding.md) · [Content guide](docs/content-guidelines.md) · [Verification](docs/content-verification.md)
+- [Issue management](docs/issue-management.md) · [Draft backlog](docs/backlog.json) · [Security boundaries](docs/security.md) · [Release checklist](docs/deployment.md) · [Agent instructions](AGENTS.md)
 
 ## Community and licence
 

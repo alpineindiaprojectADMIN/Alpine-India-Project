@@ -1,0 +1,138 @@
+import { statuses } from "../content/site.mjs";
+export const board = {
+  title: "Alpine India Project · Community work",
+  field: "AIP stage",
+  stages: [
+    "Inbox",
+    "Community Ideas",
+    "Under Review",
+    "Backlog",
+    "Ready to Start",
+    "In Progress",
+    "Blocked",
+    "Awaiting Review",
+    "Completed",
+    "Archived",
+  ],
+};
+const groups = [
+  ["type", "idea feature bug research content design documentation community".split(" "), "156A56"],
+  [
+    "area",
+    "website mobile-app academy access connect games performance safety lab fund environment media operations".split(
+      " ",
+    ),
+    "13616E",
+  ],
+  ["priority", ["critical", "high", "medium", "low"], "A34413"],
+  [
+    "",
+    "good-first-issue help-wanted non-technical volunteer-friendly needs-research needs-verification founder-review publishable".split(
+      " ",
+    ),
+    "E5CD97",
+  ],
+  ["effort", ["1-hour", "half-day", "1-day", "multi-day"], "CBD5E1"],
+  ["roadmap", statuses, "8861AE"],
+];
+export const labels = groups.flatMap(([group, names, color]) =>
+  names.map((key) => ({ name: group ? group + ":" + key : key, color })),
+);
+export const templates = [
+  [
+    "idea",
+    "Community idea",
+    "idea",
+    "Describe the reviewed problem and audience",
+    "Propose a small experiment and link any duplicate",
+    "Consent and anonymisation reviewed. Define one observable improvement.",
+  ],
+  [
+    "proposal",
+    "Website feature",
+    "feature",
+    "Which page and user task need improving?",
+    "Describe the change, references and fallback",
+    "Works on mobile, with a keyboard and with scripts unavailable.",
+  ],
+  [
+    "mobile",
+    "Mobile application idea",
+    "idea",
+    "What fails on the mobile website?",
+    "Explain offline needs and a smaller web alternative",
+    "Compare with a web solution. Document data and cost limits.",
+  ],
+  [
+    "bug",
+    "Website bug",
+    "bug",
+    "Which page, device, browser or assistive tool?",
+    "Describe steps, actual and expected behaviour",
+    "Reproduce first. Verify the fix at the affected width and add a regression test.",
+  ],
+  [
+    "correction",
+    "Incorrect information",
+    "content",
+    "Which page and statement are outdated?",
+    "Give the correction, source URL and review date",
+    "Verify the correction and update affected pages and dates.",
+  ],
+  [
+    "research",
+    "Research task",
+    "research",
+    "What question needs answering and for whom?",
+    "List candidate primary sources and uncertainties",
+    "Record source, date, reviewer and unknowns. Avoid unsupported conclusions.",
+  ],
+  [
+    "content",
+    "Content creation",
+    "content",
+    "Who will read this and why?",
+    "Outline the piece, sources and rights",
+    "Confirm accuracy, permissions, accessible copy and image credits.",
+  ],
+  [
+    "design",
+    "Design task",
+    "design",
+    "Which interaction is difficult?",
+    "Describe expected states, breakpoints and constraints",
+    "Check contrast, keyboard focus, narrow widths and empty states.",
+  ],
+  [
+    "volunteer",
+    "Volunteer opportunity",
+    "community",
+    "What result needs help and how much time?",
+    "Describe skills, supervision and private contact route",
+    "Provide a bounded task, handoff and least-privilege access.",
+  ],
+  [
+    "destination",
+    "New destination",
+    "content",
+    "Which location and terrain category?",
+    "Cite local authority, known facilities, limitations and review date",
+    "Distinguish lift presence from operations and omit sensitive routes.",
+  ],
+  [
+    "institute",
+    "New training institute",
+    "research",
+    "Which provider, venue and courses?",
+    "Link official programme, entry rules, fees and calendar",
+    "Verify course scope and registration. No implied affiliation.",
+  ],
+  [
+    "event",
+    "Event or opportunity submission",
+    "content",
+    "Name organiser, discipline, location and dates",
+    "Cite official entry notice, eligibility, fees and deadline",
+    "Check local expiry and registration link. No athlete details.",
+  ],
+];

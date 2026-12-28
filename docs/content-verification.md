@@ -1,0 +1,9 @@
+# Verifying a listing
+
+1. Check the [source register](research-sources.md) and existing records. Prefer a current, dated notice from the organiser or district. Cross-check costs, operating claims and safety details. Seek a qualified human review for high-risk changes. Hold back disputed facts.
+2. Add a stable ID and source URLs in [guide data](../content/guide.mjs). Keep each location’s state, region, type, summary and evidence distinct. See the optional travel and facility fields in [the directory renderer](../tools/directories.mjs). Only a sourced option should enable a filter. Mark past or proposed training separately. Never offer self-guided backcountry routes.
+3. Set an individual `checked` ISO date when editing a record. The edition date is a fallback for the original batch only. Never advance the whole edition after checking one place. Give opportunities real start and end dates, an optional inclusive deadline, eligibility, fees, organiser, discipline, location and official registration source. Dates use India time. A schedule alone cannot establish vacancies.
+4. Run `npm run review:content` and `npm run build`. Review source links, the rendered changes and dates around midnight. Run QC. Record the evidence, reviewer role, uncertainties and next review in the PR.
+5. Recheck opportunities weekly, listings with courses monthly, other entries every 90 days and every listing before winter. Check immediately after a correction or disruption. During QC the reminder prints due records and emits an Actions warning. Without pushes it needs a manual run. Expired sessions are labelled in the calendar and disappear from homepage teasers with JavaScript. Without it only absolute published dates are shown.
+
+Route corrections privately. Suspend suspect claims while checking. Link any correction to public evidence, never to the reporter’s message. Keep an audit trail in the reviewed change.

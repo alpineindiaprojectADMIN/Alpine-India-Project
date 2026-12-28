@@ -4,6 +4,18 @@
 
 The website is static. GitHub Pages serves the files committed to `main`. GoDaddy manages the domain and DNS. AWS handles incoming email. A website release needs no access to the mail service.
 
+## Content and publication
+
+```mermaid
+flowchart LR
+    A[Reviewed records] --> B[Local Node build]
+    B --> C[Static HTML]
+    C --> D[GitHub checks]
+    D --> E[Administrator review]
+```
+
+The [generator](../tools/build.mjs) writes root HTML plus robots and sitemap. Committed pages work without a JavaScript runtime on the server. CI regenerates in memory and fails on drift. Browser JavaScript adds menus, date states, local filtering, optional video and the email draft. See [moderation](community-management.md). The public roadmap is a reviewed snapshot. No privileged fetch runs in the browser.
+
 ## Website and DNS
 
 ```mermaid
@@ -13,7 +25,7 @@ flowchart LR
     D["GoDaddy DNS"] -->|Site address| C
 ```
 
-The browser resolves [alpineindiaproject.com](https://alpineindiaproject.com/) through DNS, then requests the page and media from GitHub Pages. The site loads the Inter typeface from Google Fonts. Donation and social links open external sites. The repository contains no application server, checkout or database.
+The browser resolves [alpineindiaproject.com](https://alpineindiaproject.com/) through DNS, then requests the page and media from GitHub Pages. The site loads the Inter typeface from Google Fonts. Social links open external sites. Financial support routing is gated pending owner verification. The repository contains no application server, checkout or database.
 
 | Component | Configuration |
 | --- | --- |

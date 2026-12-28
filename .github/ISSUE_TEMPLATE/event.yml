@@ -1,0 +1,36 @@
+name: "Event or opportunity submission"
+description: "Name organiser, discipline, location and dates"
+labels: ["type:content"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Public tracking only. Send new community submissions to contactus@alpineindiaproject.com for private review first.
+        Never post original submissions, personal information or consent records.
+        Report security or privacy concerns via the [security policy](https://github.com/alpineindiaprojectADMIN/Alpine-India-Project/security/policy).
+  - type: textarea
+    id: scope
+    attributes:
+      label: "Name organiser, discipline, location and dates"
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: "Cite official entry notice, eligibility, fees and deadline"
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: "Acceptance criteria"
+      value: "Check local expiry and registration link. No athlete details."
+    validations:
+      required: true
+  - type: checkboxes
+    id: permission
+    attributes:
+      label: "Publication review"
+      options:
+        - label: "This material is cleared for public discussion and contains no private information."
+          required: true

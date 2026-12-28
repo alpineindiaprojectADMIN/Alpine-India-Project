@@ -21,11 +21,11 @@ The [Actions workflow](../.github/workflows/quality-checks.yml) runs on every pu
 | `npm run check:history` | Gitleaks scans reachable Git patches and commit messages. Requires a full clone. |
 | `npm run check:privacy` | Checks tracked files, media metadata, new commit identities and intermediate file versions for sensitive information. |
 | `npm run check:secrets` | Secretlint scans tracked files for recognised credentials. |
-| `npm run lint` | Validates the homepage, CSS and JavaScript. |
-| `npm run check:site` | Verifies the production domain, local links, anchors and assets. |
+| `npm run lint` | Validates all root HTML, CSS, JavaScript, data modules and tooling. |
+| `npm run check:site` | Checks generated output, domain, links, anchors, assets, templates, mock board setup and seasonal reminders. |
 | `npm test` | Runs Chromium layout and navigation tests, axe accessibility checks, reduced-motion checks and a Lighthouse mobile performance threshold of 70/100. |
 
-`npm run qc` runs the checks above except Gitleaks, which runs separately. The browser tests use widths of 320, 390, 780, 781 and 1440 pixels. They block external fonts to reduce variability. Check live typography, multimedia, keyboard use and third-party links manually.
+`npm run qc` runs the checks above except Gitleaks, which runs separately. The browser tests use widths of 320, 390, 768, 780, 781, 1024 and 1440 pixels. They block external fonts to reduce variability. Check live typography, multimedia, keyboard use and third-party links manually.
 
 The [privacy rules](../tests/privacy.mjs) scan every tracked file. For identities, messages and intermediate file versions, they check the commits that the contributor adds to the base branch. The local comparison uses `upstream/main` when available, then `origin/main`. Fetch the latest base before testing. Gitleaks separately scans the entire reachable history.
 

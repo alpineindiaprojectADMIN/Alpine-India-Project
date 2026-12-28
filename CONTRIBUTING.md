@@ -8,6 +8,8 @@ We welcome fixes, accessibility improvements, documentation, tests and correctio
 - **Suggesting content or a feature?** Explain who would benefit and link to a public source for factual corrections. Discuss larger changes before building them.
 - **Found a security or privacy concern?** Use the [private reporting process](SECURITY.md). Keep sensitive details out of public issues and pull requests.
 
+For a new community idea, email contactus@alpineindiaproject.com for private review first. Keep original submissions and contact details outside GitHub. See [volunteer onboarding](docs/volunteer-onboarding.md).
+
 Please follow the [code of conduct](CODE_OF_CONDUCT.md).
 
 ## Set up a fork
@@ -37,6 +39,8 @@ npx --no-install playwright install --only-shell chromium
 ```
 
 On Linux, add `--with-deps` to the Playwright command if browser libraries are missing. The tests use local ports 4173 and 9417. GitHub runs the same checks on the pull request.
+
+Edit programme data in [guide records](content/guide.mjs), public summaries in [the reviewed export](content/public-roadmap.json) and page copy in [templates](tools). Read the [content review guide](docs/content-verification.md). Run `npm run build` to regenerate static pages, robots and sitemap. Never edit generated HTML alone. For form templates, update [management definitions](tools/management.mjs) and run `npm run templates -- --write`.
 
 Stage the files you changed. The following example assumes a change to the mobile menu.
 

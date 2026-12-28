@@ -1,0 +1,36 @@
+name: "Content creation"
+description: "Who will read this and why?"
+labels: ["type:content"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Public tracking only. Send new community submissions to contactus@alpineindiaproject.com for private review first.
+        Never post original submissions, personal information or consent records.
+        Report security or privacy concerns via the [security policy](https://github.com/alpineindiaprojectADMIN/Alpine-India-Project/security/policy).
+  - type: textarea
+    id: scope
+    attributes:
+      label: "Who will read this and why?"
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: "Outline the piece, sources and rights"
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: "Acceptance criteria"
+      value: "Confirm accuracy, permissions, accessible copy and image credits."
+    validations:
+      required: true
+  - type: checkboxes
+    id: permission
+    attributes:
+      label: "Publication review"
+      options:
+        - label: "This material is cleared for public discussion and contains no private information."
+          required: true

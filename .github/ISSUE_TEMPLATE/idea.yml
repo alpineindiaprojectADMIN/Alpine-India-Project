@@ -1,0 +1,36 @@
+name: "Community idea"
+description: "Describe the reviewed problem and audience"
+labels: ["type:idea"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Public tracking only. Send new community submissions to contactus@alpineindiaproject.com for private review first.
+        Never post original submissions, personal information or consent records.
+        Report security or privacy concerns via the [security policy](https://github.com/alpineindiaprojectADMIN/Alpine-India-Project/security/policy).
+  - type: textarea
+    id: scope
+    attributes:
+      label: "Describe the reviewed problem and audience"
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: "Propose a small experiment and link any duplicate"
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: "Acceptance criteria"
+      value: "Consent and anonymisation reviewed. Define one observable improvement."
+    validations:
+      required: true
+  - type: checkboxes
+    id: permission
+    attributes:
+      label: "Publication review"
+      options:
+        - label: "This material is cleared for public discussion and contains no private information."
+          required: true

@@ -11,3 +11,7 @@
 - [ ] I reviewed the diff and commits for credentials, personal data and sensitive media metadata.
 - [ ] I documented any changes to workflows, dependencies, DNS or external destinations.
 - [ ] I have permission to publish any new content and included the relevant credits.
+- [ ] I included source URLs, review dates and relevant limitations for factual changes.
+- [ ] Public summaries have permission and contain no private originals or contact fields.
+- [ ] I regenerated affected pages and issue forms and checked expiry, mobile and keyboard behaviour.
+- [ ] I flagged any safety, financial, access or publishing changes for human review.

@@ -1,0 +1,92 @@
+[
+  {
+    "id": "website",
+    "approved": true,
+    "title": "Launch a home for AIP",
+    "category": "Website",
+    "initiative": "Lab",
+    "status": "Delivered",
+    "progress": "The first site is online. The next question is what people need when they land here."
+  },
+  {
+    "id": "training",
+    "approved": true,
+    "title": "Compare training institutes",
+    "category": "Training",
+    "initiative": "Academy",
+    "status": "In Progress",
+    "progress": "Checking course levels, fees and dates against published programmes. Help spot differences between brochures."
+  },
+  {
+    "id": "rental",
+    "approved": true,
+    "title": "Compare equipment rentals",
+    "category": "Equipment",
+    "initiative": "Access",
+    "status": "Suggested",
+    "progress": "Can a first-time visitor see whether boots, helmet and fitting are included before travelling?"
+  },
+  {
+    "id": "safety",
+    "approved": true,
+    "title": "Find mountain safety resources",
+    "category": "Safety",
+    "initiative": "Mountain Safety & Rescue",
+    "status": "Suggested",
+    "progress": "Qualified educators could check public risk resources for each area."
+  },
+  {
+    "id": "mentors",
+    "approved": true,
+    "title": "Meet a mentor",
+    "category": "Community",
+    "initiative": "Connect",
+    "status": "Suggested",
+    "progress": "Explore a way to ask for advice without listing anyone’s phone number."
+  },
+  {
+    "id": "grassroots",
+    "approved": true,
+    "title": "What would a first freeride event need?",
+    "category": "Competitions",
+    "initiative": "Games",
+    "status": "Exploring",
+    "progress": "Early discussions only. Local organisers and safety teams would need to assess feasibility."
+  },
+  {
+    "id": "calendar",
+    "approved": true,
+    "title": "Follow competition notices",
+    "category": "Athletes",
+    "initiative": "Performance",
+    "status": "Suggested",
+    "progress": "Collect official entry rules and closing dates in one place."
+  },
+  {
+    "id": "funding",
+    "approved": true,
+    "title": "Explain sponsorship options",
+    "category": "Partnerships",
+    "initiative": "Fund",
+    "status": "Suggested",
+    "progress": "A guide could explain what to ask before sharing a proposal with a sponsor."
+  },
+  {
+    "id": "gulmarg-story",
+    "approved": true,
+    "title": "Tell a story from Gulmarg",
+    "category": "Community",
+    "initiative": "Connect",
+    "status": "Exploring",
+    "progress": "Documentary planning has been explored. Participation, rights and production are unconfirmed."
+  },
+  {
+    "id": "cleanup",
+    "approved": true,
+    "title": "Plan a local cleanup",
+    "category": "Environment",
+    "initiative": "Access",
+    "status": "Suggested",
+    "progress": "Start with residents’ priorities and a verified waste collection point."
+  }
+]
