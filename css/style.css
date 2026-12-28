@@ -12,6 +12,7 @@
   --line: #e4d9c8;
   --pill: #fff0db;
   --accent: #ff9933;
+  --accent-text: #a84b00;
   --support: #138808;
   --header-height: 80px;
 }
@@ -262,7 +263,7 @@ main {
 }
 
 .eyebrow {
-  color: var(--accent);
+  color: var(--accent-text);
   font-size: 22px;
   font-style: italic;
   font-weight: 700;
@@ -336,7 +337,7 @@ main {
   font-weight: 600;
   font-style: italic;
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .section-meta {
@@ -476,7 +477,7 @@ main {
 }
 
 .story-number {
-  color: var(--accent);
+  color: var(--accent-text);
   font-size: 28px;
   font-style: italic;
   font-weight: 700;
@@ -817,5 +818,15 @@ main {
   .footer {
     font-size: 16px;
     padding: 20px 0 34px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .hero-scroll-arrow {
+    animation: none;
   }
 }

@@ -1,3 +1,9 @@
+// Retain the poster when the visitor prefers reduced motion or playback is blocked.
+const heroVideo = document.querySelector(".hero-video");
+if (heroVideo && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  heroVideo.play().catch(() => {});
+}
+
 const siteHeader = document.querySelector(".site-header");
 const menuToggle = document.querySelector(".menu-toggle");
 const mainNav = document.getElementById("main-nav");

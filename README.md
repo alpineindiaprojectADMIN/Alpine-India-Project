@@ -8,14 +8,19 @@ The site is a single HTML page with responsive CSS and a small JavaScript menu. 
 
 ## How a change goes live
 
+Follow the [contributor guide](CONTRIBUTING.md) and [review workflow](docs/development-workflow.md) for every change.
+
 ```mermaid
 flowchart TD
     edit["Edit a page, style or asset"] --> preview["Preview locally on desktop and mobile"]
     preview --> check{"Do the checks pass?"}
     check -->|No| edit
     check -->|Yes| commit["Commit the changes"]
-    commit --> main["Push or merge into main"]
-    main --> pages["GitHub Pages builds and deploys"]
+    commit --> main["Push the branch and open a PR"]
+    main --> qc{"AIP quality passes?"}
+    qc -->|No| edit
+    qc -->|Yes| merge["Admin reviews and merges into main"]
+    merge --> pages["GitHub Pages builds and deploys"]
     pages --> live["Verify alpineindiaproject.com"]
 ```
 
