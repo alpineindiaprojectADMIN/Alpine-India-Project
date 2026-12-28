@@ -1,8 +1,8 @@
 # Public roadmap
 
-[Local preview](../roadmap.html) · [Structured draft backlog](backlog.json) · [Board guide](issue-management.md)
+[Public roadmap](https://alpineindiaproject.com/roadmap.html) · [Structured draft backlog](backlog.json) · [Board guide](issue-management.md)
 
-The founder’s brief supplies the starting proposals. Entries in [the export](../content/public-roadmap.json) are editorial selections for this preview, pending owner review before publication. They do not represent submitted votes or contributors. Private submissions never belong in that file, including records with approval set to false.
+The founder’s brief supplies the starting proposals. Entries in [the export](../content/public-roadmap.json) are reviewed public summaries. The original launch is recorded in [PR 8](https://github.com/alpineindiaprojectADMIN/Alpine-India-Project/pull/8). Each of the other nine starting summaries links to its corresponding public issue. They do not represent submitted votes or contributors. Private submissions never belong in that file, including records with approval set to false.
 
 1. Keep the directory, first-day guidance and corrections usable on a narrow screen.
 2. Validate the public summaries and course calendar with people who use them. Test one complete private moderation handoff.

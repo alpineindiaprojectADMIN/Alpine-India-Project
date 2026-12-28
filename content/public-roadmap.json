@@ -15,7 +15,8 @@
     "category": "Training",
     "initiative": "Academy",
     "status": "In Progress",
-    "progress": "Checking course levels, fees and dates against published programmes. Help spot differences between brochures."
+    "progress": "Checking course levels, fees and dates against published programmes. Help spot differences between brochures.",
+    "issue": 10
   },
   {
     "id": "rental",
@@ -24,7 +25,8 @@
     "category": "Equipment",
     "initiative": "Access",
     "status": "Suggested",
-    "progress": "Can a first-time visitor see whether boots, helmet and fitting are included before travelling?"
+    "progress": "Can a first-time visitor see whether boots, helmet and fitting are included before travelling?",
+    "issue": 21
   },
   {
     "id": "safety",
@@ -33,7 +35,8 @@
     "category": "Safety",
     "initiative": "Mountain Safety & Rescue",
     "status": "Suggested",
-    "progress": "Qualified educators could check public risk resources for each area."
+    "progress": "Qualified educators could check public risk resources for each area.",
+    "issue": 20
   },
   {
     "id": "mentors",
@@ -42,7 +45,8 @@
     "category": "Community",
     "initiative": "Connect",
     "status": "Suggested",
-    "progress": "Explore a way to ask for advice without listing anyone’s phone number."
+    "progress": "Explore a way to ask for advice without listing anyone’s phone number.",
+    "issue": 25
   },
   {
     "id": "grassroots",
@@ -51,7 +55,8 @@
     "category": "Competitions",
     "initiative": "Games",
     "status": "Exploring",
-    "progress": "Early discussions only. Local organisers and safety teams would need to assess feasibility."
+    "progress": "Early discussions only. Local organisers and safety teams would need to assess feasibility.",
+    "issue": 33
   },
   {
     "id": "calendar",
@@ -60,7 +65,8 @@
     "category": "Athletes",
     "initiative": "Performance",
     "status": "Suggested",
-    "progress": "Collect official entry rules and closing dates in one place."
+    "progress": "Collect official entry rules and closing dates in one place.",
+    "issue": 12
   },
   {
     "id": "funding",
@@ -69,7 +75,8 @@
     "category": "Partnerships",
     "initiative": "Fund",
     "status": "Suggested",
-    "progress": "A guide could explain what to ask before sharing a proposal with a sponsor."
+    "progress": "A guide could explain what to ask before sharing a proposal with a sponsor.",
+    "issue": 24
   },
   {
     "id": "gulmarg-story",
@@ -78,7 +85,8 @@
     "category": "Community",
     "initiative": "Connect",
     "status": "Exploring",
-    "progress": "Documentary planning has been explored. Participation, rights and production are unconfirmed."
+    "progress": "Documentary planning has been explored. Participation, rights and production are unconfirmed.",
+    "issue": 32
   },
   {
     "id": "cleanup",
@@ -87,6 +95,7 @@
     "category": "Environment",
     "initiative": "Access",
     "status": "Suggested",
-    "progress": "Start with residents’ priorities and a verified waste collection point."
+    "progress": "Start with residents’ priorities and a verified waste collection point.",
+    "issue": 31
   }
 ]
