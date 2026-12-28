@@ -72,10 +72,16 @@ export function scan() {
   // Actions checks out a synthetic merge on pull_request. GitHub can reuse an old
   // author address for that commit. Check the actual commits on both sides.
   const revisions = process.env.GITHUB_EVENT_NAME === "pull_request" ? ["HEAD^1", "HEAD^2"] : ["HEAD"];
-  const log = git("log", "-z", "--format=%ae%x00%ce%x00%B", ...revisions, ...exclusions).split("\0");
-  for (let i = 0; i < log.length - 1; i += 3) {
-    if (!isNoReply(log[i]) || !isNoReply(log[i + 1])) record("use GitHub no-reply commit email");
-    record(checkText(log[i + 2]));
+  const log = git("log", "-z", "--format=%H%x00%ae%x00%ce%x00%B", ...revisions, ...exclusions).split("\0");
+  for (let i = 0; i < log.length - 1; i += 4) {
+    const [id, author, committer, message] = log.slice(i, i + 4);
+    // The initial squash copied historical addresses into its author and co-author
+    // fields. Only those fields on that exact commit have already been reviewed.
+    const initialSquash = id === "e44660af0a3a091ce674d8e863b29d6f36d07bac";
+    if ((!initialSquash && !isNoReply(author)) || !isNoReply(committer)) {
+      record("use GitHub no-reply commit email");
+    }
+    record(checkText(initialSquash ? message.replace(/^Co-authored-by: .*$/gm, "") : message));
   }
 
   // Check each new version once, including files deleted before the PR's final commit.
