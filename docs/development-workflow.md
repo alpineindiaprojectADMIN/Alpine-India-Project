@@ -9,7 +9,8 @@ Direct new contributors to the [fork workflow](../CONTRIBUTING.md#set-up-a-fork)
 1. **Inspect the diff before approving a run.** For an external fork, check workflows, package scripts, dependencies, tests and configuration before allowing GitHub Actions to execute them. Use GitHub-hosted runners. Keep credentials out of the review environment.
 2. **Review the proposed change.** Check the problem, scope and evidence. Confirm the use of media is authorised, verify any external destinations and look for private information in screenshots and commits. Review changes to the domain, donation links and security checks especially closely.
 3. **Check the latest revision.** Resolve review threads and confirm **AIP quality** passed against the current `main`. Recheck the diff after new commits. A green check covers only what the workflow actually tested.
-4. **Merge as an administrator.** Prefer a squash merge with a clear summary for a single change. Use a GitHub no-reply address. Watch the [Pages deployment](https://github.com/alpineindiaprojectADMIN/Alpine-India-Project/deployments) for the merge commit.
+4. **Merge as an administrator.** Prefer a squash merge with a clear summary for a single change. Enable **Keep my email addresses private** in [GitHub email settings](https://github.com/settings/emails). Check the author and any co-author lines in the merge preview. Preserve attribution using the contributors’ GitHub no-reply addresses. Local Git settings do not control web merges.
+5. **Verify the release.** Check the [Pages deployment](https://github.com/alpineindiaprojectADMIN/Alpine-India-Project/deployments) and the push audit for the merge commit. The final commit’s author and message are created at merge time, after the PR checks.
 
 ## Quality checks
 
