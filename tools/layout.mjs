@@ -55,7 +55,7 @@ export function page(slug, title, description, content) {
           `<a href="${path(key)}"${key === slug ? ' aria-current="page"' : ""}>${label}</a>`,
       )
       .join("\n");
-  const script = { academy: "academy", "respect-the-mountains": "pledge" }[slug];
+  const script = { academy: "academy", conditions: "forecast", "respect-the-mountains": "pledge" }[slug];
   const name = escape(title + " | Alpine India Project");
   return `<!DOCTYPE html>
 <!-- Generated with npm run build. Edit content and tools instead. -->
@@ -67,7 +67,7 @@ export function page(slug, title, description, content) {
   <meta name="description" content="${escape(description)}" />
   <meta name="author" content="Alpine India Project" />
   <meta name="referrer" content="no-referrer" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; object-src 'none'; base-uri 'none'; form-action 'none'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self';${slug === "conditions" ? " connect-src 'self' https://api.open-meteo.com;" : ""} script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; object-src 'none'; base-uri 'none'; form-action 'none'" />
   <link rel="canonical" href="${url}" />
   <meta property="og:title" content="${name}" />
   <meta property="og:type" content="website" />

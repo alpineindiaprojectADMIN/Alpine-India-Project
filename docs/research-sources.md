@@ -39,6 +39,18 @@ The [IMD district warnings](https://mausam.imd.gov.in/responsive/districtWiseWar
 
 Sharing transport, bringing a refillable bottle and asking before taking photos are voluntary AIP suggestions. The pledge records no participation or environmental outcome. [Proposal #31](https://github.com/alpineindiaprojectADMIN/Alpine-India-Project/issues/31) establishes interest only. Confirm the local organiser, permissions, collection arrangements and date before announcing an event.
 
+## Forecast pilot · 29 December 2026
+
+The [Open-Meteo forecast API](https://open-meteo.com/en/docs) documents grid selection, elevation, hourly intervals, daily aggregation and variable units. Its automatic selection combines models with different update schedules. The API response provides forecast times, not a single reliable model issue time. Retrieval time and AIP’s display expiry are explicit. The [non-commercial terms](https://open-meteo.com/en/terms) permit voluntary tips. Review [usage limits](https://open-meteo.com/en/pricing) before launch and if funding, promotion or traffic changes. Credit the provider under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) and state rounding and visibility conversion.
+
+| Area | Reference point | Check |
+| --- | --- | --- |
+| Gulmarg | [GeoNames 1270743](https://www.geonames.org/1270743/) via [Open-Meteo geocoding](https://open-meteo.com/en/docs/geocoding-api) | Baramulla district, matching the directory. The pilot uses the settlement. |
+| Auli | [GeoNames 13427347](https://www.geonames.org/13427347/) via Open-Meteo geocoding | Select Chamoli, not the first match for Auli. The returned elevation falls within [Chamoli district’s published range](https://chamoli.gov.in/tourist-place/auli/). |
+| Solang Valley | [Solang village](https://www.openstreetmap.org/node/402282690) from [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), checked via [Mapcarta](https://mapcarta.com/N402282690) | Near Manali in Kullu, outside the similarly named Uttarkashi result. No summit coverage assumed. |
+
+Points are rounded to three decimal places. All three returned seven days and 168 hourly timestamps in India time in a local Chromium check. Model cells can differ from the requested coordinates by several kilometres. Reject mismatched units, distant cells, missing time ranges and reversed daily temperature ranges. The location and elevation bounds in the script are pilot sanity checks, not a guarantee of local accuracy. Neither station depth nor official avalanche warnings are derived from this feed. Recheck weekly in season and after provider changes. A local reviewer still needs to compare reports and review safety wording.
+
 ## Research queue
 
 - Confirm ski venues and dates directly in Sikkim, Tawang, Munsiyari and Lahaul. Check public notices for Ladakh projects, seasonal permits and closures.

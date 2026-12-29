@@ -8,7 +8,7 @@
   <meta name="description" content="Find official weather, snow and avalanche information, emergency contacts and a printable checklist for Indian ski areas." />
   <meta name="author" content="Alpine India Project" />
   <meta name="referrer" content="no-referrer" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; object-src 'none'; base-uri 'none'; form-action 'none'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://api.open-meteo.com; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; object-src 'none'; base-uri 'none'; form-action 'none'" />
   <link rel="canonical" href="https://alpineindiaproject.com/conditions.html" />
   <meta property="og:title" content="Mountain weather and warnings in India | Alpine India Project" />
   <meta property="og:type" content="website" />
@@ -23,6 +23,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/css/style.css" />
   <script src="/js/main.js" defer></script>
+  <script src="/js/forecast.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -43,12 +44,63 @@
 <main id="main">
 <div class="intro"><div class="page-width">
 <p class="eyebrow">Mountain day · India</p><h1>Weather and warnings</h1>
-<p class="lead">Open the original forecast and warnings for your destination. AIP has no live readings or patrol feed. Check the issue date and local time on every report.</p><div class="actions"><a href="#weather" class="btn">Weather and snow <span aria-hidden="true">↗</span></a><a href="#bulletins" class="">Avalanche bulletins <span aria-hidden="true">↗</span></a><a href="#checklist" class="">Day checklist <span aria-hidden="true">↗</span></a></div></div></div><aside class="emergency" aria-label="Emergency help"><div class="page-width">
+<p class="lead">Check forecasts for Gulmarg, Auli and Solang Valley. Look up official warnings before you leave.</p><div class="actions"><a href="#forecast" class="btn">Mountain forecast <span aria-hidden="true">↗</span></a><a href="#weather" class="">IMD warnings <span aria-hidden="true">↗</span></a><a href="#bulletins" class="">Avalanche bulletins <span aria-hidden="true">↗</span></a><a href="#checklist" class="">Day checklist <span aria-hidden="true">↗</span></a></div></div></div><aside class="emergency" aria-label="Emergency help"><div class="page-width">
   <div><strong>Emergency in India?</strong> Contact local patrol or call 112. Coverage varies. AIP cannot send help or see your location.</div>
   <a class="btn bright" href="tel:112">Call&nbsp;112</a>
 </div></aside>
+<section id="forecast" class="band "><div class="page-width">
+<h2>Mountain forecast</h2>
+<p>Compare hourly weather and seven days of predicted snowfall. Each forecast covers a local area. Upper slopes can have very different conditions.</p>
+  <p><strong>Model forecast only.</strong> Check <a href="#weather" class="">IMD observations and warnings <span aria-hidden="true">↗</span></a> and <a href="#bulletins" class="">avalanche bulletins <span aria-hidden="true">↗</span></a> separately. A forecast cannot confirm slope safety or lift access.</p>
+  <div id="forecast-app" hidden>
+    <div class="forecast-controls">
+      <label>Destination<select id="forecast-place"><option value="gulmarg" data-lat="34.054" data-lon="74.382">Gulmarg</option><option value="auli" data-lat="30.536" data-lon="79.572">Auli</option><option value="solang" data-lat="32.316" data-lon="77.157">Solang Valley</option></select></label>
+      <button type="button" class="btn" id="forecast-load" aria-describedby="forecast-privacy">Show forecast</button>
+    </div>
+    <p class="meta" id="forecast-privacy">When you request a forecast, Open-Meteo receives your IP address and the selected area’s coordinates. AIP doesn’t use your GPS. <a href="https://open-meteo.com/en/terms" class="">Provider terms <span aria-hidden="true">↗</span></a></p>
+    <p id="forecast-status" role="status"></p>
+    <div id="forecast-result" hidden>
+      <div class="forecast-summary">
+        <div>
+          <p class="eyebrow" id="forecast-hour"></p>
+          <h3 id="forecast-name">Area forecast</h3>
+          <strong id="forecast-temp"></strong>
+          <span id="forecast-feels"></span>
+        </div>
+        <div class="forecast-stats">
+          <div>Wind<strong id="forecast-wind"></strong></div>
+          <div>Peak gust · 1 h<strong id="forecast-gust"></strong></div>
+          <div>Visibility<strong id="forecast-visibility"></strong></div>
+          <div>Snowfall · 1 h<strong id="forecast-snow"></strong></div>
+        </div>
+      </div>
+      <p class="meta" id="forecast-stamp"></p>
+      <p class="meta">Weather data by <a href="https://open-meteo.com/" class="">Open-Meteo <span aria-hidden="true">↗</span></a> (<a href="https://creativecommons.org/licenses/by/4.0/" class="">CC BY 4.0 <span aria-hidden="true">↗</span></a>). Values rounded. Visibility converted to kilometres.</p>
+      <table class="forecast-table">
+        <caption>Next six hours · IST</caption>
+        <thead><tr><th scope="col">Time</th><th scope="col">Temp<br />°C</th><th scope="col">Wind<br />km/h</th><th scope="col">Gust<br />km/h</th><th scope="col">Snow<br />cm</th></tr></thead>
+        <tbody id="forecast-hours"></tbody>
+      </table>
+      <p class="meta">Snowfall and peak gusts cover the hour ending at the time shown. Unavailable values appear as “—”.</p>
+      <details>
+        <summary>Seven-day forecast</summary>
+        <table class="forecast-table">
+          <caption>Full calendar days · IST</caption>
+          <thead><tr><th scope="col">Date</th><th scope="col">Low<br />°C</th><th scope="col">High<br />°C</th><th scope="col">Gust<br />km/h</th><th scope="col">Snow<br />cm</th></tr></thead>
+          <tbody id="forecast-days"></tbody>
+        </table>
+        <p class="meta">Today’s totals include earlier hours. Snow is predicted new snowfall for the entire day. The Gulmarg station report below is a separate source for measured depth.</p>
+      </details>
+    </div>
+  </div>
+  <noscript><p>Interactive forecasts need JavaScript. Use the official forecasts and warnings below.</p></noscript>
+  <details><summary>Which places do these forecasts cover?</summary>
+    <p>Gulmarg in Baramulla and Auli in Chamoli use <a href="https://www.geonames.org/" class="">GeoNames <span aria-hidden="true">↗</span></a> place records. Solang Valley uses Solang village near Manali from <a href="https://www.openstreetmap.org/copyright" class="">© OpenStreetMap contributors <span aria-hidden="true">↗</span></a>. Points are rounded. Forecast grids can extend several kilometres from each point.</p>
+    <p>The elevation is Open-Meteo’s estimate for the forecast point. Times show when AIP retrieved the forecast and when to refresh it. Weather models update on different schedules.</p>
+  </details>
+</div></section>
 <section id="weather" class="band paper"><div class="page-width">
-<h2>Weather and snow</h2>
+<h2>Official weather and snow reports</h2>
 <p>Use the India Meteorological Department (IMD) forecast for temperature, wind and expected precipitation. Check the station and elevation. Conditions on a ridge can differ from those in town.</p>
   <div class="actions"><a href="https://mausam.imd.gov.in/" class="btn">IMD forecasts <span aria-hidden="true">↗</span></a><a href="https://mausam.imd.gov.in/responsive/districtWiseWarningGIS.php" class="">All district warnings <span aria-hidden="true">↗</span></a></div>
   <div class="region-links"><a href="https://mausam.imd.gov.in/imd_latest/contents/subdivisionwise-warning_mc.php?id=18"><strong>Jammu &amp; Kashmir and Ladakh</strong><span>Gulmarg, Pahalgam, Kargil</span><b>IMD warnings ↗</b></a><a href="https://mausam.imd.gov.in/imd_latest/contents/subdivisionwise-warning_mc.php?id=3"><strong>Himachal Pradesh</strong><span>Solang Valley, Narkanda, Jispa</span><b>IMD warnings ↗</b></a><a href="https://mausam.imd.gov.in/imd_latest/contents/subdivisionwise-warning_mc.php?id=14"><strong>Uttarakhand</strong><span>Auli, Dayara Bugyal, Khaliya Top</span><b>IMD warnings ↗</b></a></div>

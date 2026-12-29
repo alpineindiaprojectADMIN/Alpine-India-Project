@@ -23,6 +23,14 @@ The [Mountain Pledge](../respect-the-mountains.html#pledge) is a personal checkl
 
 Update [trip advice and commitments](../content/stewardship.mjs) alongside the [guide template](../tools/stewardship.mjs) and the [source register](research-sources.md). Recheck the local advisory before release. Verify video playback on an Indian connection and test the pledge with a screen reader on a phone.
 
+## Weather pilot
+
+Use **Weather and warnings** or a forecast link in Explore. Select Gulmarg, Auli or Solang Valley, then **Show forecast**. A link can select an area but cannot initiate the request. The [forecast script](../js/forecast.js) sends only the chosen [area point](../content/forecast.mjs), time settings and requested variables to Open-Meteo. The provider sees the visitor’s IP address. The request omits credentials and the referrer. No GPS permission, persistent forecast storage, background polling or API key is used.
+
+The large value is the next whole hour in India. Snowfall and maximum gust refer to the hour ending then. Daily values cover calendar days, including elapsed hours today. The retrieval time is separate from any model run time. AIP hides the result after at most 30 minutes or at the next hour, whichever comes first. A lost connection leaves the unexpired result visible with an offline notice. Changing destination or requesting a refresh clears the previous result.
+
+Check the [source register](research-sources.md) and inspect the selected coordinates on every change. The [browser tests](../tests/forecast.spec.mjs) use synthetic data. Before release, request each forecast on a phone in India, verify its elevation and timestamps against the provider, and ask a local practitioner to review the scope and wording. Compare official observations independently. Keep [issue #43](https://github.com/alpineindiaprojectADMIN/Alpine-India-Project/issues/43) open for measured station data and local review. If the provider or terms become unsuitable, remove the script mapping and forecast connection permission in [layout](../tools/layout.mjs), rebuild, and retain the official report links.
+
 ## What stays on the device
 
 The [Academy script](../js/academy.js) counts videos a visitor marks as watched. Selecting **Save on this device** stores the marked public video IDs in browser storage under `aip.academy.v1`. On a shared browser the next user can see the selection. Turning saving off removes that key. **Clear progress** also clears the ticks. If storage is blocked, the lessons remain available and the page explains the limitation. Quiz answers, trip notes, names and positions are never sent to AIP.
