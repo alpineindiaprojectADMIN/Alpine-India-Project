@@ -161,13 +161,13 @@ ${link(mail("Official opportunity notice"), "Suggest a listing", "btn bright")}`
   );
 export const directories = {
   explore: [
-    "Ski destinations in India",
-    "Compare Gulmarg skiing, Auli skiing, training at Solang and seasonal ski areas with official sources and access notes.",
+    "Where to ski and snowboard in India",
+    "Compare Gulmarg, Auli, Solang Valley and other Indian ski areas. Check access, equipment hire and beginner options against published sources.",
     explore,
   ],
   learn: [
     "Learn skiing and snowboarding in India",
-    "Plan a first lesson, compare equipment and course levels, and understand mountain risks in India.",
+    "Skis or a snowboard? Find out what to rent, what to pack and what to ask an instructor before your first lesson in India.",
     lessons +
       evidence({
         name: "Beginner guide",
@@ -185,13 +185,13 @@ export const directories = {
       }).replace('class="evidence"', 'class="evidence page-width"'),
   ],
   training: [
-    "Ski and snowboard training institutes",
-    "Find ski training and snowboarding courses in India. Compare eligibility, published fees and application links.",
+    "Ski and snowboard courses in India",
+    "Compare training institutes in India by course length, entry requirements and published fees. Follow the institutes’ own links to check how to apply.",
     training,
   ],
   opportunities: [
-    "Winter sports opportunities in India",
-    "Browse published ski and snowboard course dates and check how to verify competition entries.",
+    "IISM ski and snowboard course dates",
+    "Find skiing dates for Gulmarg and Kargil and snowboarding dates for Gulmarg. Check eligibility and confirm availability directly with IISM.",
     events,
   ],
 };

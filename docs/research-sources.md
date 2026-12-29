@@ -83,3 +83,9 @@ No same-day operator reports were verified for this release. Revisit the invento
 ## Website analytics · 30 December 2026 IST
 
 Reviewed the shared footer, security policy, [collection endpoint](https://developers.cloudflare.com/web-analytics/data-metrics/data-origin-and-collection/) and transparency disclosure against Cloudflare’s [privacy description](https://www.cloudflare.com/web-analytics/) and [report dimensions](https://developers.cloudflare.com/web-analytics/data-metrics/dimensions/). The idea draft and Mountain Pledge pages exclude the script. [Google’s HTML tag method](https://support.google.com/webmasters/answer/9008080?hl=en) allows the issuing account to verify ownership. Review account ownership privately before merging and check both services after deployment using the [release instructions](analytics.md). This review covers the analytics changes only.
+
+## Search metadata · 30 December 2026 IST
+
+Checked the shared site name against AIP’s header and the homepage identity against the canonical domain and existing logo. Reviewed Google Search Central’s guidance on [site names](https://developers.google.com/search/docs/appearance/site-names), [publishers](https://developers.google.com/search/docs/appearance/structured-data/organization), [titles](https://developers.google.com/search/docs/appearance/title-link) and [snippets](https://developers.google.com/search/docs/appearance/snippet). Search appearance and indexing remain Google's decisions.
+
+Compared seven descriptions and five titles with the published guides, Academy tracks, forecast controls and training directory. The [IISM winter programme](https://iismgulmarg.in/Course_Schedule.html) lists skiing at Gulmarg and Kargil and snowboarding at Gulmarg. The calendar description makes no availability claim. Recheck the metadata when these entries change. No new fees, qualifications, operational reports or safety advice were added.

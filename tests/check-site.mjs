@@ -18,8 +18,59 @@ function* attributes(node) {
   for (const child of node.childNodes ?? []) yield* attributes(child);
 }
 
-const documents = new Map(pages.map((path) => [path, [...attributes(parse(readFileSync(path, "utf8")))]]));
+const titles = new Set();
+const descriptions = new Set();
+const brand = "Alpine India Project";
+const canonicalURL = (file) => origin + "/" + (file === "index.html" ? "" : file);
 const sitemap = readFileSync("sitemap.xml", "utf8");
+const locations = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
+assert.deepEqual(locations.sort(), pages.map(canonicalURL).sort(), "Expected exactly one sitemap entry per page");
+assert(readFileSync("robots.txt", "utf8").split("\n").includes("Sitemap: " + origin + "/sitemap.xml"));
+
+function checkSearchMetadata(file, document) {
+  const html = document.childNodes.find((node) => node.tagName === "html");
+  const head = html.childNodes.find((node) => node.tagName === "head");
+  const attr = (node, key) => node.attrs?.find((a) => a.name === key)?.value;
+  const text = (node) => node.childNodes.map((child) => child.value).join("").trim();
+  function unique(tag, key, value) {
+    const nodes = head.childNodes.filter((n) => n.tagName === tag && (!key || attr(n, key) === value));
+    assert.equal(nodes.length, 1, file + " needs one " + (value || tag));
+    return nodes[0];
+  }
+  const title = text(unique("title"));
+  const description = attr(unique("meta", "name", "description"), "content")?.trim();
+  assert(title && !titles.has(title), "Missing or duplicate title in " + file);
+  assert(description && !descriptions.has(description), "Missing or duplicate description in " + file);
+  titles.add(title);
+  descriptions.add(description);
+  assert.equal(attr(unique("link", "rel", "canonical"), "href"), canonicalURL(file));
+  for (const [property, value] of Object.entries({ title, description, site_name: brand, url: canonicalURL(file) })) {
+    assert.equal(attr(unique("meta", "property", "og:" + property), "content"), value, file + " og:" + property);
+  }
+  for (const node of head.childNodes) {
+    if (node.tagName === "meta" && /^(robots|googlebot)$/i.test(attr(node, "name")))
+      assert.doesNotMatch(attr(node, "content"), /\b(noindex|none)\b/i, "Indexing blocked in " + file);
+  }
+  if (file === "index.html") {
+    const site = JSON.parse(text(unique("script", "type", "application/ld+json")));
+    assert.equal(site["@context"], "https://schema.org");
+    assert.equal(site["@type"], "WebSite");
+    assert.equal(site.name, brand);
+    assert.equal(site.alternateName, "AIP");
+    assert.equal(site.url, canonicalURL(file));
+    assert.equal(site.publisher["@type"], "Organization");
+    assert.equal(site.publisher.name, brand);
+    assert.equal(site.publisher.url, site.url);
+    assert.equal(site.publisher.logo, origin + "/assets/logos/logo.png");
+    assert(tracked.has("assets/logos/logo.png"));
+  }
+}
+
+const documents = new Map(pages.map((path) => {
+  const document = parse(readFileSync(path, "utf8"));
+  checkSearchMetadata(path, document);
+  return [path, [...attributes(document)]];
+}));
 
 // Exercise both integrations without credentials or a connection to either service.
 const sample = { cloudflareSiteToken: "a".repeat(32), googleVerification: "Z".repeat(43) };
@@ -58,10 +109,6 @@ for (const [path, elements] of documents) {
     assert.equal(JSON.parse(beacons[0]["data-cf-beacon"]).token, analytics.cloudflareSiteToken);
     assert(elements.some((a) => a.href === "/transparency.html#analytics"));
   }
-  const canonical = origin + "/" + (path === "index.html" ? "" : path);
-  assert(sitemap.includes("<loc>" + canonical + "</loc>"), "Missing sitemap route " + path);
-  assert(elements.some((a) => a.rel === "canonical" && a.href === canonical));
-  assert(elements.some((a) => a.property === "og:url" && a.content === canonical));
   const preview = elements.find((a) => a.property === "og:image");
   assert(
     preview?.content.startsWith(origin + "/") && tracked.has(preview.content.slice(origin.length + 1)),
@@ -93,4 +140,4 @@ for (const [path, elements] of documents) {
     }
   }
 }
-console.log("Verified CNAME, internal links and local media in", pages.length, "page(s)");
+console.log("Verified CNAME, search metadata, sitemap, internal links and local media in", pages.length, "page(s)");

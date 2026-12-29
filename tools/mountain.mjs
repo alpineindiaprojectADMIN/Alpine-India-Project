@@ -94,6 +94,14 @@ const weather = intro(
 );
 
 export const mountain = {
-  academy: ["AIP Academy", "Explore free skiing, snowboarding, safety and mountain care videos, with optional progress saved on your device.", academy],
-  conditions: ["Mountain weather and warnings in India", "Compare estimated snow depth, fresh snowfall, forecasts and facility reports. Find official warnings and a printable checklist for Indian ski areas.", weather],
+  academy: [
+    "Free ski and snowboard videos for beginners",
+    "Learn about boots, stopping and turning. Watch free videos on skiing, snowboarding and mountain safety, then try the AIP Academy quiz.",
+    academy,
+  ],
+  conditions: [
+    "Gulmarg, Auli and Solang Valley snow forecasts",
+    "See snow depth estimates, recent snowfall and 24-hour forecasts for Gulmarg, Auli and Solang Valley. Find lift information and official weather warnings.",
+    weather,
+  ],
 };

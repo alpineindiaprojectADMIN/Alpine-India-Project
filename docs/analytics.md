@@ -30,3 +30,12 @@ The site checks validate the tags and page exclusions in the generated HTML. Bro
 ## Change and rollback
 
 Run `npm run build`, review generated changes including the [content register](content-verification.md), then run `npm run qc` and `npm run check:history`. Publish through a reviewed PR. Set either value to null and repeat the release steps to remove its markup. Review Search Console ownership separately before removing a verification method. Removing website code does not delete provider accounts or historic reports.
+
+## Search visibility
+
+Each page has a distinct title and description. The homepage names Alpine India Project (AIP) as the website and publisher in JSON-LD. Keep the name, logo and canonical URL consistent with the public site. Only describe services and information visitors can find on that page. Review the calendar title and description whenever the featured institutes, locations or disciplines change.
+
+1. After deployment, check the homepage, [forecast](https://alpineindiaproject.com/conditions.html), [training comparison](https://alpineindiaproject.com/training.html) and [course calendar](https://alpineindiaproject.com/opportunities.html) in [URL Inspection](https://support.google.com/webmasters/answer/9012289?hl=en). Compare the indexed version and the live page. Investigate exclusions or an unexpected Google-selected canonical. Inspect the homepage JSON-LD with the [Schema Markup Validator](https://validator.schema.org/).
+2. In [Search Console Performance](https://support.google.com/webmasters/answer/7576553?hl=en), filter by page, then look at the queries bringing impressions and clicks. Keep a private baseline for India and a separate view for all countries. Compare similar periods once a few weeks of data are available. Snowfall and course announcements can affect demand.
+3. For a query with many impressions and few clicks, check whether the title and opening paragraph answer the question. If visitors seek specific places, prioritise a useful guide with original local detail and direct sources. Avoid near-identical pages for different place names.
+4. Run `npm run check:site` before publishing. It checks generated HTML, search metadata, the homepage identity and sitemap entries. Only Search Console can show the property's actual indexing and query data. Google may select different titles and snippets.

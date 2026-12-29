@@ -2,6 +2,20 @@ import { pageMetrics } from "./analytics.mjs";
 import { analytics } from "../content/analytics.mjs";
 import { site } from "../content/site.mjs";
 export const origin = "https://alpineindiaproject.com";
+const brand = "Alpine India Project";
+const identity = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: brand,
+  alternateName: "AIP",
+  url: origin + "/",
+  publisher: {
+    "@type": "Organization",
+    name: brand,
+    url: origin + "/",
+    logo: origin + "/assets/logos/logo.png",
+  },
+};
 export const escape = (value) =>
   String(value)
     .replaceAll("&", "&amp;")
@@ -59,7 +73,10 @@ export function page(slug, title, description, content) {
       )
       .join("\n");
   const script = { academy: "academy", conditions: "forecast", "respect-the-mountains": "pledge" }[slug];
-  const name = escape(title + " | Alpine India Project");
+  const name = escape(title + " | " + brand);
+  const siteIdentity = slug === "index"
+    ? '\n  <script type="application/ld+json">' + JSON.stringify(identity).replaceAll("<", "\\u003c") + "</script>"
+    : "";
   return `<!DOCTYPE html>
 <!-- Generated with npm run build. Edit content and tools instead. -->
 <html lang="en">
@@ -68,10 +85,11 @@ export function page(slug, title, description, content) {
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>${name}</title>
   <meta name="description" content="${escape(description)}" />
-  <meta name="author" content="Alpine India Project" />
+  <meta name="author" content="${escape(brand)}" />
   <meta name="referrer" content="no-referrer" />${metrics.verification}
   <meta http-equiv="Content-Security-Policy" content="default-src 'self';${metrics.policy} style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; object-src 'none'; base-uri 'none'; form-action 'none'" />
-  <link rel="canonical" href="${url}" />
+  <link rel="canonical" href="${url}" />${siteIdentity}
+  <meta property="og:site_name" content="${escape(brand)}" />
   <meta property="og:title" content="${name}" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="${url}" />
