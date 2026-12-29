@@ -1,3 +1,4 @@
+import { operations } from "./facilities.mjs";
 import { forecast } from "./forecast.mjs";
 import { conditions, dayChecks, questions, regions, tracks } from "../content/mountain.mjs";
 import { sources } from "../content/guide.mjs";
@@ -61,12 +62,12 @@ const academy = intro(
 const weather = intro(
   "Mountain day · India",
   "Weather and warnings",
-  "Check forecasts for Gulmarg, Auli and Solang Valley. Look up official warnings before you leave.",
-  link("#forecast", "Mountain forecast", "btn") + link("#weather", "IMD warnings") + link("#bulletins", "Avalanche bulletins") + link("#checklist", "Day checklist"),
+  "Check snow reports for Gulmarg, Auli and Solang Valley. Look up facilities at all eight destinations and check official warnings before you leave.",
+  link("#forecast", "Snow report", "btn") + link("#facilities", "Lifts and facilities") + link("#weather", "IMD warnings") + link("#bulletins", "Avalanche bulletins") + link("#checklist", "Day checklist"),
 ) + `<aside class="emergency" aria-label="Emergency help"><div class="page-width">
   <div><strong>Emergency in India?</strong> Contact local patrol or call 112. Coverage varies. AIP cannot send help or see your location.</div>
   <a class="btn bright" href="tel:112">Call&nbsp;112</a>
-</div></aside>` + forecast + section(
+</div></aside>` + forecast + operations + section(
   "Official weather and snow reports",
   `<p>Use the India Meteorological Department (IMD) forecast for temperature, wind and expected precipitation. Check the station and elevation. Conditions on a ridge can differ from those in town.</p>
   <div class="actions">${link(conditions.forecast, "IMD forecasts", "btn")}${link(conditions.district, "All district warnings")}</div>
@@ -94,5 +95,5 @@ const weather = intro(
 
 export const mountain = {
   academy: ["AIP Academy", "Explore free skiing, snowboarding, safety and mountain care videos, with optional progress saved on your device.", academy],
-  conditions: ["Mountain weather and warnings in India", "Find official weather, snow and avalanche information, emergency contacts and a printable checklist for Indian ski areas.", weather],
+  conditions: ["Mountain weather and warnings in India", "Compare estimated snow depth, fresh snowfall, forecasts and facility reports. Find official warnings and a printable checklist for Indian ski areas.", weather],
 };

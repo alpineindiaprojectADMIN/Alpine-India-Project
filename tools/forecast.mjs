@@ -8,7 +8,7 @@ const choices = Object.entries(forecastPoints).map(([id, [lat, lon]]) => {
 });
 
 export const forecast = section(
-  "Snow and mountain weather",
+  "Snow report and forecast",
   `<p>Check the estimated snow depth, recent snowfall and what’s forecast for your next day on the mountain. Conditions on upper slopes can differ from the area shown.</p>
   <p><strong>Model estimates only.</strong> Check ${link("#weather", "IMD observations and warnings")} and ${link("#bulletins", "avalanche bulletins")} separately. A forecast cannot confirm slope safety or lift access.</p>
   <div id="forecast-app" hidden>
@@ -28,13 +28,17 @@ export const forecast = section(
         </div>
         <div class="snow-totals">
           <h4>New snowfall</h4>
-          <div>Last 24 hours<strong id="forecast-past-day"></strong></div>
+          <div>Fresh snow · past 24 h<strong id="forecast-past-day"></strong></div>
           <div>Last 7 days<strong id="forecast-past-week"></strong></div>
           <div>Next 24 hours<strong id="forecast-next-day"></strong></div>
         </div>
       </div>
+      <div class="snow-latest">
+        <div><h4>Last snowfall</h4><span id="forecast-last"></span></div>
+        <a id="forecast-facilities" href="#facilities">Lifts and facilities</a>
+      </div>
       <p class="meta" id="forecast-window"></p>
-      <p class="meta">Depth estimates all snow on the ground, including older layers. Zero new snowfall can still mean deep snow. Check local reports for piste coverage. A dash (—) means data is missing.</p>
+      <p class="meta">Depth includes older layers. Fresh snow estimates how much fell in the past 24 hours. The loose layer on a run may differ. Last snowfall groups consecutive snowy hours in the past week. A dash (—) means data is missing.</p>
       <div class="ride-weather">
         <h4 id="forecast-hour">Hourly forecast</h4>
         <div class="forecast-stats">
@@ -56,8 +60,7 @@ export const forecast = section(
         <tbody id="forecast-more" hidden></tbody>
       </table>
       <p class="meta">Snowfall and peak gusts cover the hour ending at the time shown.</p>
-      <details>
-        <summary>Seven-day forecast</summary>
+      <details open>\n        <summary>Seven-day forecast</summary>
         <table class="forecast-table">
           <caption>Full calendar days · IST</caption>
           <thead><tr><th scope="col">Date</th><th scope="col">Low<br />°C</th><th scope="col">High<br />°C</th><th scope="col">Gust<br />km/h</th><th scope="col">New snow<br />cm</th></tr></thead>

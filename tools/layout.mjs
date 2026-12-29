@@ -81,7 +81,7 @@ export function page(slug, title, description, content) {
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/css/style.css" />
-  <script src="/js/main.js" defer></script>${script ? `\n  <script src="/js/${script}.js" defer></script>` : ""}
+  <script src="/js/main.js" defer></script>${slug === "conditions" ? '\n  <script src="/js/facilities.js" defer></script>' : ""}${script ? `\n  <script src="/js/${script}.js" defer></script>` : ""}
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>

@@ -86,6 +86,24 @@
     return value(amounts.reduce((sum, cm) => sum + cm, 0), " cm");
   }
 
+  // Walk back only through complete model hours. A gap after snow could
+  // conceal a more recent event, and a gap within it obscures the total.
+  function latestSnowfall(snowfall, start, cutoff) {
+    const oldest = start - historyHours;
+    let last = start - 1;
+    while (last >= oldest && snowfall[last] === 0) last--;
+    if (last < oldest) return "None in the last 7 days";
+    if (snowfall[last] === null) return "Unknown · incomplete history";
+    let first = last;
+    while (first > oldest && snowfall[first - 1] > 0) first--;
+    const end = cutoff - (start - 1 - last) * hour;
+    const length = last - first + 1;
+    const partial = first === oldest || snowfall[first - 1] === null;
+    const interval = stamp(end - length * hour) + " – " + stamp(end) + " IST";
+    return interval + " · " + snowfallTotal(snowfall, first, length) +
+      (partial ? " (partial record)" : "") + " · Model estimate";
+  }
+
   function expandHours(expanded) {
     element("more").hidden = !expanded;
     element("expand").setAttribute("aria-expanded", String(expanded));
@@ -106,6 +124,7 @@
     element("past-day").textContent = snowfallTotal(h.snowfall, start - 24, 24);
     element("past-week").textContent = snowfallTotal(h.snowfall, start - historyHours, historyHours);
     element("next-day").textContent = snowfallTotal(h.snowfall, start, 24);
+    element("last").textContent = latestSnowfall(h.snowfall, start, cutoff);
     element("window").textContent = "Recent totals end at " + stamp(cutoff) +
       " IST. The 24-hour forecast runs from then to " + stamp(cutoff + 24 * hour) + " IST.";
     element("hour").textContent = "Weather · " + stamp(first) + " IST";
@@ -139,7 +158,7 @@
     active = undefined;
     clearTimeout(expiryTimer);
     result.hidden = true;
-    result.querySelector("details").open = false;
+    result.querySelector("details").open = true;
     status.textContent = message;
     button.disabled = false;
     button.textContent = "Show forecast";

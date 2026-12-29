@@ -33,6 +33,16 @@ The weather panel gives temperature, wind and visibility at the next whole hour.
 
 Check the [source register](research-sources.md) and inspect the selected coordinates on every change. The [browser tests](../tests/forecast.spec.mjs) use synthetic data. Before release, request each forecast on a phone in India, verify its elevation and timestamps against the provider, and ask a local practitioner to review the scope and wording. Compare official observations independently. Keep [issue #43](https://github.com/alpineindiaprojectADMIN/Alpine-India-Project/issues/43) open for measured station data and local review. If the provider or terms become unsuitable, remove the script mapping and forecast connection permission in [layout](../tools/layout.mjs), rebuild, and retain the official report links.
 
+## Last snowfall and facilities
+
+The report groups consecutive positive hourly snowfall estimates in the last 168 complete hours. It shows the most recent group and its sum. A gap after the last snowy hour makes the latest time unknown. A gap immediately before the group or the start of the seven-day record can truncate its amount. Fresh snow here means new precipitation over 24 hours. An actual loose surface layer requires a separate local measurement.
+
+[Facility records](../content/facilities.mjs) cover the eight destinations in Explore. Open a destination from [Lifts and facilities](../conditions.html#facilities) without requesting weather. The [generator](../tools/facilities.mjs) verifies notice fields. The [browser](../js/facilities.js) shows each active notice and its expiry, and counts only facilities explicitly confirmed open. With scripts disabled every status remains unconfirmed.
+
+For a status change, verify a public statement from the responsible operator for the exact facility. Add an optional `notice` with `status` (Open, Closed, Limited or On hold), `issued`, `expires` and the operator's HTTPS `url`. Use same-day India timestamps with minutes and the +05:30 offset. The source and notice must share an origin. Where the current inventory cites a district, inspection or study, review and replace that reference with the operator's own facility page before using a notice from that operator. A ticket listing, weather model, prior day or scheduled course cannot establish operation. Omit the notice when validity or authority is unclear.
+
+Review the operator publication and both time limits before merging, refresh the page digest, and remove withdrawn notices immediately. Static publishing requires a reviewed release for each update. No automated operator feed is connected. Keep [issue #52](https://github.com/alpineindiaprojectADMIN/Alpine-India-Project/issues/52) open for verified disruptions.
+
 ## What stays on the device
 
 The [Academy script](../js/academy.js) counts videos a visitor marks as watched. Selecting **Save on this device** stores the marked public video IDs in browser storage under `aip.academy.v1`. On a shared browser the next user can see the selection. Turning saving off removes that key. **Clear progress** also clears the ticks. If storage is blocked, the lessons remain available and the page explains the limitation. Quiz answers, trip notes, names and positions are never sent to AIP.

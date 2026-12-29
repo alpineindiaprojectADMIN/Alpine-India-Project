@@ -59,6 +59,20 @@ For example, at 08:40 IST the depth estimate is for 08:00. The last 24 hours inc
 
 One visitor action sends one request for 11 variables and 14 days. [Open-Meteo’s usage accounting](https://open-meteo.com/en/pricing) can count more than one API call for a request with over ten variables. Review usage and attribution before expanding coverage.
 
+## Resort facilities · 29 December 2026
+
+[Bergfex's resort overview](https://www.bergfex.com/zugspitze/) and Zugspitze's [snow report](https://zugspitze.de/en/Service-information/Weather) and [facility view](https://zugspitze.de/en/Service-information/Facilities) informed the separation of snow, forecast and operations. No foreign status data or assets are reused.
+
+| Destination | Evidence for the inventory |
+| --- | --- |
+| Gulmarg | [JKCCC](https://jammukashmircablecar.com/) lists Kongdori chairlift and its [gondola project](https://jammukashmircablecar.com/projects/gulmarg-gondola.html) describes two stages. IISM publishes [ski hire](https://iismgulmarg.in/Ski_Hire_Shop.html) and its [course calendar](https://iismgulmarg.in/Course_Schedule.html). |
+| Auli | [Chamoli district](https://chamoli.gov.in/tourist-place/auli/) names the ropeway and rope lifts. [Government study, table 7-3](https://mbda.gov.in/sites/default/files/shillong-peak-feasibility-reporteia-29-01-2021.pdf#page=80) lists the chairlift. GMVN tender 2026_GMVN_101385_1 also distinguishes ski and chair lifts. |
+| Solang Valley | [HP Public Works inspection](https://hppwd.hp.gov.in/sites/default/files/Newsolang%20ropeway%20inspection%20%281%29.pdf) identifies the ropeway. The inspection was in September 2025. [ABVIMAS](https://www.abvimas.org/course/basic-skiing-course/) lists Solang for ski training. |
+| Narkanda and Pahalgam | [Himachal Tourism](https://himachaltourism.gov.in/destination/skiing/) names instruction and hire at Narkanda. [JKCCC](https://jammukashmircablecar.com/projects/pahalgam-ski-lift.html) identifies a drag lift at Pahalgam. [Jawahar](https://www.jawaharinstitutepahalgam.com/pdf/CP%2026-27.pdf) names alternative course venues. |
+| Dayara, Kargil and Jispa | [NIM](https://www.nimindia.net/skiingcourse) names Dayara as a possible venue. [IISM](https://iismgulmarg.in/Course_Schedule.html) lists Kargil. [ABVIMAS](https://www.abvimas.org/center/jispa/) describes Jispa's training and hostel. |
+
+No same-day operator reports were verified for this release. Revisit the inventory in season and on any correction. Verify each new [operating notice](mountain-day.md) separately. The latest snowfall interval uses the model's hourly series and can include trace amounts. It cannot establish a measured surface layer or piste coverage.
+
 ## Research queue
 
 - Confirm ski venues and dates directly in Sikkim, Tawang, Munsiyari and Lahaul. Check public notices for Ladakh projects, seasonal permits and closures.

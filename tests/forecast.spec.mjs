@@ -55,6 +55,7 @@ test("Explore selects a reviewed point and only a user request contacts Open-Met
   expect(calls).toHaveLength(0);
   await page.locator("#forecast-load").press("Enter");
   await expect(page.locator("#forecast-name")).toHaveText("Auli · 2525 m");
+  await expect(page.locator("#forecast-facilities")).toHaveAttribute("href", "#facilities-auli");
   expect(calls).toHaveLength(1);
   const request = calls[0];
   const params = new URL(request.url()).searchParams;
@@ -84,12 +85,13 @@ test("Shows IST across midnight, distinguishes unknown, trace and zero, and expi
   await expect(page.locator("#forecast-snow")).toHaveText("—");
   await expect(page.locator("#forecast-next-day")).toHaveText("—");
   await expect(page.locator("#forecast-past-day")).toHaveText("0 cm");
+  await expect(page.locator("#forecast-last")).toHaveText("None in the last 7 days");
   const rows = page.locator("#forecast-hours tr");
   await expect(rows).toHaveCount(6);
   await expect(rows.nth(1).locator("th")).toHaveText("30 Dec 00:00");
   await expect(rows.nth(1).locator("td").last()).toHaveText("0");
   await expect(rows.nth(2).locator("td").last()).toHaveText("<0.1");
-  await page.getByText("Seven-day forecast", { exact: true }).click();
+  await expect(page.locator("#forecast-days")).toBeVisible();
   await expect(page.locator("#forecast-days tr")).toHaveCount(7);
   await expect(page.locator("#forecast-days th").first()).toHaveText("29 Dec");
   await expect(page.locator("#forecast-days th").last()).toHaveText("4 Jan");
@@ -115,6 +117,7 @@ test("A dry hour after a storm keeps depth, recent snow and future snow separate
   await page.route(api, (route) => route.fulfill({ json: data }));
   await page.goto("/conditions.html");
   await page.locator("#forecast-load").click();
+  await expect(page.locator("#forecast-last")).toHaveText("29 Dec 21:00 – 29 Dec 22:00 IST · 1 cm · Model estimate");
   await expect(page.locator("#forecast-depth")).toHaveText("98 cm");
   await expect(page.locator("#forecast-depth-time")).toContainText("29 Dec 22:00 IST");
   await expect(page.locator("#forecast-past-day")).toHaveText("4 cm");
@@ -129,6 +132,28 @@ test("A dry hour after a storm keeps depth, recent snow and future snow separate
   await expect(more.locator("td").last()).toHaveText("5");
   await page.getByRole("button", { name: "Show six hours" }).click();
   await expect(more).toBeHidden();
+});
+
+test("Last snowfall combines consecutive hours across midnight and flags partial history", async ({ page }) => {
+  const data = sample();
+  const snow = data.hourly.snowfall;
+  snow[cutoff - 30] = 7;
+  snow[cutoff - 22] = 0.2;
+  snow[cutoff - 21] = 1.1;
+  snow[cutoff + 1] = 5;
+  await page.route(api, (route) => route.fulfill({ json: data }));
+  await page.goto("/conditions.html");
+  await page.locator("#forecast-load").click();
+  const latest = page.locator("#forecast-last");
+  await expect(latest).toHaveText("28 Dec 23:00 – 29 Dec 01:00 IST · 1.3 cm · Model estimate");
+  snow[cutoff - 23] = null;
+  await page.locator("#forecast-load").click();
+  await expect(latest).toContainText("1.3 cm (partial record)");
+  snow[cutoff - 10] = null;
+  await page.locator("#forecast-load").click();
+  await expect(latest).toContainText("Unknown");
+  await page.locator("#forecast-facilities").click();
+  await expect(page.locator("#facilities-gulmarg")).toHaveJSProperty("open", true);
 });
 
 test("Missing depth and incomplete snowfall windows never become zero", async ({ page }) => {
@@ -146,6 +171,7 @@ test("Missing depth and incomplete snowfall windows never become zero", async ({
   data.hourly.snow_depth[cutoff] = 0;
   data.hourly.snowfall[cutoff] = null;
   await page.locator("#forecast-load").click();
+  await expect(page.locator("#forecast-last")).toContainText("Unknown");
   await expect(page.locator("#forecast-depth")).toHaveText("0 cm");
   await expect(page.locator("#forecast-past-day")).toHaveText("—");
 });
@@ -205,7 +231,7 @@ test("Loaded results work on small screens, pass accessibility checks and stay o
   await page.route(api, (route) => route.fulfill({ json: sample() }));
   await page.goto("/conditions.html");
   await page.locator("#forecast-load").click();
-  await page.locator("#forecast-result summary").click();
+  await expect(page.locator("#forecast-days")).toBeVisible();
   await page.locator("#forecast-expand").click();
   for (const width of [1280, 780, 390, 320]) {
     await page.setViewportSize({ width, height: 850 });

@@ -540,6 +540,18 @@ input[type="checkbox"] {
   display: block;
   margin-top: 0.8rem;
 }
+.snow-latest {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  background: white;
+  border-left: 4px solid #da711a;
+  padding: 1rem 1.25rem;
+  margin-bottom: 1rem;
+}
+.snow-latest h4,
 .snow-totals h4,
 .ride-weather h4 {
   margin: 0 0 0.75rem;
@@ -632,6 +644,64 @@ input[type="checkbox"] {
   }
   .forecast-table th:first-child {
     width: 26%;
+  }
+}
+
+.facility-list {
+  margin-block: 1.5rem;
+  border-bottom: 1px solid var(--line);
+}
+.facility-list details {
+  border-top: 1px solid var(--line);
+  padding-block: 0.5rem;
+}
+:where(.facility-list) summary {
+  font-size: 1.12rem;
+}
+.facility-count,
+.facility-state {
+  color: var(--muted);
+  font-weight: 500;
+  font-size: 0.9rem;
+}
+.facility-count {
+  float: right;
+}
+.facility-list ul {
+  list-style: none;
+  padding: 0;
+  margin: 0.5rem 0;
+}
+.facility-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 1rem;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+.facility-list strong,
+.facility-notice {
+  display: block;
+}
+.facility-list :where(li) a {
+  font-size: 0.9rem;
+}
+.facility-state {
+  padding: 0.25rem 0.65rem;
+  background: #e6ede4;
+}
+.facility-state.confirmed {
+  color: var(--green);
+  background: #ffdcab;
+  font-weight: 700;
+}
+@media (max-width: 620px) {
+  .facility-count {
+    float: none;
+    display: block;
   }
 }
 
@@ -1161,7 +1231,7 @@ nav a[aria-current] {
     padding-bottom: 1.4rem;
     border-bottom: 1px solid;
   }
-  body:has(#print-day) :is(.site-header, footer, .intro, #forecast, #weather, #bulletins, .actions, .meta, .skip) {
+  body:has(#print-day) :is(.site-header, footer, .intro, #forecast, #facilities, #weather, #bulletins, .actions, .meta, .skip) {
     display: none;
   }
   body:has(#print-day) main {
