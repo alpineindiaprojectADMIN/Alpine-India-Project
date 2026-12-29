@@ -193,7 +193,7 @@ const progress =
 export const foundation = {
   index: [
     "Skiing and snowboarding in India",
-    "Explore skiing in India, beginner snowboarding courses, training institutes and opportunities. Help improve winter sports information with AIP.",
+    "Plan your first ski or snowboard trip in India. Compare destinations and courses, check snow forecasts and learn the basics with free videos.",
     home,
   ],
   about: [
