@@ -28,9 +28,10 @@ const review = questions.map(({ prompt, choices, answer, why }, i) => `<fieldset
 const academy = intro(
   "AIP Academy · Free learning library",
   "Before your first run",
-  "Choose skis or a board, then explore both safety topics. Preview a lesson at home and bring your questions to an instructor on the snow.",
+  "Choose skis or a board, then learn how to share the slopes and care for the mountains. Preview a lesson at home and bring your questions to an instructor on the snow.",
   link("#skiing", "Skiing", "btn") + link("#snowboarding", "Snowboarding", "btn") +
-  link("#safety", "Slope safety") + link("#avalanche", "Avalanche awareness") + link("#review-lessons", "Quick quiz"),
+  link("#safety", "Slope safety") + link("#avalanche", "Avalanche awareness") +
+  link("#stewardship", "Respect the mountains") + link("#review-lessons", "Quick quiz"),
 ) + section(
   "Your watchlist",
   `<p>These English videos open on YouTube in a new tab. Mark what you’ve watched here. This is independent study, with no certificate or assessment of your skills.</p>
@@ -85,12 +86,12 @@ const weather = intro(
   <fieldset class="day-list"><legend>Day checklist</legend>${dayChecks.map((text) =>
     `<label><input type="checkbox" /> ${escape(text)}</label>`).join("")}</fieldset>
   <div class="trip-notes"><p>Destination and date</p><p>Meeting place and time</p><p>Local patrol contact</p><p>Last return transport</p></div>
-  <div class="actions"><button type="button" class="btn" id="print-day" hidden>Print or save PDF</button>${link("/learn.html#packing", "Packing guide")}${link("/academy.html#avalanche", "Avalanche awareness")}</div>
+  <div class="actions"><button type="button" class="btn" id="print-day" hidden>Print or save PDF</button>${link("/learn.html#packing", "Packing guide")}${link("/academy.html#avalanche", "Avalanche awareness")}${link("/respect-the-mountains.html#before", "Plan a low-waste trip")}</div>
   <p class="meta">${link(conditions.emergency, "India’s emergency response system")} · ${link(mail("Mountain information correction"), "Report a broken source")}</p>`,
   "checklist", "paper",
 );
 
 export const mountain = {
-  academy: ["AIP Academy", "Explore eight free skiing, snowboarding and safety videos, with optional progress saved on your device.", academy],
+  academy: ["AIP Academy", "Explore free skiing, snowboarding, safety and mountain care videos, with optional progress saved on your device.", academy],
   conditions: ["Mountain weather and warnings in India", "Find official weather, snow and avalanche information, emergency contacts and a printable checklist for Indian ski areas.", weather],
 };

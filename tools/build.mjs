@@ -4,8 +4,9 @@ import { foundation } from "./foundation.mjs";
 import { directories } from "./directories.mjs";
 import { community } from "./community.mjs";
 import { mountain } from "./mountain.mjs";
+import { stewardship } from "./stewardship.mjs";
 
-const pages = { ...foundation, ...community, ...directories, ...mountain };
+const pages = { ...foundation, ...community, ...directories, ...mountain, ...stewardship };
 function output(file, value) {
   if (process.argv.includes("--check")) {
     if (readFileSync(file, "utf8") !== value) throw new Error(file + " is stale. Run npm run build.");

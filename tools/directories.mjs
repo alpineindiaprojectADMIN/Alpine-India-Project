@@ -76,7 +76,7 @@ const explore =
   ) +
   section(
     "Find a place",
-    `<p>Filters reflect published sources. Confirm current transport, access, fees and lessons directly before booking.</p><div class="actions">${link("/conditions.html", "Weather and warnings", "btn")}${link("/learn.html#risk", "Read about mountain risks")}</div>` +
+    `<p>Filters reflect published sources. Confirm current transport, access, fees and lessons directly before booking.</p><div class="actions">${link("/conditions.html", "Weather and warnings", "btn")}${link("/learn.html#risk", "Read about mountain risks")}${link("/respect-the-mountains.html#before", "Visiting responsibly")}</div>` +
       directory,
   );
 const training =
@@ -111,6 +111,7 @@ const training =
   ) +
   section(
     "Choosing a course",
+    `<p>Ask the organiser about refill points, waste collection and local access rules. ${link("/respect-the-mountains.html", "Plan a low-waste trip")}</p>` +
     link("/learn.html#levels", "Understand the levels") +
       " · " +
       link("/opportunities.html", "Browse dates"),

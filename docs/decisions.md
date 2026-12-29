@@ -7,6 +7,7 @@
 | Use the existing film on demand | Avoid a large automatic transfer and unwanted movement. The poster is a compressed still from the existing clip. | Actual mobile evidence supports another choice |
 | Private mail drafts and human review | Works without a new processor or public account. No delivery guarantee. | Volume justifies a separately approved endpoint |
 | Reviewed roadmap snapshot | No browser credential or uncontrolled publication. Interest arrives by email. | Staff can operate a moderated voting service |
+| Keep the Mountain Pledge on the page | A private checklist needs no identity, stored answers or public tally. Local cleanup planning stays separate. | A community partner requests an event with a reviewed privacy and waste management plan |
 | Keep integrations optional | The owner confirmed the external support link. Visitors can also contact the community directly. | A destination changes or visitors report access problems |
 | Retain existing MIT licence and QC | Preserves prior terms, protections and media caveats. | Owner and rights holders authorise a change |
 

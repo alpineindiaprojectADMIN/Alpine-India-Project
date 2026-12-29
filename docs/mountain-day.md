@@ -15,6 +15,14 @@ flowchart LR
     E --> F[Print a day checklist]
 ```
 
+## Mountain care
+
+The [fifth Academy topic](../academy.html#stewardship) pairs two short videos with a question about food waste. The [guide](../respect-the-mountains.html) covers preparation, conduct on snow and the trip home. The printable day checklist includes a refillable bottle and a waste bag.
+
+The [Mountain Pledge](../respect-the-mountains.html#pledge) is a personal checklist. Its [script](../js/pledge.js) uses the current page only. It sends nothing and writes no storage. Without JavaScript the five checkboxes still work. AIP cannot count participants. The [local cleanup](../roadmap.html#cleanup) remains a proposal.
+
+Update [trip advice and commitments](../content/stewardship.mjs) alongside the [guide template](../tools/stewardship.mjs) and the [source register](research-sources.md). Recheck the local advisory before release. Verify video playback on an Indian connection and test the pledge with a screen reader on a phone.
+
 ## What stays on the device
 
 The [Academy script](../js/academy.js) counts videos a visitor marks as watched. Selecting **Save on this device** stores the marked public video IDs in browser storage under `aip.academy.v1`. On a shared browser the next user can see the selection. Turning saving off removes that key. **Clear progress** also clears the ticks. If storage is blocked, the lessons remain available and the page explains the limitation. Quiz answers, trip notes, names and positions are never sent to AIP.

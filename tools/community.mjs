@@ -5,6 +5,7 @@ import { published, repository } from "./public.mjs";
 import { options, filters } from "./filters.mjs";
 
 export const roadmap = published(data);
+export const cleanupPath = roadmap.some((i) => i.id === "cleanup") ? "/roadmap.html#cleanup" : "/ideas.html";
 export const selected = (items) =>
   rows(items.map((i) => [link("/roadmap.html#" + i.id, i.title), i.progress]));
 const offer = (item) => mail("I can help with " + item.title);
@@ -42,6 +43,10 @@ const join =
       [
         "Now and then",
         "Help with writing, social media, photography, filming, editing or graphic design. Ask about permissions before sending files.",
+      ],
+      [
+        "Care for a local slope",
+        `Read the ${link("/respect-the-mountains.html", "mountain guide")} and help shape the ${link(cleanupPath, "cleanup proposal")}. Which spots need attention, and who could collect the waste?`,
       ],
       [
         "An ongoing role",
