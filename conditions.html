@@ -5,7 +5,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Mountain weather and warnings in India | Alpine India Project</title>
-  <meta name="description" content="Find official weather, snow and avalanche information, emergency contacts and a printable checklist for Indian ski areas." />
+  <meta name="description" content="Compare estimated snow depth, fresh snowfall, forecasts and facility reports. Find official warnings and a printable checklist for Indian ski areas." />
   <meta name="author" content="Alpine India Project" />
   <meta name="referrer" content="no-referrer" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://api.open-meteo.com; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; object-src 'none'; base-uri 'none'; form-action 'none'" />
@@ -13,7 +13,7 @@
   <meta property="og:title" content="Mountain weather and warnings in India | Alpine India Project" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://alpineindiaproject.com/conditions.html" />
-  <meta property="og:description" content="Find official weather, snow and avalanche information, emergency contacts and a printable checklist for Indian ski areas." />
+  <meta property="og:description" content="Compare estimated snow depth, fresh snowfall, forecasts and facility reports. Find official warnings and a printable checklist for Indian ski areas." />
   <meta property="og:image" content="https://alpineindiaproject.com/assets/images/ridge.jpg" />
   <meta property="og:image:alt" content="Snowy peaks against a deep blue sky" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -23,6 +23,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/css/style.css" />
   <script src="/js/main.js" defer></script>
+  <script src="/js/facilities.js" defer></script>
   <script src="/js/forecast.js" defer></script>
 </head>
 <body>
@@ -44,14 +45,14 @@
 <main id="main">
 <div class="intro"><div class="page-width">
 <p class="eyebrow">Mountain day · India</p><h1>Weather and warnings</h1>
-<p class="lead">Check forecasts for Gulmarg, Auli and Solang Valley. Look up official warnings before you leave.</p><div class="actions"><a href="#forecast" class="btn">Mountain forecast <span aria-hidden="true">↗</span></a><a href="#weather" class="">IMD warnings <span aria-hidden="true">↗</span></a><a href="#bulletins" class="">Avalanche bulletins <span aria-hidden="true">↗</span></a><a href="#checklist" class="">Day checklist <span aria-hidden="true">↗</span></a></div></div></div><aside class="emergency" aria-label="Emergency help"><div class="page-width">
+<p class="lead">Check snow reports for Gulmarg, Auli and Solang Valley. Look up facilities at all eight destinations and check official warnings before you leave.</p><div class="actions"><a href="#forecast" class="btn">Snow report <span aria-hidden="true">↗</span></a><a href="#facilities" class="">Lifts and facilities <span aria-hidden="true">↗</span></a><a href="#weather" class="">IMD warnings <span aria-hidden="true">↗</span></a><a href="#bulletins" class="">Avalanche bulletins <span aria-hidden="true">↗</span></a><a href="#checklist" class="">Day checklist <span aria-hidden="true">↗</span></a></div></div></div><aside class="emergency" aria-label="Emergency help"><div class="page-width">
   <div><strong>Emergency in India?</strong> Contact local patrol or call 112. Coverage varies. AIP cannot send help or see your location.</div>
   <a class="btn bright" href="tel:112">Call&nbsp;112</a>
 </div></aside>
 <section id="forecast" class="band "><div class="page-width">
-<h2>Mountain forecast</h2>
-<p>Compare hourly weather and seven days of predicted snowfall. Each forecast covers a local area. Upper slopes can have very different conditions.</p>
-  <p><strong>Model forecast only.</strong> Check <a href="#weather" class="">IMD observations and warnings <span aria-hidden="true">↗</span></a> and <a href="#bulletins" class="">avalanche bulletins <span aria-hidden="true">↗</span></a> separately. A forecast cannot confirm slope safety or lift access.</p>
+<h2>Snow report and forecast</h2>
+<p>Check the estimated snow depth, recent snowfall and what’s forecast for your next day on the mountain. Conditions on upper slopes can differ from the area shown.</p>
+  <p><strong>Model estimates only.</strong> Check <a href="#weather" class="">IMD observations and warnings <span aria-hidden="true">↗</span></a> and <a href="#bulletins" class="">avalanche bulletins <span aria-hidden="true">↗</span></a> separately. A forecast cannot confirm slope safety or lift access.</p>
   <div id="forecast-app" hidden>
     <div class="forecast-controls">
       <label>Destination<select id="forecast-place"><option value="gulmarg" data-lat="34.054" data-lon="74.382">Gulmarg</option><option value="auli" data-lat="30.536" data-lon="79.572">Auli</option><option value="solang" data-lat="32.316" data-lon="77.157">Solang Valley</option></select></label>
@@ -62,31 +63,50 @@
     <div id="forecast-result" hidden>
       <div class="forecast-summary">
         <div>
-          <p class="eyebrow" id="forecast-hour"></p>
+          <p class="eyebrow">Estimated snow depth</p>
           <h3 id="forecast-name">Area forecast</h3>
-          <strong id="forecast-temp"></strong>
-          <span id="forecast-feels"></span>
+          <strong id="forecast-depth"></strong>
+          <span id="forecast-depth-time"></span>
         </div>
+        <div class="snow-totals">
+          <h4>New snowfall</h4>
+          <div>Fresh snow · past 24 h<strong id="forecast-past-day"></strong></div>
+          <div>Last 7 days<strong id="forecast-past-week"></strong></div>
+          <div>Next 24 hours<strong id="forecast-next-day"></strong></div>
+        </div>
+      </div>
+      <div class="snow-latest">
+        <div><h4>Last snowfall</h4><span id="forecast-last"></span></div>
+        <a id="forecast-facilities" href="#facilities">Lifts and facilities</a>
+      </div>
+      <p class="meta" id="forecast-window"></p>
+      <p class="meta">Depth includes older layers. Fresh snow estimates how much fell in the past 24 hours. The loose layer on a run may differ. Last snowfall groups consecutive snowy hours in the past week. A dash (—) means data is missing.</p>
+      <div class="ride-weather">
+        <h4 id="forecast-hour">Hourly forecast</h4>
         <div class="forecast-stats">
+          <div>Air temp<strong id="forecast-temp"></strong></div>
+          <div>Feels like<strong id="forecast-feels"></strong></div>
           <div>Wind<strong id="forecast-wind"></strong></div>
-          <div>Peak gust · 1 h<strong id="forecast-gust"></strong></div>
+          <div>Peak gust<strong id="forecast-gust"></strong></div>
           <div>Visibility<strong id="forecast-visibility"></strong></div>
-          <div>Snowfall · 1 h<strong id="forecast-snow"></strong></div>
+          <div>New snow · 1 h<strong id="forecast-snow"></strong></div>
         </div>
       </div>
       <p class="meta" id="forecast-stamp"></p>
-      <p class="meta">Weather data by <a href="https://open-meteo.com/" class="">Open-Meteo <span aria-hidden="true">↗</span></a> (<a href="https://creativecommons.org/licenses/by/4.0/" class="">CC BY 4.0 <span aria-hidden="true">↗</span></a>). Values rounded. Visibility converted to kilometres.</p>
+      <p class="meta">Weather data by <a href="https://open-meteo.com/" class="">Open-Meteo <span aria-hidden="true">↗</span></a> (<a href="https://creativecommons.org/licenses/by/4.0/" class="">CC BY 4.0 <span aria-hidden="true">↗</span></a>). AIP sums hourly snowfall, converts depth to cm and visibility to km, and rounds the results.</p>
+      <button class="reset" id="forecast-expand" type="button" aria-expanded="false" aria-controls="forecast-more">Show all 24 hours</button>
       <table class="forecast-table">
-        <caption>Next six hours · IST</caption>
-        <thead><tr><th scope="col">Time</th><th scope="col">Temp<br />°C</th><th scope="col">Wind<br />km/h</th><th scope="col">Gust<br />km/h</th><th scope="col">Snow<br />cm</th></tr></thead>
+        <caption id="forecast-caption">Next six hours · IST</caption>
+        <thead><tr><th scope="col">Time</th><th scope="col">Temp<br />°C</th><th scope="col">Wind<br />km/h</th><th scope="col">Gust<br />km/h</th><th scope="col">New snow<br />cm</th></tr></thead>
         <tbody id="forecast-hours"></tbody>
+        <tbody id="forecast-more" hidden></tbody>
       </table>
-      <p class="meta">Snowfall and peak gusts cover the hour ending at the time shown. Unavailable values appear as “—”.</p>
-      <details>
+      <p class="meta">Snowfall and peak gusts cover the hour ending at the time shown.</p>
+      <details open>
         <summary>Seven-day forecast</summary>
         <table class="forecast-table">
           <caption>Full calendar days · IST</caption>
-          <thead><tr><th scope="col">Date</th><th scope="col">Low<br />°C</th><th scope="col">High<br />°C</th><th scope="col">Gust<br />km/h</th><th scope="col">Snow<br />cm</th></tr></thead>
+          <thead><tr><th scope="col">Date</th><th scope="col">Low<br />°C</th><th scope="col">High<br />°C</th><th scope="col">Gust<br />km/h</th><th scope="col">New snow<br />cm</th></tr></thead>
           <tbody id="forecast-days"></tbody>
         </table>
         <p class="meta">Today’s totals include earlier hours. Snow is predicted new snowfall for the entire day. The Gulmarg station report below is a separate source for measured depth.</p>
@@ -98,6 +118,61 @@
     <p>Gulmarg in Baramulla and Auli in Chamoli use <a href="https://www.geonames.org/" class="">GeoNames <span aria-hidden="true">↗</span></a> place records. Solang Valley uses Solang village near Manali from <a href="https://www.openstreetmap.org/copyright" class="">© OpenStreetMap contributors <span aria-hidden="true">↗</span></a>. Points are rounded. Forecast grids can extend several kilometres from each point.</p>
     <p>The elevation is Open-Meteo’s estimate for the forecast point. Times show when AIP retrieved the forecast and when to refresh it. Weather models update on different schedules.</p>
   </details>
+</div></section>
+<section id="facilities" class="band paper"><div class="page-width">
+<h2>Lifts and facilities</h2>
+<p>Check each lift and service separately. “Unconfirmed” means AIP has no current operating notice. Contact the operator before travelling. An open lift doesn’t confirm which runs are open.</p>
+  <div class="facility-list"><details id="facilities-gulmarg">
+      <summary>Gulmarg <span class="facility-count">Status unconfirmed</span></summary>
+      <ul><li><div><strong>Gondola · Phase 1</strong><a href="https://jammukashmircablecar.com/projects/gulmarg-gondola.html" class="">Gondola project <span aria-hidden="true">↗</span></a></div><span class="facility-state">Unconfirmed</span></li>
+<li><div><strong>Gondola · Phase 2</strong><a href="https://jammukashmircablecar.com/projects/gulmarg-gondola.html" class="">Gondola project <span aria-hidden="true">↗</span></a></div><span class="facility-state">Unconfirmed</span></li>
+<li><div><strong>Kongdori chairlift</strong><a href="https://jammukashmircablecar.com/" class="">J&amp;K Cable Car Corporation <span aria-hidden="true">↗</span></a></div><span class="facility-state">Unconfirmed</span></li>
+<li><div><strong>Ski hire</strong><a href="https://iismgulmarg.in/Ski_Hire_Shop.html" class="">IISM ski hire <span aria-hidden="true">↗</span></a></div><span class="facility-state">Unconfirmed</span></li>
+<li><div><strong>Ski and snowboard courses</strong><a href="https://iismgulmarg.in/Course_Schedule.html" class="">IISM winter programme 2026–27 <span aria-hidden="true">↗</span></a></div><span class="facility-state">Unconfirmed</span></li></ul>
+<a href="https://jammukashmircablecar.com/notifications.html" class="">Check cable car notices <span aria-hidden="true">↗</span></a>
+    </details>
+<details id="facilities-auli">
+      <summary>Auli <span class="facility-count">Status unconfirmed</span></summary>
+      <ul><li><div><strong>Joshimath–Auli ropeway</strong><a href="https://chamoli.gov.in/tourist-place/auli/" class="">Chamoli district <span aria-hidden="true">↗</span></a></div><span class="facility-state">Unconfirmed</span></li>
+<li><div><strong>Auli chairlift</strong><a href="https://mbda.gov.in/sites/default/files/shillong-peak-feasibility-reporteia-29-01-2021.pdf#page=80" class="">Government study · table 7-3 (PDF) <span aria-hidden="true">↗</span></a></div><span class="facility-state">Unconfirmed</span></li>
+<li><div><strong>Ski rope lifts</strong><a href="https://chamoli.gov.in/tourist-place/auli/" class="">Chamoli district <span aria-hidden="true">↗</span></a></div><span class="facility-state">Unconfirmed</span></li></ul>
+
+    </details>
+<details id="facilities-solang">
+      <summary>Solang Valley <span class="facility-count">Status unconfirmed</span></summary>
+      <ul><li><div><strong>Solang ropeway</strong><a href="https://hppwd.hp.gov.in/sites/default/files/Newsolang%20ropeway%20inspection%20%281%29.pdf" class="">HP Public Works inspection (PDF) <span aria-hidden="true">↗</span></a></div><span class="facility-state">Unconfirmed</span></li>
+<li><div><strong>Basic ski training</strong><a href="https://www.abvimas.org/course/basic-skiing-course/" class="">ABVIMAS basic course <span aria-hidden="true">↗</span></a></div><span class="facility-state">Unconfirmed</span></li></ul>
+
+    </details>
+<details id="facilities-narkanda">
+      <summary>Narkanda <span class="facility-count">Status unconfirmed</span></summary>
+      <ul><li><div><strong>Ski instruction</strong><a href="https://himachaltourism.gov.in/destination/skiing/" class="">Himachal Tourism <span aria-hidden="true">↗</span></a></div><span class="facility-state">Unconfirmed</span></li>
+<li><div><strong>Equipment hire</strong><a href="https://himachaltourism.gov.in/destination/skiing/" class="">Himachal Tourism <span aria-hidden="true">↗</span></a></div><span class="facility-state">Unconfirmed</span></li></ul>
+
+    </details>
+<details id="facilities-pahalgam">
+      <summary>Pahalgam <span class="facility-count">Status unconfirmed</span></summary>
+      <ul><li><div><strong>Pahalgam drag lift</strong><a href="https://jammukashmircablecar.com/projects/pahalgam-ski-lift.html" class="">J&amp;K Cable Car Corporation <span aria-hidden="true">↗</span></a></div><span class="facility-state">Unconfirmed</span></li>
+<li><div><strong>Ski training · confirm venue</strong><a href="https://www.jawaharinstitutepahalgam.com/pdf/CP%2026-27.pdf" class="">Jawahar programme 2026–27 (PDF) <span aria-hidden="true">↗</span></a></div><span class="facility-state">Unconfirmed</span></li></ul>
+
+    </details>
+<details id="facilities-dayara">
+      <summary>Dayara <span class="facility-count">Status unconfirmed</span></summary>
+      <ul><li><div><strong>Ski training · confirm venue</strong><a href="https://www.nimindia.net/skiingcourse" class="">NIM skiing <span aria-hidden="true">↗</span></a></div><span class="facility-state">Unconfirmed</span></li></ul>
+
+    </details>
+<details id="facilities-kargil">
+      <summary>Kargil <span class="facility-count">Status unconfirmed</span></summary>
+      <ul><li><div><strong>Ski courses</strong><a href="https://iismgulmarg.in/Course_Schedule.html" class="">IISM winter programme 2026–27 <span aria-hidden="true">↗</span></a></div><span class="facility-state">Unconfirmed</span></li></ul>
+
+    </details>
+<details id="facilities-jispa">
+      <summary>Jispa <span class="facility-count">Status unconfirmed</span></summary>
+      <ul><li><div><strong>Ski training</strong><a href="https://www.abvimas.org/center/jispa/" class="">ABVIMAS Jispa centre <span aria-hidden="true">↗</span></a></div><span class="facility-state">Unconfirmed</span></li>
+<li><div><strong>Centre hostel</strong><a href="https://www.abvimas.org/center/jispa/" class="">ABVIMAS Jispa centre <span aria-hidden="true">↗</span></a></div><span class="facility-state">Unconfirmed</span></li></ul>
+
+    </details></div>
+  <p class="meta">Facility sources reviewed 29 December 2026. Opening times can change. <a href="mailto:contactus@alpineindiaproject.com?subject=Facility%20report%20for%20AIP" class="">Share a dated operator notice <span aria-hidden="true">↗</span></a></p>
 </div></section>
 <section id="weather" class="band paper"><div class="page-width">
 <h2>Official weather and snow reports</h2>

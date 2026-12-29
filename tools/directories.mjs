@@ -63,6 +63,7 @@ const directory = filters(
       fields: { Region: p.state, Type: p.type, tags },
       html: `<article id="${p.id}"><p class="eyebrow">${escape(p.state)} · ${escape(p.region)}</p><h3>${escape(p.name)}</h3>
 <p class="meta">${escape(p.type)} · Sources reviewed ${date(p.checked)}</p><p>${escape(p.summary)}</p>${forecastPoints[p.id] ? link("/conditions.html?place=" + p.id + "#forecast", p.name + " forecast") : ""}
+<p>${link("/conditions.html#facilities-" + p.id, p.name + " facilities and status")}</p>
 <details><summary>Travel, facilities and sources</summary>${facts(p, detail)}
 <p>${sourceLink("emergency")} · ${link("/learn.html#risk", "Terrain and risk")}</p>${evidence(p)}</details></article>`,
     };
