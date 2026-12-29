@@ -49,7 +49,15 @@ The [Open-Meteo forecast API](https://open-meteo.com/en/docs) documents grid sel
 | Auli | [GeoNames 13427347](https://www.geonames.org/13427347/) via Open-Meteo geocoding | Select Chamoli, not the first match for Auli. The returned elevation falls within [Chamoli district’s published range](https://chamoli.gov.in/tourist-place/auli/). |
 | Solang Valley | [Solang village](https://www.openstreetmap.org/node/402282690) from [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), checked via [Mapcarta](https://mapcarta.com/N402282690) | Near Manali in Kullu, outside the similarly named Uttarkashi result. No summit coverage assumed. |
 
-Points are rounded to three decimal places. All three returned seven days and 168 hourly timestamps in India time in a local Chromium check. Model cells can differ from the requested coordinates by several kilometres. Reject mismatched units, distant cells, missing time ranges and reversed daily temperature ranges. The location and elevation bounds in the script are pilot sanity checks, not a guarantee of local accuracy. Neither station depth nor official avalanche warnings are derived from this feed. Recheck weekly in season and after provider changes. A local reviewer still needs to compare reports and review safety wording.
+Points are rounded to three decimal places. All three returned seven past days and seven forecast days with 336 hourly timestamps in India time in a local Chromium check. Model cells can differ from the requested coordinates by several kilometres. Reject mismatched units, distant cells, missing time ranges and reversed daily temperature ranges. The location and elevation bounds in the script are pilot sanity checks, not a guarantee of local accuracy. Neither station depth nor official avalanche warnings are derived from this feed. Recheck weekly in season and after provider changes. A local reviewer still needs to compare reports and review safety wording.
+
+### Snow depth and new snow
+
+The [Open-Meteo hourly variables](https://open-meteo.com/en/docs#hourly_parameter_definition) define `snow_depth` as an instantaneous depth in metres and `snowfall` as new snow in centimetres for the preceding hour. The browser multiplies depth by 100. It sums raw hourly snowfall separately, then rounds once. A missing value leaves a dash. Never infer settled depth by adding recent snowfall.
+
+For example, at 08:40 IST the depth estimate is for 08:00. The last 24 hours include the hourly amounts ending at 09:00 yesterday through 08:00 today. The outlook includes amounts ending at 09:00 today through 08:00 tomorrow. The week covers 168 complete hours. The seven-day table starts with today, excluding the historical days. These are model values for the selected area. Check an independent dated report before making claims about measured coverage or conditions at a specific elevation.
+
+One visitor action sends one request for 11 variables and 14 days. [Open-Meteo’s usage accounting](https://open-meteo.com/en/pricing) can count more than one API call for a request with over ten variables. Review usage and attribution before expanding coverage.
 
 ## Research queue
 
