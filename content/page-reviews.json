@@ -1,77 +1,77 @@
 {
   "about.html": {
-    "checked": "2026-12-29",
+    "checked": "2026-12-30",
     "basis": "Founder’s first-person account. Instructor award omitted pending issuer confirmation.",
-    "digest": "3db29be800d7c01ea9ec3dca06ef6cb47c096a006eedb7aa2edff9263bf83d72"
+    "digest": "5767d8488e0f5a998c1b85b0ee4cf83ac3c93b3e6d3fdca37eaf2976c4de334f"
   },
   "academy.html": {
-    "checked": "2026-12-29",
+    "checked": "2026-12-30",
     "basis": "External publisher attribution, titles and timings in content/mountain.mjs. Independent study only. Safety wording requires practitioner review. Waste and wildlife lessons from Leave No Trace and BLM Utah. See docs/research-sources.md.",
-    "digest": "991dfaf29a9b2c1f424c10b4880b0d8189e450c77374bc12d20a6c5f372638f0"
+    "digest": "223490702106f877efa5590af8191b49184d5b716771b9a88597b5f767b30188"
   },
   "community.html": {
-    "checked": "2026-12-29",
+    "checked": "2026-12-30",
     "basis": "AIP contribution process, private contact options and repository links. Suggested cleanup from content/public-roadmap.json.",
-    "digest": "75ae07c4395b8b4cf6a5a89d6b007046b6b0d0dffd9fd00369af4f9da999172d"
+    "digest": "449b19dd13e698b30d4456f697a3061f81ad40ce0a2bb00c6093c2822e5b94f2"
   },
   "conditions.html": {
-    "checked": "2026-12-29",
+    "checked": "2026-12-30",
     "basis": "Open-Meteo model depth, rolling and latest snowfall estimates, forecast and terms, GeoNames and OpenStreetMap area points. IMD, DRDO, NDMA and 112 references remain separate. Operator and government facility sources establish inventory only. See docs/research-sources.md for scope. Waste guidance from Leave No Trace and voluntary packing suggestions.",
-    "digest": "b2a3edae10c720439002b26fece0dbdf6b500cea8e27bea28368e5e1ecd7062e"
+    "digest": "24978042d744ed4f708c2050197c3d73e229750f0358e55503bac46258609f03"
   },
   "explore.html": {
-    "checked": "2026-12-29",
+    "checked": "2026-12-30",
     "basis": "Eight locations with published district, state, institute or course references listed on each card. Three links select reviewed forecast areas. Facility links point to separately sourced notices.",
-    "digest": "6f29d45be2bfd78eff0317a72248d0747db1d224dafeab4e013e3f7eb21284c8"
+    "digest": "14f60f8763556256d991c62774dc664c01bf0115a63dc41d515b942ab2505aff"
   },
   "ideas.html": {
-    "checked": "2026-12-29",
-    "basis": "Email draft workflow and privacy disclosures matched against the client script.",
-    "digest": "a0c35359ef67fda62d9a986c0e80e20d87e30bc23dcc912a7da16cfc381f405d"
+    "checked": "2026-12-30",
+    "basis": "Email draft workflow and privacy disclosures matched against the client script. No analytics beacon on the draft page.",
+    "digest": "b2b2f0f892a2b0a4737391b6c2a84cf381128c2e04bc27016ace0114bca0fc93"
   },
   "index.html": {
-    "checked": "2026-12-29",
-    "basis": "Featured source-backed directory entries and dated course notices. Selected project proposals and founder update. Waste guidance from Leave No Trace and voluntary packing suggestions.",
-    "digest": "fab18574a179e36c8209943f95e215fc3755e8425dadd39c65e57dee2f11bf5e"
+    "checked": "2026-12-30",
+    "basis": "Featured source-backed directory entries and dated course notices. Selected project proposals and founder update. Waste guidance from Leave No Trace and voluntary packing suggestions. Owner-supplied Search Console verification and Cloudflare Web Analytics site tag.",
+    "digest": "aea198e9193a7ffa1d6de8332aa330a219cf15f1a4b1658dca0c9e9bb106b53a"
   },
   "learn.html": {
-    "checked": "2026-12-29",
+    "checked": "2026-12-30",
     "basis": "First-day educational material, FIS code, NSAA, Avalanche.org and Avalanche Canada links. Specialist review required for safety changes.",
-    "digest": "4a38d9d7377f4cb73cfbe8a10cc95bbc7b64e6365ce95f9c924b9954fc098fff"
+    "digest": "7f39186a6b5c90eebd02cf9f1b126509a07bdcf246f11b96f3b66d0f4548dd08"
   },
   "opportunities.html": {
-    "checked": "2026-12-29",
+    "checked": "2026-12-30",
     "basis": "IISM winter schedule 2026–27, admissions and registration instructions. Kargil price withheld.",
-    "digest": "53ab4cfd6a7f06d2ab4817f32798efd2f257716c232d6b0f68fd06acdebddfbe"
+    "digest": "f483caee6fe0a0ddeca42157d1ce88da4f2bcfd2063250f855d128ae7fea18fb"
   },
   "progress.html": {
-    "checked": "2026-12-29",
+    "checked": "2026-12-30",
     "basis": "Founder’s December update. Self-reported activity and proposals, with no partnership or event confirmation.",
-    "digest": "df98a2b406ede51a8f3ac5667b3d387e36c935dd472fa6667396081e48987df3"
+    "digest": "22c4700e4a57d3533e2c0493212d4d37720ad00f7fb0e753d8f6cfa35f157416"
   },
   "respect-the-mountains.html": {
-    "checked": "2026-12-29",
-    "basis": "Leave No Trace winter guidance, ICIMOD snow research and Ladakh Tourism’s visitor advisory. Voluntary AIP pledge and cleanup proposal #31. See docs/research-sources.md.",
-    "digest": "3dca1378534473687fb913e8140c4741e4288edcc6e635758714cd2ce7162768"
+    "checked": "2026-12-30",
+    "basis": "Leave No Trace winter guidance, ICIMOD snow research and Ladakh Tourism’s visitor advisory. Voluntary AIP pledge and cleanup proposal #31. See docs/research-sources.md. No analytics on the Mountain Pledge page.",
+    "digest": "2bccc6987c5be82da955f49a43def61e642eb7854df57355745299c540215458"
   },
   "roadmap.html": {
-    "checked": "2026-12-29",
+    "checked": "2026-12-30",
     "basis": "Owner-cleared proposals from content/public-roadmap.json. Publication labels and external issue links are distinct from delivery promises.",
-    "digest": "5c73b3f1442d3d31a80b68e2b6d1400fa09057d6e38dfa597327d3021e34fc5c"
+    "digest": "84c014cb6c6f7328034548c0148e48249b431c332a051ae5b83c7f7f87cc4557"
   },
   "training.html": {
-    "checked": "2026-12-29",
+    "checked": "2026-12-30",
     "basis": "Government identity references, the four institutes’ published materials and limits of credential checks. See docs/research-sources.md.",
-    "digest": "d8ce1a07fde77de1f64b6304fb9b067b1eb2c813a7532692454adda1e5d391de"
+    "digest": "a9dd8a0a2c730117b908c1b22c219287d25a72cf2514052e54bec9fafce4391a"
   },
   "transparency.html": {
-    "checked": "2026-12-29",
-    "basis": "Owner-supplied funding disclosures and support URL, confirmed by owner. Public access limitations in docs/transparency.md.",
-    "digest": "f4772b1f24e589c4b190b149aa4645cbd3a2f9417d1f178508fae4ae61a63fa0"
+    "checked": "2026-12-30",
+    "basis": "Owner-supplied funding disclosures and support URL, confirmed by owner. Public access limitations in docs/transparency.md. Cloudflare’s published collection practices and actual page exclusions. See docs/analytics.md.",
+    "digest": "dddd7dc138108623274c93265bb94cb0dcd0c8e169b8602992176adc210f57bf"
   },
   "vision.html": {
-    "checked": "2026-12-29",
+    "checked": "2026-12-30",
     "basis": "Eight proposals described in the founder brief. No operational or credential claims.",
-    "digest": "bf11455f1dda121498058bbe2945fae937ccf8444f60f4fbec57a99688ad19c4"
+    "digest": "84f2b5575dfc6b77a9aad19b69a87cbde24cd0d86ed7bba9c9923e391c3a430a"
   }
 }

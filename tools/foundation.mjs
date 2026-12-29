@@ -141,7 +141,7 @@ const transparency =
       ],
       ...(analytics.cloudflareSiteToken ? [[
         "Website analytics",
-        `AIP uses ${link("https://www.cloudflare.com/web-analytics/", "Cloudflare Web Analytics")} to see page views, referring websites, visitor countries and page load times. Cloudflare receives browser requests and measures traffic without analytics cookies. We exclude the idea draft page. ${link("https://developers.cloudflare.com/web-analytics/data-metrics/data-origin-and-collection/", "How Cloudflare collects data")}`,
+        `AIP uses ${link("https://www.cloudflare.com/web-analytics/", "Cloudflare Web Analytics")} to see page views, referring websites, visitor countries and page load times. Cloudflare receives browser requests and measures traffic without analytics cookies. We exclude the Share an idea and Respect the mountains pages to keep drafts and pledges private. ${link("https://developers.cloudflare.com/web-analytics/data-metrics/data-origin-and-collection/", "How Cloudflare collects data")}`,
         "analytics",
       ]] : []),
       [

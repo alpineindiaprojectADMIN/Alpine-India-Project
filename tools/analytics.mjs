@@ -9,8 +9,8 @@ export function pageMetrics(slug, config = analytics) {
       (typeof googleVerification !== "string" || !/^[a-zA-Z0-9_-]{20,100}$/.test(googleVerification)))
     throw new Error("Expected the public Google Search Console verification value");
 
-  // Never load third-party analytics on the private idea draft page.
-  const measure = slug !== "ideas" && cloudflareSiteToken;
+  // Keep draft and pledge interactions free of third-party analytics.
+  const measure = slug !== "ideas" && slug !== "respect-the-mountains" && cloudflareSiteToken;
   const connections = [];
   if (slug === "conditions") connections.push("https://api.open-meteo.com");
   if (measure) connections.push("https://cloudflareinsights.com/cdn-cgi/rum");

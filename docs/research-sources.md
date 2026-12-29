@@ -79,3 +79,7 @@ No same-day operator reports were verified for this release. Revisit the invento
 - Verify any independent schools, instructor credentials, rentals, lodging, public transport and accessibility before listing them. Do not assume the closest transport connection from a map.
 - Seek official competition calls, cutoffs and fee bands. Retire outdated records. Ask IISM to reconcile Kargil fees before quoting.
 - Recheck the Himachal Tourism skiing page and Akashvani bulletin from a local network. Both were readable in search results but direct automated requests failed. LinkedIn refused the automated check. Verify existing social account control, image provenance and support links with the founder.
+
+## Website analytics · 30 December 2026 IST
+
+Reviewed the shared footer, security policy, [collection endpoint](https://developers.cloudflare.com/web-analytics/data-metrics/data-origin-and-collection/) and transparency disclosure against Cloudflare’s [privacy description](https://www.cloudflare.com/web-analytics/) and [report dimensions](https://developers.cloudflare.com/web-analytics/data-metrics/dimensions/). The idea draft and Mountain Pledge pages exclude the script. [Google’s HTML tag method](https://support.google.com/webmasters/answer/9008080?hl=en) allows the issuing account to verify ownership. Review account ownership privately before merging and check both services after deployment using the [release instructions](analytics.md). This review covers the analytics changes only.

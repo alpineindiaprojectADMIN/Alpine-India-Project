@@ -28,6 +28,7 @@ assert.equal(pageMetrics("index", disabled).script, "");
 assert.equal(pageMetrics("index", disabled).verification, "");
 assert(!pageMetrics("index", disabled).policy.includes("cloudflare"));
 assert.equal(pageMetrics("ideas", sample).script, "");
+assert.equal(pageMetrics("respect-the-mountains", sample).script, "");
 assert(!pageMetrics("ideas", sample).policy.includes("cloudflare"));
 assert(pageMetrics("index", sample).verification.includes("google-site-verification"));
 assert.equal(pageMetrics("conditions", sample).verification, "");
@@ -44,7 +45,7 @@ for (const match of readFileSync("css/style.css", "utf8").matchAll(/url\(["']?\/
   assert(tracked.has(match[1]) && statSync(match[1]).size > 0, "Missing CSS asset");
 }
 for (const [path, elements] of documents) {
-  const analyticsEnabled = Boolean(analytics.cloudflareSiteToken) && path !== "ideas.html";
+  const analyticsEnabled = Boolean(analytics.cloudflareSiteToken) && !["ideas.html", "respect-the-mountains.html"].includes(path);
   const tags = elements.filter((a) => a.name === "google-site-verification");
   const beacons = elements.filter((a) => a.src?.includes("cloudflareinsights.com"));
   const policy = elements.find((a) => a["http-equiv"] === "Content-Security-Policy").content;
