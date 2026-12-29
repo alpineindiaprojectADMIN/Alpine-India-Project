@@ -1,0 +1,17 @@
+# Mobile pilot test plan
+
+**Status · Awaiting a prototype.** Run the [fictional trip](fixtures/README.md) on a budget Android phone and an iPhone. Compare an installed web prototype with a native build on the same device. Test Help through a simulated dialler and share sheet. Never place an emergency test call.
+
+| Check | Expected result |
+| --- | --- |
+| First launch | Choose an area and reach Help from each tab with location denied and no account. |
+| Prepare on Wi-Fi | Review pack size, save one trip and see download time and source dates. Interrupt a refresh and verify the previous valid pack remains usable. |
+| Cold start in airplane mode | Force-close and reopen. Show the offline state, meeting point, checklist and cached facility list. Explain which actions need connectivity. |
+| Expiry | Advance the test clock while open and while suspended. Confirm expired notices disappear from current views and missing values stay unknown. |
+| Accessibility | Check large text, screen reader labels, one-handed use, strong sunlight, gloves and Hindi and English labels. Test list alternatives for every map action. |
+| Storage and battery | Compare launch time, saved size and battery change over the same session. Simulate storage eviction, recover without a crash and explain how to download again. |
+| Delete | Remove the saved trip and clear all local data. Restart offline and confirm no notes, reminders or cached trip remain. |
+
+Record the build, device class, OS version, test duration, results and limitations. Assign an owner to each unresolved failure. Use synthetic data and keep identifying logs and screenshots out of Git.
+
+Stop beta distribution if testers interpret an absent warning as an all-clear, mistake an expired lift notice for current status or believe AIP received a request for rescue.

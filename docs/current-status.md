@@ -7,6 +7,10 @@
 - The [community backlog](https://github.com/alpineindiaprojectADMIN/Alpine-India-Project/issues) includes issues 9 through 38 and 43 through 52. The ten additional proposals cover mountain information, mobile use and learning. No delivery dates are promised.
 - The 15 pages include the [Academy and weather guide](mountain-day.md) and [Respect the mountains](../respect-the-mountains.html). The Academy links to external educators. On request, Open-Meteo supplies model estimates of snow depth, recent snowfall and weather forecasts for Gulmarg, Auli and Solang Valley. The facility directory covers eight destinations. Current opening status needs a dated operator notice. Station readings and official warnings remain external links. There is no account system, rescue service or direct submission endpoint.
 
+## Mobile planning
+
+The [Android and iPhone workspace](../mobile/README.md) contains a staged plan and device test scenarios. The offline comparison is pending. There is no mobile release yet.
+
 ## Follow-up checks
 
 Confirm the inbox and moderation owner, original image and film rights, founder text, planned public summaries and course notices. The [support button](transparency.md#support-button) uses the lowercase profile URL confirmed by the owner. Supply a verified public WhatsApp invitation only if group administrators want one. Review all seasonal facts again on release day.
