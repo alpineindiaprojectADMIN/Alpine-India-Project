@@ -10,6 +10,14 @@
 | [NDMA](https://sachet.ndma.gov.in/), [national helplines](https://www.india.gov.in/directory/helpline), FIS and Avalanche.org | Indian public alerts and general emergency line. Other sources teach concepts only. Obtain qualified local safety review before release. |
 | Founder brief, existing site and change history | Biography, project stage and proposals. No implied partners, financial figures or confirmed competition. |
 
+## Mountain planning and Academy review · 29 December 2026
+
+The [source records](../content/mountain.mjs) identify all eight original videos. The published titles, channels and durations were checked against YouTube. [PSIA-AASI](https://thesnowpros.org/learn-to-ski-or-snowboard/) supplies the beginner series. The [National Ski Areas Association](https://www.youtube.com/watch?v=euGO92z4MnM) and [Avalanche Canada](https://avysavvy.avalanche.ca/en-ca) provide international background. Confirm local applicability with a qualified practitioner and review the videos from India before release.
+
+The [IMD district warnings](https://mausam.imd.gov.in/responsive/districtWiseWarningGIS.php), [Srinagar observations](https://mausam.imd.gov.in/srinagar/mcdata/daily.pdf) and [DRDO bulletin index](https://drdo.gov.in/drdo/en/documents/avalanche-warning-bulletin) are external publications. The latest indexed material can be old. Direct access from the review environment timed out or was refused on several government sites. Verify all links on a local network, including issue dates and the end of seasonal coverage. Never copy a previous bulletin into a live status field.
+
+[NDMA SACHET](https://sachet.ndma.gov.in/) provides public alerts. [Chandigarh Police](https://portal.chandigarhpolice.gov.in/Public/Home/EmergencyContacts) confirms the India-wide emergency number 112. The dial link hands off to the device. No location or dispatch integration is present.
+
 ## Research queue
 
 - Confirm ski venues and dates directly in Sikkim, Tawang, Munsiyari and Lahaul. Check public notices for Ladakh projects, seasonal permits and closures.

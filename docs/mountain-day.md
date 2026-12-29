@@ -1,0 +1,55 @@
+# AIP Academy and mountain planning
+
+[Academy](../academy.html) · [Weather and warnings](../conditions.html) · [Source register](research-sources.md)
+
+## A first trip
+
+A learner can follow a short ski or snowboard series, check their understanding, compare instructors and prepare for a day on snow without creating an account. Before departure, they can consult the original warnings and print a checklist for use when the connection drops.
+
+```mermaid
+flowchart LR
+    A[Choose a sport] --> B[Watch lessons]
+    B --> C[Check understanding]
+    C --> D[Plan a lesson]
+    D --> E[Consult official sources]
+    E --> F[Print a day checklist]
+```
+
+## What stays on the device
+
+The [Academy script](../js/academy.js) counts videos a visitor marks as watched. Selecting **Save on this device** stores the marked public video IDs in browser storage under `aip.academy.v1`. On a shared browser the next user can see the selection. Turning saving off removes that key. **Clear progress** also clears the ticks. If storage is blocked, the lessons remain available and the page explains the limitation. Quiz answers, trip notes, names and positions are never sent to AIP.
+
+Video links open the original publisher on YouTube. AIP embeds no player and makes no request to YouTube on page load. Watching a video or answering a question has no bearing on enrolment or certification.
+
+## How to check a change
+
+1. Edit the [source records](../content/mountain.mjs) and [page generator](../tools/mountain.mjs). Check the original author, language, sequence, duration, URL and review date. Verify each video still opens from India. Review the tracks at least every 90 days and after a correction.
+2. Check weather and bulletin links before release and weekly in season. Ask a qualified local practitioner to review safety wording, including the limits of coverage. Remove misleading or broken sources immediately. An empty or expired report cannot establish safety.
+3. Run `npm run build`, `npm run qc` and `npm run check:history`. Inspect the A4 checklist and test with mobile data off, storage blocked and JavaScript disabled. Verify the dial link by inspecting its destination. Never place an emergency test call.
+4. Request an administrator review. Keep dates attached to sources and route corrections privately.
+
+## What to pilot next
+
+Start with one ski area and one local reviewer. A useful first pilot lets a learner find a forecast, distinguish measured snow depth from new snowfall, identify an outdated report, and locate emergency help without signing in. Stop if testers mistake a missing bulletin for an all-clear.
+
+| Workstream | Public proposals | First evidence needed |
+| --- | --- | --- |
+| Mountain conditions | [Weather and snow #43](https://github.com/alpineindiaprojectADMIN/Alpine-India-Project/issues/43), [avalanche bulletins #44](https://github.com/alpineindiaprojectADMIN/Alpine-India-Project/issues/44) | Named issuing authority, coverage, update cadence, expiry and a human reviewer |
+| Ski area access | [Piste maps #45](https://github.com/alpineindiaprojectADMIN/Alpine-India-Project/issues/45), [webcams #46](https://github.com/alpineindiaprojectADMIN/Alpine-India-Project/issues/46), [disruptions #52](https://github.com/alpineindiaprojectADMIN/Alpine-India-Project/issues/52) | Operator permission, dated observations, accessibility and a way to retire stale data |
+| Emergency help | [Low-connectivity help #47](https://github.com/alpineindiaprojectADMIN/Alpine-India-Project/issues/47) | Local responder review, verified contacts and tests without network or GPS |
+| Academy | [Backcountry education #48](https://github.com/alpineindiaprojectADMIN/Alpine-India-Project/issues/48), [bilingual lessons #51](https://github.com/alpineindiaprojectADMIN/Alpine-India-Project/issues/51) | Qualified local review, original summaries, accessible language and supervised training options |
+| Mobile and accounts | [Android and iOS #49](https://github.com/alpineindiaprojectADMIN/Alpine-India-Project/issues/49), [future course accounts #50](https://github.com/alpineindiaprojectADMIN/Alpine-India-Project/issues/50) | Test guest use and offline recovery before adding an account, identity data or enrolment |
+
+## Mobile design proposal
+
+Give visitors four destinations and keep **Help** visible from each. Use large touch targets for gloves, readable labels in sunlight, a low-data option, text alternatives to maps and explicit update times in India time.
+
+| Screen | What a visitor can do |
+| --- | --- |
+| Today | Choose a destination manually. Compare the current forecast, last observation and official warnings. Check the last bus and lesson changes. |
+| Map | Open an approved area map or accessible facility list. Find the meeting point, rental desk and patrol. Keep operating status separately dated. |
+| Learn | Resume a lesson, read a low-data Hindi or English guide, review the packing list and prepare questions for an instructor. |
+| Saved | Download or delete one trip pack. Show its size, download time, source dates and what needs a connection. |
+| Help | Read the emergency number and access local contacts. Offer a user-controlled location preview only after review. AIP cannot dispatch responders. |
+
+Test a guest trip on a low-cost Android phone and an iPhone first. Compare an installable web version with native development using offline startup, access with one hand, storage loss and battery use. Consider optional accounts only when learners need cross-device progress or a real course provider needs enrolment. Separate self-reported progress from assessed qualifications.

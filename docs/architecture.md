@@ -25,7 +25,7 @@ flowchart LR
     D["GoDaddy DNS"] -->|Site address| C
 ```
 
-The browser resolves [alpineindiaproject.com](https://alpineindiaproject.com/) through DNS, then requests the page and media from GitHub Pages. The site loads the Inter typeface from Google Fonts. Social links open external sites. Financial support routing is gated pending owner verification. The repository contains no application server, checkout or database.
+The browser resolves [alpineindiaproject.com](https://alpineindiaproject.com/) through DNS, then requests the page and media from GitHub Pages. The site loads the Inter typeface from Google Fonts. Social, support, video and weather links open external sites. The [Academy](mountain-day.md) can save watched video IDs in browser storage with permission. The repository contains no application server, checkout or database.
 
 | Component | Configuration |
 | --- | --- |

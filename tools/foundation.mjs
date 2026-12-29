@@ -17,7 +17,10 @@ const starts = [
     "M6 3h12v5q0 7-6 7T6 8ZM6 5H2q0 7 5 7M18 5h4q0 7-5 7M12 15v6m-5 0h10",
   ],
   ["Contribute", "/community.html", "M12 8a4 4 0 1 0-8 0 4 4 0 1 0 8 0ZM1 21q0-6 7-6t7 6m4-14v8m-4-4h8"],
+  ["AIP Academy", "/academy.html", "M2 5h20v14H2ZM10 9l5 3-5 3Z"],
+  ["Weather and warnings", "/conditions.html", "M6 16a4 4 0 1 1 0-8 6 6 0 0 1 11 2 3 3 0 1 1 1 6ZM8 19v2m4-2v2m4-2v2"],
   ["See opportunities", "/opportunities.html", "M3 5h18v16H3ZM7 3v5M17 3v5M3 11h18M7 15h3m4 0h3"],
+  ["Day checklist", "/conditions.html#checklist", "M5 3h14v18H5ZM8 8l1 1 2-2m2 1h3m-8 7 1 1 2-2m2 1h3"],
 ];
 const home = `<section class="hero">
 <video class="hero-video" muted loop playsinline preload="none" poster="/assets/images/ridge.jpg" aria-hidden="true">

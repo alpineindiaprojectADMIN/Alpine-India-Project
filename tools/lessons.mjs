@@ -4,6 +4,7 @@ export const lessons =
     "Beginner guide",
     "Your first day on snow",
     "Start with one decision. Which sport would you like to try? Find an instructor who teaches that discipline, then plan your trip around the lesson.",
+    link("/academy.html", "AIP Academy videos", "btn") + link("/conditions.html", "Weather and warnings"),
   ) +
   section(
     "Skis or a snowboard?",
@@ -78,7 +79,7 @@ ${link("/training.html", "Compare institutes")} · ${link("/opportunities.html",
       ],
       [
         "If help is needed",
-        "Contact local patrol. India’s general emergency number is 112. Coverage and rescue access vary. AIP cannot dispatch help. The international education links below are background reading, never a local forecast.",
+        `Contact local patrol. India’s general emergency number is 112. Coverage and rescue access vary. AIP cannot dispatch help. ${link("/conditions.html#bulletins", "Find official bulletins")} · ${link("/academy.html#avalanche", "Avalanche awareness lessons")}`,
       ],
       [
         "Leave less behind",

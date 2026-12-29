@@ -15,9 +15,9 @@ export const section = (title, body, id = "", style = "") => `
 <h2>${escape(title)}</h2>
 ${body}
 </div></section>`;
-export const intro = (label, title, description) => `<div class="intro"><div class="page-width">
+export const intro = (label, title, description, actions = "") => `<div class="intro"><div class="page-width">
 <p class="eyebrow">${label}</p><h1>${title}</h1>
-<p class="lead">${description}</p></div></div>`;
+<p class="lead">${description}</p>${actions ? `<div class="actions">${actions}</div>` : ""}</div></div>`;
 export const rows = (entries) =>
   entries
     .map(
@@ -36,6 +36,8 @@ const nav = {
   about: "About",
 };
 const other = {
+  academy: "AIP Academy",
+  conditions: "Weather and warnings",
   training: "Training institutes",
   roadmap: "Roadmap",
   progress: "Progress",
@@ -77,7 +79,7 @@ export function page(slug, title, description, content) {
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/css/style.css" />
-  <script src="/js/main.js" defer></script>
+  <script src="/js/main.js" defer></script>${slug === "academy" ? '\n  <script src="/js/academy.js" defer></script>' : ""}
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>

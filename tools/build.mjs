@@ -3,8 +3,9 @@ import { page, path, origin } from "./layout.mjs";
 import { foundation } from "./foundation.mjs";
 import { directories } from "./directories.mjs";
 import { community } from "./community.mjs";
+import { mountain } from "./mountain.mjs";
 
-const pages = { ...foundation, ...community, ...directories };
+const pages = { ...foundation, ...community, ...directories, ...mountain };
 function output(file, value) {
   if (process.argv.includes("--check")) {
     if (readFileSync(file, "utf8") !== value) throw new Error(file + " is stale. Run npm run build.");

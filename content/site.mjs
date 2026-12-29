@@ -12,7 +12,7 @@ export const initiatives = [
     "Academy",
     "A beginner can spend weeks comparing course names without knowing which one to book. We could connect learning guides, coaching resources and instructor exchanges.",
     "Learners and instructors can compare entry requirements.",
-    "Guides and listings in this edition. No AIP classes.",
+    "The free AIP Academy library links to independent educators. AIP does not run classes.",
   ],
   [
     "Mountain Safety & Rescue",

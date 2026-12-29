@@ -91,7 +91,7 @@ const explore =
   ) +
   section(
     "Find a place",
-    `<p>Filters show documented options, including past programmes. Confirm snow, transport, permits, costs and lessons directly before booking. ${link("/learn.html#risk", "Read about mountain risks")}</p>` +
+    `<p>Filters show documented options, including past programmes. Confirm snow, transport, permits, costs and lessons directly before booking.</p><div class="actions">${link("/conditions.html", "Weather and warnings", "btn")}${link("/learn.html#risk", "Read about mountain risks")}</div>` +
       directory,
   );
 const training =
