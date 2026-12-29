@@ -1,4 +1,9 @@
 const header = document.querySelector(".site-header");
+const printDay = document.querySelector("#print-day");
+if (printDay) {
+  printDay.hidden = false;
+  printDay.addEventListener("click", () => window.print());
+}
 const toggle = header.querySelector(".menu-toggle");
 const nav = document.getElementById("main-nav");
 function menu(open) {

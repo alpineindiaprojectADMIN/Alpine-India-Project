@@ -33,6 +33,7 @@ Anyone can submit a pull request from a fork. The [contributor guide](CONTRIBUTI
 | --- | --- |
 | Edit navigation or metadata | [Shared layout](tools/layout.mjs) and [build](tools/build.mjs) |
 | Edit course dates, fees or locations | [Guide data](content/guide.mjs) and [source register](docs/research-sources.md) |
+| Maintain the Academy and weather guide | [Learning library and mountain planning](docs/mountain-day.md) |
 | Check the roadmap or triage a suggestion | [Roadmap](docs/roadmap.md) and [private workflow](docs/community-management.md) |
 | Adjust typography, spacing or breakpoints | [css/style.css](css/style.css) |
 | Change mobile navigation or motion behaviour | [js/main.js](js/main.js) |

@@ -489,6 +489,161 @@ input[type="checkbox"] {
   vertical-align: middle;
   margin: 0 0.4em 0 0;
 }
+/* AIP Academy and the mountain day guide */
+.study-tools:where(:not([hidden])),
+.emergency .page-width {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+}
+.study-tools {
+  margin-block: 24px;
+  background: #e6ede4;
+  padding: 16px 22px;
+  border-left: 4px solid var(--green);
+}
+.study-tools progress {
+  flex: 1 1 140px;
+  min-width: 0;
+  accent-color: var(--green);
+}
+#save-note {
+  flex-basis: 100%;
+  color: var(--muted);
+  font-size: 0.95rem;
+  max-width: none;
+}
+#save-note:empty {
+  display: none;
+}
+.tracks,
+.region-links {
+  display: grid;
+  gap: 22px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.track,
+.region-links a {
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--green);
+  padding: clamp(18px, 2.2vw, 32px);
+  background: white;
+}
+:where(.track) .meta {
+  margin-top: 10px;
+}
+.track ol {
+  padding: 0;
+  list-style: none;
+  margin: 22px 0 12px;
+}
+.track li,
+.day-list label {
+  border-top: 1px solid var(--line);
+  padding-block: 12px;
+}
+.region-links {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-block: 30px;
+}
+.region-links a {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  text-decoration: none;
+  background: var(--paper);
+}
+.region-links strong {
+  font-size: 1.25rem;
+  line-height: 1.25;
+}
+.region-links span {
+  color: var(--ink);
+  font-weight: 400;
+}
+.region-links b {
+  margin-top: auto;
+  text-decoration: underline;
+}
+.day-list {
+  margin-block: 26px;
+}
+.day-list legend {
+  font-size: 1.2rem;
+  margin-bottom: 12px;
+}
+.review-question {
+  margin-top: 28px;
+}
+.review-question label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  font-weight: 400;
+  cursor: pointer;
+}
+.review-question input {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  flex: none;
+  accent-color: var(--green);
+}
+.review-question [role="status"]:not(:empty) {
+  background: var(--paper);
+  padding: 14px;
+  border-left: 4px solid var(--green);
+}
+.trip-notes {
+  display: none;
+}
+.track :where(li) a {
+  display: grid;
+  align-items: center;
+  gap: 10px;
+  grid-template-columns: auto 1fr auto;
+  min-height: 44px;
+}
+.track li span:last-child {
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.track label,
+.study-tools label,
+.day-list label {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  min-height: 44px;
+  gap: 4px;
+}
+.track label {
+  padding-left: 32px;
+  color: var(--muted);
+  font-size: 0.94rem;
+}
+.track details {
+  margin-top: 12px;
+}
+.day-list input {
+  flex: none;
+}
+.emergency {
+  background: var(--green);
+  color: white;
+  padding-block: 20px;
+}
+.emergency .page-width {
+  max-width: 1100px;
+  justify-content: space-between;
+}
+:where(.emergency .page-width) div {
+  max-width: 68ch;
+  flex: 1 1 320px;
+}
+
 .filters {
   display: flex;
   flex-wrap: wrap;
@@ -573,6 +728,9 @@ nav a[aria-current] {
   text-decoration-color: #c16011;
   text-underline-offset: 7px;
   text-decoration-thickness: 2px;
+}
+.region-links a:hover {
+  border-top-color: var(--orange);
 }
 .starts a:hover,
 .film a:hover {
@@ -798,5 +956,39 @@ nav a[aria-current] {
   * {
     scroll-behavior: auto;
     animation: none;
+  }
+}
+
+@media (max-width: 780px) {
+  .tracks,
+  .region-links {
+    grid-template-columns: 1fr;
+  }
+}
+@media print {
+  .trip-notes {
+    display: block;
+  }
+  .trip-notes p {
+    padding-bottom: 1.4rem;
+    border-bottom: 1px solid;
+  }
+  body:has(#print-day) :is(.site-header, footer, .intro, #weather, #bulletins, .actions, .meta, .skip) {
+    display: none;
+  }
+  body:has(#print-day) main {
+    padding: 0;
+  }
+  .emergency,
+  .emergency .btn {
+    color: black;
+    background: white;
+  }
+  #checklist {
+    padding: 12px 0;
+  }
+  .emergency .page-width,
+  #checklist .page-width {
+    width: 100%;
   }
 }
