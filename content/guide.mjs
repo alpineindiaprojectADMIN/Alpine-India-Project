@@ -1,38 +1,33 @@
-// Each record inherits this edition's review date unless it has a more recent one.
-export const checked = "2026-12-28";
 export const sources = {
+  ministry: [
+    "Ministry of Tourism · section 9.5 (PDF)",
+    "https://master-tourism.digifootprint.gov.in/static/uploads/2026/02/27019d655ccaa5da4d91e2d4a5fa0854.pdf#page=131",
+  ],
+  defence: [
+    "Ministry of Defence · 2025–26 report, p. 100 (PDF)",
+    "https://www.dodmod.gov.in/static/uploads/2026/09/a7246d934eda1e2d031293822d4a323f.pdf#page=100",
+  ],
+  tourism: [
+    "Incredible India · ABVIMAS",
+    "https://www.incredibleindia.gov.in/en/himachal-pradesh/manali/mountaineering-institute",
+  ],
   schedule: ["IISM winter programme 2026–27", "https://iismgulmarg.in/Course_Schedule.html"],
   admission: ["IISM admissions", "https://iismgulmarg.in/admission.html"],
   hire: ["IISM ski hire", "https://iismgulmarg.in/Ski_Hire_Shop.html"],
   baramulla: ["Baramulla district", "https://baramulla.nic.in/tourist-place/gulmarg/"],
   jim: ["Jawahar programme 2026–27 (PDF)", "https://www.jawaharinstitutepahalgam.com/pdf/CP%2026-27.pdf"],
   contact: ["Jawahar training office", "https://www.jawaharinstitutepahalgam.com/Contactus.php"],
-  jammu: [
-    "Incredible India",
-    "https://www.incredibleindia.gov.in/en/jammu-and-kashmir/jammu/exploring-thrilling-adventures-in-jammu",
-  ],
   hp: ["Himachal Tourism", "https://himachaltourism.gov.in/destination/skiing/"],
   manali: ["ABVIMAS basic course", "https://www.abvimas.org/course/basic-skiing-course/"],
   teaching: [
     "ABVIMAS instructor training",
     "https://www.abvimas.org/course/method-of-instruction-skiing-course/",
   ],
-  uk: ["Uttarakhand Tourism", "https://www.uttarakhandtourism.gov.in/adventures/skiing"],
-  auli: ["Auli visitor guide", "https://uttarakhandtourism.gov.in/destination/auli"],
   district: ["Chamoli district", "https://chamoli.gov.in/tourist-place/auli/"],
   nim: ["NIM skiing", "https://www.nimindia.net/skiingcourse"],
   apply: ["NIM application", "https://www.nimindia.net/applyonline"],
   faq: ["NIM questions", "https://www.nimindia.net/frequently-asked-questions"],
-  kumaon: ["Kumaon division", "https://kumaon.gov.in/places-centres/alleppey-the-backwater-hot-spot/"],
-  arunachal: [
-    "Akashvani Itanagar bulletin, April 2026 (PDF)",
-    "https://www.newsonair.gov.in/wp-content/uploads/2026/04/ENG-ita.pdf",
-  ],
-  ladakh: [
-    "Ladakh administration",
-    "https://ladakh.gov.in/cec-dr-jaffer-chairs-meeting-officials-of-yss-kargil/",
-  ],
-  emergency: ["India’s national helplines", "https://www.india.gov.in/directory/helpline"],
+  emergency: ["Emergency response · Chandigarh Police", "https://portal.chandigarhpolice.gov.in/Public/Home/EmergencyContacts"],
   conduct: [
     "FIS slope code (PDF)",
     "https://assets.fis-ski.com/f/252177/49280306c8/fis-code-of-conduct-for-skiers-and-snowboarders-en.pdf",
@@ -48,20 +43,16 @@ export const sources = {
     "https://admission.iismgulmarg.in/Admission_instructions.aspx",
   ],
   jispa: ["ABVIMAS Jispa centre", "https://www.abvimas.org/center/jispa/"],
-  sikkim: [
-    "Government of Sikkim summit report",
-    "https://www.sikkim.gov.in/media/news-announcement/news-info?name=The+two-day+long+State+Level+Summit+for+adventure+tourism+stakeholders+under+Sikkim+INSPIRES+concludes+at+IHCAE+Chemchey",
-  ],
   helmet: [
     "NSAA helmet guidance",
-    "https://www.nsaa.org/NSAA/Safety/Helmet_Safety/NSAA/Safety/Helmet_Safety.aspx",
+    "https://www.nsaa.org/NSAA/Safety/Helmet%20Safety/NSAA/Safety/helmets.aspx",
   ],
 };
 const jk = "Jammu and Kashmir",
   hp = "Himachal Pradesh",
   uk = "Uttarakhand";
 const gulmargFees =
-  "2026–27 schedule · ₹10,000 up to age 25, ₹20,000 above 25. Confirm the applicable rate with IISM.";
+  "Gulmarg skiing and snowboarding, 2026–27 · ₹10,000 up to age 25 and ₹20,000 above 25. Instructor courses have separate terms.";
 const solangFees =
   "Basic skiing · ₹16,000 for Indians and ₹54,300 for international participants on the course page. Confirm the session rate.";
 const training = "Training location",
@@ -71,11 +62,12 @@ export const places = [
   {
     id: "gulmarg",
     name: "Gulmarg",
+    checked: "2026-12-29",
+    ski: true,
     state: jk,
     region: "Baramulla",
     type: lift,
-    summary:
-      "Compare a residential course with hiring your own kit. The gondola and the training programme have separate arrangements.",
+    summary: "Baramulla district describes the gondola. IISM publishes separate notices for courses and equipment hire.",
     season: "December to March course calendar, 2026–27",
     lifts: "Gulmarg Gondola",
     beginner: "Basic skiing courses",
@@ -94,28 +86,30 @@ export const places = [
   {
     id: "auli",
     name: "Auli",
+    checked: "2026-12-29",
+    ski: true,
     state: uk,
     region: "Chamoli, Garhwal",
     type: lift,
     summary:
       "Auli’s ski slopes sit above Joshimath. Check the road and lift separately before choosing where to stay.",
     altitude: "About 2,500–3,050 m",
-    season: "Winter, typically January to March",
+    season: "Chamoli district describes typical snow cover from January to March.",
     lifts: "Rope lifts and a cable car are documented.",
-    beginner: "Tourism guidance describes beginner slopes. Confirm lessons.",
-    advanced: "Experienced skiers are mentioned. Ask for current open runs.",
     airport: "Jolly Grant, Dehradun",
     road: "Via Joshimath",
-    sources: ["auli", "district", "uk"],
+    sources: ["district"],
   },
   {
     id: "solang",
     name: "Solang Valley",
+    checked: "2026-12-29",
+    ski: true,
     state: hp,
     region: "Manali",
     type: training,
     summary:
-      "Searching for lessons around Manali? Solang is a named training venue on the institute’s basic skiing calendar.",
+      "Searching for lessons around Manali? ABVIMAS lists Solang on its basic skiing course page. The table does not specify a year.",
     beginner: "Basic snow skiing",
     courses: "ABVIMAS",
     cost: solangFees,
@@ -124,6 +118,8 @@ export const places = [
   {
     id: "narkanda",
     name: "Narkanda",
+    checked: "2026-12-29",
+    ski: true,
     state: hp,
     region: "Shimla region",
     type: seasonal,
@@ -136,59 +132,41 @@ export const places = [
   {
     id: "pahalgam",
     name: "Pahalgam",
+    checked: "2026-12-29",
+    ski: true,
     state: jk,
     region: "Anantnag",
     type: training,
     summary:
-      "Jawahar’s programme lists alternative venues for some batches. Confirm the reporting location before booking travel.",
+      "The 2026–27 Jawahar programme gives two possible venues for batch 73. Ask the institute which one applies.",
     courses: "Jawahar Institute",
-    beginner: "Basic skiing at Sonamarg or Pahalgam",
+    beginner: "Batch 73 · Sonamarg or Pahalgam",
     sources: ["jim", "contact"],
   },
   {
-    id: "patnitop",
-    name: "Madha Top",
-    state: jk,
-    region: "Patnitop",
-    type: seasonal,
-    summary:
-      "Incredible India describes skiing here when snow permits. Ask locally about current instruction.",
-    road: "On the Sanasar road from Patnitop",
-    beginner: "Gentler slopes described",
-    advanced: "More challenging terrain described",
-    courses: "Seasonal courses mentioned. No confirmed calendar.",
-    sources: ["jammu"],
-  },
-  {
     id: "dayara",
-    name: "Dayara Bugyal",
+    name: "Dayara",
+    checked: "2026-12-29",
+    ski: true,
     state: uk,
     region: "Uttarkashi",
     type: training,
     summary:
-      "One possible setting for a NIM course. The institute also names Ratha Harsil, so confirm the location directly.",
+      "NIM lists Dayara and Ratha Harsil as alternative venues. Ask which venue applies to your course.",
     beginner: "Basic skiing",
     courses: "Nehru Institute of Mountaineering",
     sources: ["nim", "apply", "faq"],
   },
   {
-    id: "munsiyari",
-    name: "Khaliya Top",
-    state: uk,
-    region: "Munsiyari, Kumaon",
-    type: "Operations unverified",
-    summary:
-      "Kumaon’s district guide mentions skiing near Munsiyari. Current facilities, access permissions and instruction still need confirmation.",
-    sources: ["kumaon", "uk"],
-  },
-  {
     id: "kargil",
     name: "Kargil",
+    checked: "2026-12-29",
+    ski: true,
     state: "Ladakh",
     region: "Kargil district",
     type: training,
     summary:
-      "IISM’s winter programme lists ski courses here. Ask for the exact reporting point and the correct local or non-local fee.",
+      "The IISM schedule names Kargil. Confirm the reporting point directly. Its two fee pages disagree, so AIP omits the price.",
     season: "February and March sessions in 2027",
     beginner: "Basic course",
     intermediate: "Intermediate course",
@@ -197,20 +175,10 @@ export const places = [
     sources: ["schedule", "admission"],
   },
   {
-    id: "tawang",
-    name: "Panga Teng Tso",
-    state: "Arunachal Pradesh",
-    region: "Tawang",
-    type: "Past training",
-    summary:
-      "A regional bulletin reported skiing and snowboarding training here in April 2026. This is a historical record only.",
-    board: "Documented at the 2026 training",
-    status: "Historical evidence only",
-    sources: ["arunachal"],
-  },
-  {
     id: "jispa",
     name: "Jispa",
+    checked: "2026-12-29",
+    ski: true,
     state: hp,
     region: "Lahaul",
     type: training,
@@ -222,42 +190,18 @@ export const places = [
     stay: "Centre hostel listed. Confirm eligibility and dates.",
     sources: ["jispa"],
   },
-  {
-    id: "chemchey",
-    name: "Chemchey",
-    state: "Sikkim",
-    region: "IHCAE",
-    type: "Programme proposal",
-    summary:
-      "A state summit report at Chemchey describes ski training under development. This is the institute location. A slope and current intake have yet to be confirmed.",
-    status: "Proposal only",
-    season: "No operating season established",
-    ski: false,
-    sources: ["sikkim"],
-  },
-  {
-    id: "parkachick",
-    name: "Thulus Pursa",
-    state: "Ladakh",
-    region: "Near Parkachick",
-    type: "Proposed infrastructure",
-    summary:
-      "A Ladakh administration meeting discussed a possible ski slope. This listing tracks a proposal. Do not plan a ski trip on this basis.",
-    status: "Proposal only",
-    season: "No operating season established",
-    ski: false,
-    sources: ["ladakh"],
-  },
 ];
 
 export const institutes = [
   {
     name: "Indian Institute of Skiing and Mountaineering",
     short: "IISM",
+    checked: "2026-12-29",
+    identity: "ministry",
     location: "Gulmarg, Jammu and Kashmir",
     courses: "Snow skiing, snowboarding and method of instruction. Additional skiing batches in Kargil.",
     eligibility: "Gulmarg winter schedule lists ages 10–40. Check previous grades for higher levels.",
-    duration: "14 days",
+    duration: "14 days on the 2026–27 winter schedule",
     fees: gulmargFees,
     registration:
       "Use online admissions. Check eligibility, equipment and cancellation terms before paying.",
@@ -266,8 +210,10 @@ export const institutes = [
   {
     name: "Jawahar Institute of Mountaineering and Winter Sports",
     short: "JIM & WS",
+    checked: "2026-12-29",
+    identity: "defence",
     location: "Pahalgam, Jammu and Kashmir",
-    courses: "Skiing from basic through instructor training. Basic snowboarding is listed separately.",
+    courses: "The 2026–27 programme lists basic, intermediate and advanced skiing and basic snowboarding.",
     eligibility: "Basic skiing batch 73 lists ages 12–45.",
     duration: "14 days for batch 73",
     registration:
@@ -277,6 +223,8 @@ export const institutes = [
   {
     name: "Atal Bihari Vajpayee Institute of Mountaineering and Allied Sports",
     short: "ABVIMAS",
+    checked: "2026-12-29",
+    identity: "tourism",
     location: "Manali, Himachal Pradesh",
     courses: "Basic skiing at Solang and a separate method of instruction pathway.",
     eligibility: "Basic skiing from age 10",
@@ -289,6 +237,8 @@ export const institutes = [
   {
     name: "Nehru Institute of Mountaineering",
     short: "NIM",
+    checked: "2026-12-29",
+    identity: "defence",
     location: "Uttarkashi, Uttarakhand",
     courses: "Basic skiing. Confirm the snow venue with the institute.",
     eligibility: "No previous skiing experience required for basic training. Check the current age limits.",
@@ -303,16 +253,17 @@ const batch = {
   organiser: "IISM",
   location: "Gulmarg",
   discipline: "Skiing",
-  eligibility: "Schedule lists ages 10–40. Verify level prerequisites.",
+  eligibility: "The 2026–27 schedule lists ages 10–40. Confirm prerequisites with IISM.",
   fees: gulmargFees,
   deadline: null,
   registration: "register",
   sources: ["schedule", "admission"],
 };
 export const opportunities = [
-  { ...batch, title: "Gulmarg snow skiing", start: "2027-01-03", end: "2027-01-16" },
+  { ...batch, checked: "2026-12-29", title: "Gulmarg snow skiing", start: "2027-01-03", end: "2027-01-16" },
   {
     ...batch,
+    checked: "2026-12-29",
     title: "Gulmarg snowboarding",
     discipline: "Snowboarding",
     start: "2027-01-31",
@@ -320,11 +271,13 @@ export const opportunities = [
   },
   {
     ...batch,
+    checked: "2026-12-29",
     title: "Kargil snow skiing",
     location: "Kargil",
     start: "2027-02-08",
     end: "2027-02-21",
-    fees: "Different fee information appears on IISM pages. Confirm directly.",
+    fees: null,
+    eligibility: "The Kargil schedule lists ages 10–40. Confirm prerequisites with IISM.",
   },
-  { ...batch, title: "Gulmarg snow skiing · December intake", start: "2026-12-20", end: "2027-01-02" },
+  { ...batch, checked: "2026-12-29", title: "Gulmarg snow skiing · December intake", start: "2026-12-20", end: "2027-01-02" },
 ];

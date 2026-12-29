@@ -4,7 +4,7 @@ import { readdirSync } from "node:fs";
 import { published, sync } from "../tools/public.mjs";
 import { supportActions } from "../tools/foundation.mjs";
 import { site } from "../content/site.mjs";
-import { places, institutes, opportunities, sources, checked } from "../content/guide.mjs";
+import { places, institutes, opportunities, sources } from "../content/guide.mjs";
 
 test.beforeEach(async ({ page }) => {
   await page.route("https://**", (route) => route.abort());
@@ -111,10 +111,15 @@ test("Calendar uses India dates and hides old homepage entries", async ({ page }
   await page.clock.setFixedTime(new Date("2027-01-16T18:31:00Z"));
   await page.goto("/opportunities.html");
   await expect(page.locator(".timing").first()).toHaveText("Expired");
+  await expect(page.locator(".timing").nth(1)).toHaveText("Recheck notice");
+  await page.locator("[data-start]").nth(1).evaluate((node) => { node.dataset.checked = "2027-01-17"; });
+  await page.evaluate(() => globalThis.dispatchEvent(new Event("pageshow")));
   await expect(page.locator(".timing").nth(1)).toHaveText("Upcoming");
   await page.clock.setFixedTime(new Date("2027-02-09T00:00:00Z"));
   await page.reload();
-  await expect(page.locator(".timing").nth(1)).toHaveText("In progress");
+  await page.locator("[data-start]").nth(1).evaluate((node) => { node.dataset.checked = "2027-02-09"; });
+  await page.evaluate(() => globalThis.dispatchEvent(new Event("pageshow")));
+  await expect(page.locator(".timing").nth(1)).toHaveText("Within scheduled dates");
   await page.goto("/");
   await expect(page.locator(".empty")).toBeVisible();
 });
@@ -162,7 +167,7 @@ test("Listing evidence and date ranges are present", () => {
   for (const item of [...places, ...opportunities, ...institutes]) {
     expect(item.sources.length).toBeGreaterThan(0);
     for (const key of item.sources) expect(sources[key][1]).toMatch(/^https:/);
-    expect(Date.parse(item.checked || checked)).toBeTruthy();
+    expect(Date.parse(item.checked)).toBeTruthy();
   }
   for (const item of opportunities)
     expect(Date.parse(item.start)).toBeLessThanOrEqual(Date.parse(item.end));

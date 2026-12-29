@@ -66,7 +66,7 @@ const about =
     `<div class="reading" id="stories">
 <p>I grew up in Jhansi, Uttar Pradesh. These days I live near Munich, Germany, and work as a software engineer in cloud infrastructure, automation and DevOps. Away from the keyboard, I’m usually looking for a way to get outdoors.</p>
 <p>As a late starter, I remember how much a simple answer helps. Where do I go? Is this course right for me? Who can tell me what I’ll need? With the Himalayas back home, I wondered why tracking down those answers for India could still be so hard.</p>
-<p>I’m a DSLV Level 1 snowboard instructor and I’m still working on my own freeriding. Organising sport through HyperX Sport taught me how much it helps to have someone make that first introduction.</p>
+<p>I’m still working on my own freeriding. Organising sport taught me how much it helps to have someone make that first introduction.</p>
 <p>I started AIP with my own time and money. I’d like to learn from the people already teaching, organising and competing in India, and make their knowledge easier to find, with their permission.</p>
 ${link("/community.html", "Tell me what you wish you’d known")}</div>`,
   ) +

@@ -56,9 +56,10 @@ if (video) {
 }
 
 const clock = new Intl.DateTimeFormat("sv-SE", { timeZone: "Asia/Kolkata" });
-function dateState({ start, end, deadline }, today) {
+function dateState({ start, end, checked, deadline }, today) {
   if (today > end) return "Expired";
-  if (today >= start) return "In progress";
+  if (!checked || Date.parse(today) - Date.parse(checked) >= 7 * 86400000) return "Recheck notice";
+  if (today >= start) return "Within scheduled dates";
   if (deadline && today > deadline) return "Deadline passed";
   return "Upcoming";
 }

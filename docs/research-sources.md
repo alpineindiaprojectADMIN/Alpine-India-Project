@@ -10,6 +10,16 @@
 | [NDMA](https://sachet.ndma.gov.in/), [national helplines](https://www.india.gov.in/directory/helpline), FIS and Avalanche.org | Indian public alerts and general emergency line. Other sources teach concepts only. Obtain qualified local safety review before release. |
 | Founder brief, existing site and change history | Biography, project stage and proposals. No implied partners, financial figures or confirmed competition. |
 
+## Directory audit · 29 December 2026
+
+| Institute identity | Programme evidence and limits |
+| --- | --- |
+| [Ministry of Tourism, section 9.5 · IISM Gulmarg](https://master-tourism.digifootprint.gov.in/static/uploads/2026/02/27019d655ccaa5da4d91e2d4a5fa0854.pdf#page=131) | Compare the IISM schedule with admissions. The Kargil table splits local and other participants. The generic admission page gives one amount. Omit all Kargil prices. |
+| [Ministry of Defence, 2025–26 · JIM & WS and NIM](https://www.dodmod.gov.in/static/uploads/2026/09/a7246d934eda1e2d031293822d4a323f.pdf#page=100) | JIM & WS batch 73 identifies alternate venues. NIM lists Dayara or Ratha Harsil. Its [FAQ](https://www.nimindia.net/frequently-asked-questions) covers duration and beginner entry. No venue guarantee. |
+| [Incredible India · ABVIMAS Manali](https://www.incredibleindia.gov.in/en/himachal-pradesh/manali/mountaineering-institute) | The basic course table lists Solang without a year. No dated intake inferred. The method of instruction course does not verify an individual instructor. |
+
+The active directory includes eight places with specific publications. Hold Madha Top and Khaliya Top for stronger evidence. Keep Panga Teng Tso’s historical event and the Chemchey and Thulus Pursa proposals out of the current directory. Auli’s district page documents lifts but does not establish current lessons or ability grades. Personal qualification claims require issuer checks even in a first-person story.
+
 ## Mountain planning and Academy review · 29 December 2026
 
 The [source records](../content/mountain.mjs) identify all eight original videos. The published titles, channels and durations were checked against YouTube. [PSIA-AASI](https://thesnowpros.org/learn-to-ski-or-snowboard/) supplies the beginner series. The [National Ski Areas Association](https://www.youtube.com/watch?v=euGO92z4MnM) and [Avalanche Canada](https://avysavvy.avalanche.ca/en-ca) provide international background. Confirm local applicability with a qualified practitioner and review the videos from India before release.

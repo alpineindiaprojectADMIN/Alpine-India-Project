@@ -15,3 +15,7 @@
 - [ ] Public summaries have permission and contain no private originals or contact fields.
 - [ ] I regenerated affected pages and issue forms and checked expiry, mobile and keyboard behaviour.
 - [ ] I flagged any safety, financial, access or publishing changes for human review.
+
+## Evidence for public claims
+
+<!-- For each changed claim, cite the original publication, relevant section, date checked and limits. Link the independent identity source for schools. Explain disputed fields removed, the next review and any specialist sign-off still needed. Review page digests only after checking the source. Keep personal documents and private correspondence out of GitHub. -->
