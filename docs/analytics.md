@@ -19,6 +19,10 @@ The [dashboard dimensions](https://developers.cloudflare.com/web-analytics/data-
 3. After deployment, confirm the tag is in the live homepage head and click **Verify** in Search Console. Submit [sitemap.xml](https://alpineindiaproject.com/sitemap.xml) under **Sitemaps**. Keep the tag in place while relying on this verification method.
 4. Use **Performance** to review Google Search clicks, impressions and queries. This is a separate report from site traffic.
 
+## Secret scanning
+
+The public Cloudflare site identifier matches Gitleaks’ generic API key pattern. [The scanner configuration](../.gitleaks.toml) keeps the default rules and excepts only the exact public value in the configuration file and root HTML pages. Changing the identifier triggers review. Check any new identifier against the owner's public embed snippet before updating the exception. Keep the previous public value covered for history scans.
+
 ## Test coverage
 
 The site checks validate the tags and page exclusions in the generated HTML. Browser tests and Lighthouse block Cloudflare requests to avoid counting test traffic. The performance score excludes the external script. Confirm delivery and reporting on the live site after deployment.
