@@ -1,0 +1,13 @@
+[extend]
+useDefault = true
+
+# Public site identifier in the Cloudflare Web Analytics embed.
+[[rules]]
+id = "generic-api-key"
+
+[[rules.allowlists]]
+description = "AIP's public Cloudflare Web Analytics identifier only"
+condition = "AND"
+paths = ['''^content/analytics\.mjs$''', '''^[a-z-]+\.html$''']
+regexTarget = "secret"
+regexes = ['''^f8b12fe19c884003b5f34199f7bcff6e$''']

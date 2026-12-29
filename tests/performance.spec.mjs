@@ -9,7 +9,11 @@ test("Lighthouse mobile performance", async ({ baseURL }) => {
     const { lhr } = await lighthouse(baseURL, {
       port,
       onlyCategories: ["performance"],
-      blockedUrlPatterns: ["https://fonts.googleapis.com/*", "https://fonts.gstatic.com/*"],
+      // Keep synthetic visits out of the production analytics dashboard.
+      blockedUrlPatterns: [
+        "https://fonts.googleapis.com/*", "https://fonts.gstatic.com/*",
+        "https://static.cloudflareinsights.com/*", "https://cloudflareinsights.com/*",
+      ],
     });
     expect(lhr.runtimeError).toBeUndefined();
     const score = Math.round(lhr.categories.performance.score * 100);

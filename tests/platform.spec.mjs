@@ -4,6 +4,7 @@ import { readdirSync } from "node:fs";
 import { published, sync } from "../tools/public.mjs";
 import { supportActions } from "../tools/foundation.mjs";
 import { site } from "../content/site.mjs";
+import { analytics } from "../content/analytics.mjs";
 import { places, institutes, opportunities, sources } from "../content/guide.mjs";
 
 test.beforeEach(async ({ page }) => {
@@ -253,4 +254,37 @@ test("Support AIP opens the coffee profile only after the visitor activates the 
     else await coffee.press("Enter");
     await expect(page).toHaveURL(profile);
   }
+});
+
+test("Browser policy permits a simulated traffic report and excludes drafts and pledges", async ({ page }) => {
+  const beacon = "https://static.cloudflareinsights.com/beacon.min.js";
+  const endpoint = "https://cloudflareinsights.com/cdn-cgi/rum";
+  const calls = [];
+  await page.route(beacon, (route) => {
+    calls.push("script");
+    return route.fulfill({
+      contentType: "text/javascript",
+      headers: { "Access-Control-Allow-Origin": "*" },
+      body: `navigator.sendBeacon("${endpoint}", "test")`,
+    });
+  });
+  await page.route(endpoint, (route) => {
+    calls.push(route.request().method());
+    return route.fulfill({ status: 204 });
+  });
+  await page.goto("/");
+  const link = page.getByRole("link", { name: "Website analytics" });
+  if (analytics.cloudflareSiteToken) {
+    await expect.poll(() => calls).toEqual(["script", "POST"]);
+    await link.click();
+    await expect(page.locator("#analytics")).toBeInViewport();
+    await expect.poll(() => calls).toEqual(["script", "POST", "script", "POST"]);
+  } else {
+    await expect(link).toHaveCount(0);
+    expect(calls).toEqual([]);
+  }
+  calls.length = 0;
+  await page.goto("/ideas.html");
+  await page.goto("/respect-the-mountains.html#pledge");
+  expect(calls).toEqual([]);
 });

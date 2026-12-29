@@ -9,6 +9,7 @@
 | Private mail drafts and human review | Works without a new processor or public account. No delivery guarantee. | Volume justifies a separately approved endpoint |
 | Reviewed roadmap snapshot | No browser credential or uncontrolled publication. Interest arrives by email. | Staff can operate a moderated voting service |
 | Keep the Mountain Pledge on the page | A private checklist needs no identity, stored answers or public tally. Local cleanup planning stays separate. | A community partner requests an event with a reviewed privacy and waste management plan |
+| Configure [traffic measurement](analytics.md) at build time | Keep the Google ownership tag on the homepage and exclude idea drafts and the Mountain Pledge from Cloudflare Web Analytics. The owner supplied both public values. | The owner changes dashboards, tracking scope or account access |
 | Keep integrations optional | The owner confirmed the external support link. Visitors can also contact the community directly. | A destination changes or visitors report access problems |
 | Retain existing MIT licence and QC | Preserves prior terms, protections and media caveats. | Owner and rights holders authorise a change |
 

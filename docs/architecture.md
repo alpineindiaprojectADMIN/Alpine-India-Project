@@ -27,7 +27,7 @@ flowchart LR
     E -->|Forecast data| C
 ```
 
-The browser resolves [alpineindiaproject.com](https://alpineindiaproject.com/) through DNS, then requests the page and media from GitHub Pages. The site loads the Inter typeface from Google Fonts. On the [weather page](../conditions.html#forecast), the browser contacts Open-Meteo when a visitor requests a forecast. The page validates the response before displaying it. Social, support, video and official warning links open external sites. The [Academy](mountain-day.md) can save watched video IDs in browser storage with permission. The repository contains no application server, checkout or database.
+The browser resolves [alpineindiaproject.com](https://alpineindiaproject.com/) through DNS, then requests the page and media from GitHub Pages. The site loads the Inter typeface from Google Fonts. [Cloudflare Web Analytics](analytics.md) measures visits and page performance on every page except Share an idea and Respect the mountains. The homepage also contains a static Google Search Console verification tag. On the [weather page](../conditions.html#forecast), the browser contacts Open-Meteo when a visitor requests a forecast. The page validates the response before displaying it. Social, support, video and official warning links open external sites. The [Academy](mountain-day.md) can save watched video IDs in browser storage with permission. The repository contains no application server, checkout or database.
 
 | Component | Configuration |
 | --- | --- |

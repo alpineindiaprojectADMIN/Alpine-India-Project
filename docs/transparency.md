@@ -4,7 +4,7 @@
 
 ## Support button
 
-The header opens [Supporting AIP](../transparency.html#support). Visitors can choose “Buy me a coffee” to open the [AIP profile](https://buymeacoffee.com/alpineindiaproject) or “Other ways to help” to contact the community. AIP embeds no checkout or tracking scripts.
+The header opens [Supporting AIP](../transparency.html#support). Visitors can choose “Buy me a coffee” to open the [AIP profile](https://buymeacoffee.com/alpineindiaproject) or “Other ways to help” to contact the community. The checkout runs on the external provider's website. See [website analytics](analytics.md) for the separate traffic measurement settings.
 
 The owner confirmed that the lowercase profile URL works in their browser on 28 December 2026. An automated request returned HTTP 404. Browser tests intercept the external navigation to check its destination without starting a payment. Check the profile while signed out if visitors report a problem.
 
