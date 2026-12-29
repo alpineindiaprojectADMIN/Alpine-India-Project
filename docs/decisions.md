@@ -3,6 +3,7 @@
 | Decision | Reason | Reconsider when |
 | --- | --- | --- |
 | Keep static root HTML generated with Node and checked into Git | Works with existing Pages and npm. Readers have content without scripts. No new dependencies. | Translation volume or editorial workflow exceeds simple records |
+| Fetch area forecasts only on request | Three fixed public points avoid GPS and free-text location queries. Official observations and warnings remain separate. | Usage approaches provider quotas, terms change, or measured observations become available |
 | Static local directories, no map tiles | Place-level evidence often lacks suitable licensed coordinates. A region filter also works without a map. | Carefully verified points, licences and accessible equivalent exist |
 | Use the existing film on demand | Avoid a large automatic transfer and unwanted movement. The poster is a compressed still from the existing clip. | Actual mobile evidence supports another choice |
 | Private mail drafts and human review | Works without a new processor or public account. No delivery guarantee. | Volume justifies a separately approved endpoint |

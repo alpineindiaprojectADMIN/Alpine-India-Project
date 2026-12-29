@@ -1,3 +1,4 @@
+import { forecast } from "./forecast.mjs";
 import { conditions, dayChecks, questions, regions, tracks } from "../content/mountain.mjs";
 import { sources } from "../content/guide.mjs";
 import { escape, intro, link, mail, section } from "./layout.mjs";
@@ -60,13 +61,13 @@ const academy = intro(
 const weather = intro(
   "Mountain day · India",
   "Weather and warnings",
-  "Open the original forecast and warnings for your destination. AIP has no live readings or patrol feed. Check the issue date and local time on every report.",
-  link("#weather", "Weather and snow", "btn") + link("#bulletins", "Avalanche bulletins") + link("#checklist", "Day checklist"),
+  "Check forecasts for Gulmarg, Auli and Solang Valley. Look up official warnings before you leave.",
+  link("#forecast", "Mountain forecast", "btn") + link("#weather", "IMD warnings") + link("#bulletins", "Avalanche bulletins") + link("#checklist", "Day checklist"),
 ) + `<aside class="emergency" aria-label="Emergency help"><div class="page-width">
   <div><strong>Emergency in India?</strong> Contact local patrol or call 112. Coverage varies. AIP cannot send help or see your location.</div>
   <a class="btn bright" href="tel:112">Call&nbsp;112</a>
-</div></aside>` + section(
-  "Weather and snow",
+</div></aside>` + forecast + section(
+  "Official weather and snow reports",
   `<p>Use the India Meteorological Department (IMD) forecast for temperature, wind and expected precipitation. Check the station and elevation. Conditions on a ridge can differ from those in town.</p>
   <div class="actions">${link(conditions.forecast, "IMD forecasts", "btn")}${link(conditions.district, "All district warnings")}</div>
   <div class="region-links">${regions.map(([region, examples, code]) =>

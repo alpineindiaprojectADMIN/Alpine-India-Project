@@ -23,9 +23,11 @@ flowchart LR
     A["main"] -->|Publish| B["GitHub Pages"]
     B -->|HTTPS| C["Browser"]
     D["GoDaddy DNS"] -->|Site address| C
+    C -->|Visitor requests area forecast| E["Open-Meteo"]
+    E -->|Forecast data| C
 ```
 
-The browser resolves [alpineindiaproject.com](https://alpineindiaproject.com/) through DNS, then requests the page and media from GitHub Pages. The site loads the Inter typeface from Google Fonts. Social, support, video and weather links open external sites. The [Academy](mountain-day.md) can save watched video IDs in browser storage with permission. The repository contains no application server, checkout or database.
+The browser resolves [alpineindiaproject.com](https://alpineindiaproject.com/) through DNS, then requests the page and media from GitHub Pages. The site loads the Inter typeface from Google Fonts. On the [weather page](../conditions.html#forecast), the browser contacts Open-Meteo when a visitor requests a forecast. The page validates the response before displaying it. Social, support, video and official warning links open external sites. The [Academy](mountain-day.md) can save watched video IDs in browser storage with permission. The repository contains no application server, checkout or database.
 
 | Component | Configuration |
 | --- | --- |

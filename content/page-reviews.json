@@ -16,13 +16,13 @@
   },
   "conditions.html": {
     "checked": "2026-12-29",
-    "basis": "IMD, DRDO and NDMA source directory and the national 112 reference. No copied live conditions. See docs/research-sources.md for access limits. Waste guidance from Leave No Trace and voluntary packing suggestions.",
-    "digest": "c31a4a07611cabbcebb7fe7b7f1971c68efec889284a6ac4b4c5018342a94713"
+    "basis": "Open-Meteo model forecast and terms, GeoNames and OpenStreetMap area points. IMD, DRDO, NDMA and 112 references remain separate. See docs/research-sources.md for scope. Waste guidance from Leave No Trace and voluntary packing suggestions.",
+    "digest": "9e3dc00b665cc00267f837be231dd50691915e6adc2fd7633489003741b5d532"
   },
   "explore.html": {
     "checked": "2026-12-29",
-    "basis": "Eight locations with published district, state, institute or course references listed on each card. No operational status.",
-    "digest": "ccd35f36b77291abd39f3ea080b7b8f521ac38cfab7202c68ef04aab5e10cf60"
+    "basis": "Eight locations with published district, state, institute or course references listed on each card. Three links select reviewed forecast areas. No operational status.",
+    "digest": "d1e6f14ec72cdafd004bc8328f406278dbec91c798599ac5aa901cb32fd2e968"
   },
   "ideas.html": {
     "checked": "2026-12-29",
