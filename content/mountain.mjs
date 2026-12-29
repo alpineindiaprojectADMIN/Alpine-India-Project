@@ -45,6 +45,19 @@ export const tracks = [
     answer: "A lift can take you close to uncontrolled terrain. Ask local patrol where management ends. Stay on open, controlled runs as a beginner. Seek formal avalanche and rescue training with qualified local guidance before considering backcountry travel.",
     extra: ["https://avysavvy.avalanche.ca/en-ca", "Avy Savvy interactive tutorial"],
   },
+  {
+    id: "stewardship",
+    title: "Respect the mountains",
+    source: "Leave No Trace and the Bureau of Land Management, Utah · US examples",
+    checked: "2026-12-29",
+    videos: [
+      ["fhWiGStG2hM", "Leave No Trace · Packing out waste", "2:17"],
+      ["dzLkSNshTWM", "BLM Utah · Respecting wildlife", "4:10"],
+    ],
+    question: "What if an animal comes close while we’re eating?",
+    answer: "Put food away, give the animal space and watch from a distance. Never feed or follow wildlife. Check local guidance before you visit.",
+    extra: ["/respect-the-mountains.html", "Read the guide and take the Mountain Pledge"],
+  },
 ];
 
 export const regions = [
@@ -72,6 +85,12 @@ export const questions = [
     answer: 2,
     why: "Video progress is for your own reference. Avalanche and rescue skills require supervised field training.",
   },
+  {
+    prompt: "You finish an orange on a snow day. Where does the peel go?",
+    choices: ["Under the snow", "In your waste bag to take home", "Beside a tree for wildlife"],
+    answer: 1,
+    why: "Food scraps count as waste too. Carry the peel out with your wrappers and keep food away from wildlife.",
+  },
 ];
 
 export const conditions = {
@@ -87,5 +106,6 @@ export const dayChecks = [
   "Confirm the road, last return transport and a backup plan for closures.",
   "Ask the operator which lifts and runs are open and where patrol is based.",
   "Confirm your meeting point, lesson time and what your rental includes.",
+  "Pack a refillable bottle and a bag for wrappers and food scraps.",
   "Save local contacts and share your plan with someone you trust.",
 ];

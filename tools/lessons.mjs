@@ -84,7 +84,7 @@ ${link("/training.html", "Compare institutes")} · ${link("/opportunities.html",
       [
         "Leave less behind",
         "Follow local access rules, keep away from closed meadows, take your rubbish home and ask before photographing people. " +
-          link("/vision.html#nature", "Respect the mountains"),
+          link("/respect-the-mountains.html", "Respect the mountains") + " · " + link("/academy.html#stewardship", "Watch the lessons"),
       ],
     ]),
     "risk",

@@ -489,6 +489,48 @@ input[type="checkbox"] {
   vertical-align: middle;
   margin: 0 0.4em 0 0;
 }
+/* Mountain care */
+.ridge-banner {
+  background:
+    linear-gradient(95deg, #062720fa, #062720da 42%, #0926213d 92%),
+    var(--green) url("/assets/images/ridge.jpg") center 47% / cover;
+}
+.ridge-banner :is(h1, p) {
+  max-width: min(100%, 35rem);
+}
+.trip-stages {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+.trip-stages h3 {
+  margin-bottom: 1rem;
+}
+.band:where(#pledge) .page-width {
+  max-width: 760px;
+}
+#stewardship {
+  grid-column: 1 / -1;
+}
+.track:where(#stewardship) ol {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2rem;
+}
+@media (max-width: 900px) {
+  .ridge-banner {
+    background-image: linear-gradient(#062720c9, #062720b8), url("/assets/images/ridge.jpg");
+  }
+  .trip-stages,
+  .track:where(#stewardship) ol {
+    grid-template-columns: 1fr;
+  }
+  .track:where(#stewardship) ol {
+    gap: 0;
+  }
+}
+
 /* AIP Academy and the mountain day guide */
 .study-tools:where(:not([hidden])),
 .emergency .page-width {

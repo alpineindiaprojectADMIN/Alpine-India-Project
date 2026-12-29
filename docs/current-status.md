@@ -5,7 +5,7 @@
 - GitHub Pages published the 12-page guide in [PR 8](https://github.com/alpineindiaprojectADMIN/Alpine-India-Project/pull/8). The build, deployment and push audit passed.
 - The founder’s brief records awareness posts, Instagram, a WhatsApp group, research, volunteer outreach and initial conversations. It describes documentary planning in Gulmarg and early freeride discussions. No dated milestones, completed production, signed arrangements or confirmed events were inferred.
 - The [community backlog](https://github.com/alpineindiaprojectADMIN/Alpine-India-Project/issues) includes issues 9 through 38 and 43 through 52. The ten additional proposals cover mountain information, mobile use and learning. No delivery dates are promised.
-- This edition adds the [Academy and weather guide](mountain-day.md), bringing the build to 14 pages. The Academy links to external educators. There is no account system, rescue service, live conditions feed or direct submission endpoint.
+- The 15 pages include the [Academy and weather guide](mountain-day.md) and [Respect the mountains](../respect-the-mountains.html). The Academy links to external educators. There is no account system, rescue service, live conditions feed or direct submission endpoint.
 
 ## Follow-up checks
 

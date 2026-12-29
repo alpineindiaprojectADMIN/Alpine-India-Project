@@ -37,6 +37,7 @@ const nav = {
 };
 const other = {
   academy: "AIP Academy",
+  "respect-the-mountains": "Respect the mountains",
   conditions: "Weather and warnings",
   training: "Training institutes",
   roadmap: "Roadmap",
@@ -54,6 +55,7 @@ export function page(slug, title, description, content) {
           `<a href="${path(key)}"${key === slug ? ' aria-current="page"' : ""}>${label}</a>`,
       )
       .join("\n");
+  const script = { academy: "academy", "respect-the-mountains": "pledge" }[slug];
   const name = escape(title + " | Alpine India Project");
   return `<!DOCTYPE html>
 <!-- Generated with npm run build. Edit content and tools instead. -->
@@ -79,7 +81,7 @@ export function page(slug, title, description, content) {
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/css/style.css" />
-  <script src="/js/main.js" defer></script>${slug === "academy" ? '\n  <script src="/js/academy.js" defer></script>' : ""}
+  <script src="/js/main.js" defer></script>${script ? `\n  <script src="/js/${script}.js" defer></script>` : ""}
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>

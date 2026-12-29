@@ -1,7 +1,7 @@
 import { site, initiatives, reports } from "../content/site.mjs";
 import { intro, link, rows, section, escape } from "./layout.mjs";
 import { featured, calendar } from "./directories.mjs";
-import { selected, roadmap } from "./community.mjs";
+import { cleanupPath, selected, roadmap } from "./community.mjs";
 
 const starts = [
   ["Start skiing", "/learn.html#ski", "M3 20 21 4M2 15 15 3M8 4l12 15M15 17l4-4M4 8l4 4"],
@@ -39,6 +39,11 @@ const home = `<section class="hero">
 <p class="eyebrow">Where would you like to start?</p>
 <div class="starts">${starts.map(([label, url, d]) => `<a href="${url}"><svg viewBox="0 0 24 24" width="27" height="27" aria-hidden="true"><path d="${d}"></path></svg>${label}<span aria-hidden="true">→</span></a>`).join("\n")}</div></section>
 ${section("Where to ride", featured + link("/explore.html", "All destinations"), "focus", "paper")}
+<section class="band dark ridge-banner"><div class="page-width">
+<p class="eyebrow">AIP Academy</p><h2>Respect the mountains</h2>
+<p>A wrapper, an orange peel, a used hand warmer. What comes up the mountain with you should come back down.</p>
+<div class="actions">${link("/respect-the-mountains.html", "Read the mountain guide", "btn bright")}${link("/academy.html#stewardship", "Watch two short lessons")}</div>
+</div></section>
 ${section("Course notices", calendar(true) + link("/opportunities.html", "See dates and organisers"))}
 <section class="split" id="stories">
 <img loading="lazy" src="/assets/images/story-athletes.png" width="1200" height="675" alt="A ski racer leaning into a turn between gates" />
@@ -97,7 +102,7 @@ const vision =
     "Respect the mountains.",
     `<p>This applies to all eight ideas. Ask residents what a place can support. Stay on permitted ground, respect closures, take waste back and choose local services where possible. Snow cover varies. Keep travel plans flexible and avoid putting fragile slopes under pressure.</p>
 <p>Before an event, plan shared transport, refill points, waste removal and a site check afterwards. Ask local groups how a cleanup would help. Document what changed before claiming an environmental benefit.</p>
-${link(roadmap.some((i) => i.id === "cleanup") ? "/roadmap.html#cleanup" : "/ideas.html", "Help shape a cleanup")} · ${link("/learn.html#risk", "Before leaving controlled terrain")}`,
+${link("/respect-the-mountains.html#pledge", "Take the Mountain Pledge")} · ${link(cleanupPath, "Help shape a cleanup")} · ${link("/learn.html#risk", "Before leaving controlled terrain")}`,
     "nature",
     "dark",
   );

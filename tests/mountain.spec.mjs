@@ -5,7 +5,7 @@ test.beforeEach(async ({ page }) => {
   await page.route("https://**", (route) => route.abort());
 });
 
-test("Academy has eight distinct lessons with no embedded players or preloading", async ({ page }) => {
+test("Academy has ten distinct lessons with no embedded players or preloading", async ({ page }) => {
   const providers = [];
   page.on("request", (request) => {
     if (/youtube|ytimg|avalanche\.ca/.test(request.url())) providers.push(request.url());
@@ -15,9 +15,9 @@ test("Academy has eight distinct lessons with no embedded players or preloading"
   await expect(page).toHaveURL(/academy\.html$/);
   await expect(page.locator("iframe, video")).toHaveCount(0);
   const ids = tracks.flatMap((track) => track.videos.map(([id]) => id));
-  expect(new Set(ids).size).toBe(8);
+  expect(new Set(ids).size).toBe(10);
   const links = page.locator(".track li a");
-  await expect(links).toHaveCount(8);
+  await expect(links).toHaveCount(10);
   for (const [index, code] of ids.entries()) {
     await expect(links.nth(index)).toHaveAttribute("href", "https://www.youtube.com/watch?v=" + code);
     await expect(links.nth(index)).toHaveAttribute("rel", "noopener noreferrer");
@@ -32,7 +32,7 @@ test("Watched lessons are local, opt-in, restorable and erasable", async ({ page
   const watched = page.locator("[data-video]");
   const saved = () => page.evaluate(() => localStorage.getItem("aip.academy.v1"));
   await watched.first().check();
-  await expect(page.locator("#progress-text")).toHaveText("1 of 8 watched");
+  await expect(page.locator("#progress-text")).toHaveText("1 of 10 watched");
   expect(await saved()).toBeNull();
   await page.reload();
   await expect(watched.first()).not.toBeChecked();
@@ -58,7 +58,7 @@ test("Blocked storage never prevents viewing lessons or using session progress",
   await page.locator("#remember").click();
   await expect(page.locator("#save-note")).toContainText("Storage unavailable");
   await page.locator("[data-video]").first().check();
-  await expect(page.locator("#progress-text")).toHaveText("1 of 8 watched");
+  await expect(page.locator("#progress-text")).toHaveText("1 of 10 watched");
   await expect(page.locator(".track li a").first()).toBeVisible();
 });
 

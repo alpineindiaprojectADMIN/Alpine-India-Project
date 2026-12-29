@@ -22,11 +22,22 @@ The active directory includes eight places with specific publications. Hold Madh
 
 ## Mountain planning and Academy review · 29 December 2026
 
-The [source records](../content/mountain.mjs) identify all eight original videos. The published titles, channels and durations were checked against YouTube. [PSIA-AASI](https://thesnowpros.org/learn-to-ski-or-snowboard/) supplies the beginner series. The [National Ski Areas Association](https://www.youtube.com/watch?v=euGO92z4MnM) and [Avalanche Canada](https://avysavvy.avalanche.ca/en-ca) provide international background. Confirm local applicability with a qualified practitioner and review the videos from India before release.
+The [source records](../content/mountain.mjs) identify all ten original videos. The published titles, channels and durations were checked against YouTube. [PSIA-AASI](https://thesnowpros.org/learn-to-ski-or-snowboard/) supplies the beginner series. The [National Ski Areas Association](https://www.youtube.com/watch?v=euGO92z4MnM) and [Avalanche Canada](https://avysavvy.avalanche.ca/en-ca) provide international background. Confirm local applicability with a qualified practitioner and review the videos from India before release.
 
 The [IMD district warnings](https://mausam.imd.gov.in/responsive/districtWiseWarningGIS.php), [Srinagar observations](https://mausam.imd.gov.in/srinagar/mcdata/daily.pdf) and [DRDO bulletin index](https://drdo.gov.in/drdo/en/documents/avalanche-warning-bulletin) are external publications. The latest indexed material can be old. Direct access from the review environment timed out or was refused on several government sites. Verify all links on a local network, including issue dates and the end of seasonal coverage. Never copy a previous bulletin into a live status field.
 
 [NDMA SACHET](https://sachet.ndma.gov.in/) provides public alerts. [Chandigarh Police](https://portal.chandigarhpolice.gov.in/Public/Home/EmergencyContacts) confirms the India-wide emergency number 112. The dial link hands off to the device. No location or dispatch integration is present.
+
+## Mountain care review · 29 December 2026
+
+| Source | What it supports |
+| --- | --- |
+| [Leave No Trace winter guidance](https://lnt.org/research-resources/winter-recreation/) | Winter travel, disposal and wildlife sections cover avoiding damage to plants, carrying out food scraps and litter, and keeping away from animals. General education only. |
+| [ICIMOD on snow](https://www.icimod.org/mountain/snow/) | Regional background on surface temperature and downstream water supply in the Hindu Kush Himalaya. No forecasts or local snow trends. |
+| [Ladakh Tourism advisory](https://tourism.ladakh.gov.in/advisory) | Visitor guidance against littering in Ladakh. Check the destination’s own rules elsewhere. |
+| [Leave No Trace waste lesson](https://www.youtube.com/watch?v=fhWiGStG2hM) and [BLM Utah wildlife lesson](https://www.youtube.com/watch?v=dzLkSNshTWM) | Publisher, topic and duration checked on YouTube (2:17 and 4:10). US examples only. The Academy uses short descriptions and links to the originals. |
+
+Sharing transport, bringing a refillable bottle and asking before taking photos are voluntary AIP suggestions. The pledge records no participation or environmental outcome. [Proposal #31](https://github.com/alpineindiaprojectADMIN/Alpine-India-Project/issues/31) establishes interest only. Confirm the local organiser, permissions, collection arrangements and date before announcing an event.
 
 ## Research queue
 
