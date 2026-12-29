@@ -16,7 +16,7 @@ const failures = [];
 function* copy(node) {
   if (node.nodeName === "#text" && node.value.trim()) yield node.value.trim().replace(/\s+/g, " ");
   for (const { name, value } of node.attrs ?? []) {
-    if (["href", "src", "alt", "aria-label", "content", "data-fields", "data-lat", "data-lon", "data-notice", "data-start", "data-end", "data-deadline"].includes(name))
+    if (["href", "src", "alt", "aria-label", "content", "data-cf-beacon", "data-fields", "data-lat", "data-lon", "data-notice", "data-start", "data-end", "data-deadline"].includes(name))
       yield [name, value];
   }
   for (const child of node.childNodes ?? []) yield* copy(child);

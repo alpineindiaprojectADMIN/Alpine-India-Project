@@ -1,3 +1,5 @@
+import { pageMetrics } from "./analytics.mjs";
+import { analytics } from "../content/analytics.mjs";
 import { site } from "../content/site.mjs";
 export const origin = "https://alpineindiaproject.com";
 export const escape = (value) =>
@@ -48,6 +50,7 @@ const other = {
 export const path = (slug) => (slug === "index" ? "/" : "/" + slug + ".html");
 export function page(slug, title, description, content) {
   const url = origin + path(slug);
+  const metrics = pageMetrics(slug);
   const links = (routes) =>
     Object.entries(routes)
       .map(
@@ -66,8 +69,8 @@ export function page(slug, title, description, content) {
   <title>${name}</title>
   <meta name="description" content="${escape(description)}" />
   <meta name="author" content="Alpine India Project" />
-  <meta name="referrer" content="no-referrer" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self';${slug === "conditions" ? " connect-src 'self' https://api.open-meteo.com;" : ""} script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; object-src 'none'; base-uri 'none'; form-action 'none'" />
+  <meta name="referrer" content="no-referrer" />${metrics.verification}
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self';${metrics.policy} style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; object-src 'none'; base-uri 'none'; form-action 'none'" />
   <link rel="canonical" href="${url}" />
   <meta property="og:title" content="${name}" />
   <meta property="og:type" content="website" />
@@ -100,9 +103,9 @@ ${content}
 <footer id="contact"><div class="page-width">
   <div class="foot"><div><strong>Alpine India Project</strong><p>Winter sports in India</p>
   ${contact()} · <a href="${site.instagram}">Instagram</a> · <a href="${site.linkedin}">LinkedIn</a> · <a href="${site.facebook}">Facebook</a></div>
-  <div>${links(nav)}</div><div>${links(other)}<a href="/about.html#stories">Stories</a></div></div>
+  <div>${links(nav)}</div><div>${links(other)}<a href="/about.html#stories">Stories</a>${analytics.cloudflareSiteToken ? '<a href="/transparency.html#analytics">Website analytics</a>' : ""}</div></div>
   <div class="end"><span>© 2026 Alpine India Project</span>${link(supportPath, "Support AIP")}</div>
-</div></footer>
+</div></footer>${metrics.script}
 </body>
 </html>
 `;

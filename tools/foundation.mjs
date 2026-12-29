@@ -1,3 +1,4 @@
+import { analytics } from "../content/analytics.mjs";
 import { site, initiatives, reports } from "../content/site.mjs";
 import { intro, link, rows, section, escape } from "./layout.mjs";
 import { featured, calendar } from "./directories.mjs";
@@ -138,6 +139,11 @@ const transparency =
         "Private work",
         "Original submissions, consent records, volunteer details, payment records and sensitive discussions stay out of the public repository. Only summaries cleared for publication belong on the roadmap.",
       ],
+      ...(analytics.cloudflareSiteToken ? [[
+        "Website analytics",
+        `AIP uses ${link("https://www.cloudflare.com/web-analytics/", "Cloudflare Web Analytics")} to see page views, referring websites, visitor countries and page load times. Cloudflare receives browser requests and measures traffic without analytics cookies. We exclude the idea draft page. ${link("https://developers.cloudflare.com/web-analytics/data-metrics/data-origin-and-collection/", "How Cloudflare collects data")}`,
+        "analytics",
+      ]] : []),
       [
         "Future possibilities",
         "Professional coaching, organised events, workshops, technology services, merchandise, sponsorships and commercial partnerships are options. None is announced here as an income stream. Travel, equipment and skilled work cost money. Coaches, guides, designers and developers deserve fair pay.",
