@@ -9,7 +9,7 @@
 
 ## Mobile planning
 
-The [Android and iPhone workspace](../mobile/README.md) contains a staged plan and device test scenarios. The offline comparison is pending. There is no mobile release yet.
+[AIP Mobile v0.1](../mobile/README.md) is an isolated prototype with a fictional offline trip, snow estimates, map, checklist and simulated Help. Physical Android and iPhone comparisons are pending. There is no mobile release yet.
 
 ## Follow-up checks
 

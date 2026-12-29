@@ -1,6 +1,26 @@
 # Mobile pilot test plan
 
-**Status · Awaiting a prototype.** Run the [fictional trip](fixtures/README.md) on a budget Android phone and an iPhone. Compare an installed web prototype with a native build on the same device. Test Help through a simulated dialler and share sheet. Never place an emergency test call.
+**v0.1 · Browser checks available. Physical device tests pending.** Run the [fictional trip](fixtures/README.md) on a budget Android phone and an iPhone. Compare an installed web prototype with a native build on the same device. Test Help through a simulated dialler and share sheet. Never place an emergency test call.
+
+## Automated checks
+
+Install the website's pinned dependencies and Chromium using [the setup guide](../../CONTRIBUTING.md#preview-and-test). Inside `mobile/` run `npm ci --ignore-scripts --no-audit`, then run the following.
+
+```sh
+npm run typecheck
+npm test
+npm run build:web
+npm run test:web
+npm run build:native
+```
+
+[Mobile prototype CI](../../.github/workflows/mobile-prototype.yml) runs these checks on pull requests that touch the mobile workspace or its workflow. This job has read access only. It does not sign, upload or distribute builds.
+
+The unit tests cover missing snow readings, expiry and record validation. Chromium tests cover an offline tab restart, simulated Help, switching trips, deletion, a narrow layout, accessibility and blocked storage. They use a separate loopback server on port 4176. A successful native export verifies bundling only.
+
+## Device work still open
+
+The demo bundles its content with the app, stores one trip and shows a lesson note. Downloadable area packs, background reminders, Hindi labels, real maps and operational sources remain future work. The checklist below includes those future pilot criteria.
 
 | Check | Expected result |
 | --- | --- |

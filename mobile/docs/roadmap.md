@@ -2,7 +2,7 @@
 
 [Folder guide](../README.md) · [Device checks](../tests/README.md) · [Mountain information](../../docs/mountain-day.md)
 
-**Current stage · 0, planning.** The first decision is what a rider needs after losing reception. No mobile feature has shipped. These milestones describe proposed scope. Move to the next stage when its checks pass and link the evidence here.
+**v0.1 · Stage 1 prototype in review.** The [fictional trip](../README.md) is available for local testing. Stage 0 interviews and real-device comparisons remain open. No mobile feature has shipped. These milestones describe proposed scope. Move to the next stage when its checks pass and link the evidence here.
 
 ```mermaid
 flowchart LR
@@ -22,7 +22,7 @@ flowchart LR
 
 ## 1 · Test the first trip
 
-- [ ] Compare an installable web prototype and a native prototype using the [same trip](../tests/fixtures/README.md). React Native, Expo and TypeScript are the initial native candidates. Compare MapLibre for maps and SQLite for local storage before adding dependencies.
+- [ ] Compare an installable web prototype and a native prototype using the [same trip](../tests/fixtures/README.md). The prototype uses Expo, React Native and TypeScript with SQLite on native devices. The shared UI lets us compare offline behaviour first. Evaluate MapLibre separately after map rights are established.
 - [ ] Test Today, Map, Explore and Saved. Keep Help visible on every tab. [#49](https://github.com/alpineindiaprojectADMIN/Alpine-India-Project/issues/49) originally proposed Learn as a tab. Try Learn inside Explore and compare how easily people can find a lesson.
 - [ ] Use guest access, manual area selection and fictional data. Test a cold start offline, large text, one-handed navigation and deleting a saved trip.
 

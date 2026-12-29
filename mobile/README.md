@@ -1,12 +1,37 @@
 # AIP Mobile · Android and iPhone
 
-**Stage 0 · Planning.** This folder contains the development plan, test scenarios and a proposed source layout. There is no installable app or mobile build command yet. The [website](../README.md) runs independently.
+**v0.1 · Fictional trip prototype.** Expo and React Native share the Android, iPhone and browser interface. The [website](../README.md) runs independently. This demo uses invented areas, a simulated clock and sample snow and lift information. Never use it for navigation, safety decisions or emergency calls.
 
 [Development stages](docs/roadmap.md) · [Data sources](src/data/README.md) · [Device tests](tests/README.md) · [Prototype issue #49](https://github.com/alpineindiaprojectADMIN/Alpine-India-Project/issues/49)
 
-## First trip
+## Try the offline preview
 
-A rider prepares on Wi-Fi, saves Gulmarg and reopens the trip with no reception. They can see which information is still current, find a meeting point and reach Help without signing in or sharing their location.
+Use Node 22.22.2 or later in the 22.x series and npm. From the repository root run the following commands in one terminal.
+
+```sh
+cd mobile
+npm ci --ignore-scripts --no-audit
+npm run build:web
+npm run preview
+```
+
+Open [the local preview](http://127.0.0.1:4175/) on the same computer. The server binds to the loopback address and serves only the mobile export. Use a dedicated origin for this demo because the service worker caches the full app at the origin root. Stop with Ctrl+C.
+
+1. Start at Example Ridge. Compare 82 cm on the ground with 0 cm of fresh snow. Open the longer history to see what happens when a reading is missing.
+2. Filter the fictional map by grade, switch to the list, or use Explore to try Cedar Bowl and the Learn question. Both example areas share one diagram.
+3. In Saved, wait for **Preview ready offline**. Edit the meeting point, tick an item and save. Go offline, close the tab and open the same URL again. The browser can remove cached data under storage pressure.
+4. On Today, select **Test expiry at 09:05**. Check the lift and forecast. Open Help and simulate a dial action. No phone, messaging or GPS APIs are used.
+5. Delete the trip in Saved. This removes the local record. Clear the preview's site data in the browser to remove its cached app files too.
+
+[Today](docs/previews/Today.png) · [Map](docs/previews/Map.png) · [Explore](docs/previews/Explore.png) · [Saved](docs/previews/Saved.png) · [Help](docs/previews/Help.png)
+
+## Native development and release
+
+Run `npm start` inside `mobile/` for the Expo development server, or `npm run web` for browser development. Offline cold starts in the browser require the export above. Use compatible releases of Expo Go and the Expo SDK. [Expo’s device instructions](https://docs.expo.dev/get-started/start-developing/) cover the QR code and matching Expo account sign-in for physical iPhones. An Expo Go session depends on the development server. Verify offline cold starts in a standalone build on both platforms before a pilot.
+
+`npm run build:native` exports Android and iOS JavaScript bundles and assets under `build/native/`. Signing, device builds, distribution and store accounts are separate later steps. No AWS service, API key or paid account is required for the local browser tests. See [Apple membership](https://developer.apple.com/programs/whats-included/) and [Play Console registration](https://support.google.com/googleplay/android-developer/answer/6112435?hl=en) before release.
+
+## Source layout
 
 | Area | Folder | First task |
 | --- | --- | --- |
@@ -31,4 +56,4 @@ A rider prepares on Wi-Fi, saves Gulmarg and reopens the trip with no reception.
 
 GitHub Pages excludes `mobile/`. Everything committed here remains visible on GitHub, and a local web server started at the repository root may serve it. Use no credentials or private submissions.
 
-Keep the website's root package, lockfile, generator and public files in place. Add mobile dependencies, a separate lockfile, build commands and mobile tests here when the prototype starts. Generate native projects only if the chosen build requires them. Keep the website independent of mobile tooling.
+Keep the website's root package, lockfile, generator and public files in place. Mobile dependencies have a separate lockfile. The web tests reuse the repository's Playwright and axe installation. The mobile copy of the AIP mark and ridge still follows the [existing media guidelines](../CONTRIBUTING.md#content-and-media). Inter comes from the installed font package. The offline preview includes its licence at `/inter-license.txt`.

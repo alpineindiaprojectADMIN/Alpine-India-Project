@@ -1,5 +1,7 @@
 # Local mobile tooling and device builds
 .expo/
+test-results/
+playwright-report/
 .gradle/
 Pods/
 DerivedData/

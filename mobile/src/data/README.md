@@ -1,6 +1,8 @@
 # Mobile data sources
 
-The mobile prototype starts with [fictional records](../../tests/fixtures/README.md). These website sources are references for later work. Keep their review dates and publisher links when adapting records.
+The mobile prototype uses [fictional records](demo.ts) for the [offline scenario](../../tests/fixtures/README.md). The bundled scenarios use a clock starting at 08:10 IST. The forecast expires at 08:35 and the lift notice at 09:00. A saved trip preserves the simulation clock through restarts. Only one record is saved, using [SQLite key-value storage](storage.ts) on native platforms and [local storage](storage.web.ts) on the web. The web service worker caches only the static export. No personal trip data is sent to AIP.
+
+These website sources are references for later work. Keep their review dates and publisher links when adapting records.
 
 | Information | Existing source | Mobile behaviour to test |
 | --- | --- | --- |
