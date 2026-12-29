@@ -6,7 +6,7 @@
   },
   "scripts": {
     "lint": "html-validate '*.html' && stylelint 'css/**/*.css' && eslint js tests tools content *.mjs",
-    "check:site": "node tools/build.mjs --check && node tests/check-site.mjs && node tools/templates.mjs --check && node tests/management.mjs && node tools/review.mjs",
+    "check:site": "node tools/build.mjs --check && node tests/check-site.mjs && node tools/templates.mjs --check && node tests/management.mjs && node tests/evidence.mjs && node tools/review.mjs",
     "check:secrets": "git ls-files -z | xargs -0 secretlint --no-glob --no-gitignore --",
     "check:privacy": "node tests/privacy-cases.mjs && node tests/check-privacy.mjs",
     "check:history": "bash tests/scan-history.sh",

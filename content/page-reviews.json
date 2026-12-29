@@ -1,0 +1,72 @@
+{
+  "about.html": {
+    "checked": "2026-12-29",
+    "basis": "Founder’s first-person account. Instructor award omitted pending issuer confirmation.",
+    "digest": "a5a7bad1801c3de641f6773393c368ede6641228907b98dc516a2bca75fc769a"
+  },
+  "academy.html": {
+    "checked": "2026-12-29",
+    "basis": "External publisher attribution, titles and timings in content/mountain.mjs. Independent study only. Safety wording requires practitioner review.",
+    "digest": "84499dc98840c4f0b630d583181f9042f6e934d2efb7b37184ce95b9ca4f4740"
+  },
+  "community.html": {
+    "checked": "2026-12-29",
+    "basis": "AIP contribution process, private contact options and repository links.",
+    "digest": "af97e49da867dec2a041dbc341dc43642905917b60c1ba51957b9c3f6224d32e"
+  },
+  "conditions.html": {
+    "checked": "2026-12-29",
+    "basis": "IMD, DRDO and NDMA source directory and the national 112 reference. No copied live conditions. See docs/research-sources.md for access limits.",
+    "digest": "616f71be7e3e52c57cb9910da243fe54bb358df255c2f613c825aa174e2d90b9"
+  },
+  "explore.html": {
+    "checked": "2026-12-29",
+    "basis": "Eight locations with published district, state, institute or course references listed on each card. No operational status.",
+    "digest": "b04f525d927169fdf9fdf177005b71ac902b3cbded525ed46e37d1ce446496e2"
+  },
+  "ideas.html": {
+    "checked": "2026-12-29",
+    "basis": "Email draft workflow and privacy disclosures matched against the client script.",
+    "digest": "6d9c11f6c5580f5ae9772b293473fd9b6f9d86e272e6abf3a62fe6d352b2bb34"
+  },
+  "index.html": {
+    "checked": "2026-12-29",
+    "basis": "Featured source-backed directory entries and dated course notices. Selected project proposals and founder update.",
+    "digest": "14b73e1233bd7e7e95745eb2ac4e856b6e61e027c4455c0752a0c0c225c4075a"
+  },
+  "learn.html": {
+    "checked": "2026-12-29",
+    "basis": "First-day educational material, FIS code, NSAA, Avalanche.org and Avalanche Canada links. Specialist review required for safety changes.",
+    "digest": "3514588352bc3d3b51f1a1bcdc7fd60a7f4288c9dd43e6a8edb0269d31352d9b"
+  },
+  "opportunities.html": {
+    "checked": "2026-12-29",
+    "basis": "IISM winter schedule 2026–27, admissions and registration instructions. Kargil price withheld.",
+    "digest": "c6cd0f8d478a2de9d3abd3b808733a55a687567a17ac7e6cbedd1c5f1d47a300"
+  },
+  "progress.html": {
+    "checked": "2026-12-29",
+    "basis": "Founder’s December update. Self-reported activity and proposals, with no partnership or event confirmation.",
+    "digest": "2c09d3eeb0f2832601934a348b1d23436a0e3cbe6719a64ee2e6b3b2685838eb"
+  },
+  "roadmap.html": {
+    "checked": "2026-12-29",
+    "basis": "Owner-cleared proposals from content/public-roadmap.json. Publication labels and external issue links are distinct from delivery promises.",
+    "digest": "212d1dc108d98a9d3dedbd23859d76a8a4731256ee9ad9de1a35e8bc2ce1a40d"
+  },
+  "training.html": {
+    "checked": "2026-12-29",
+    "basis": "Government identity references, the four institutes’ published materials and limits of credential checks. See docs/research-sources.md.",
+    "digest": "4984e0c40547e7fb10ebd56ed4c78769fbf08fc1eac4fb1a1a673756dfe697b6"
+  },
+  "transparency.html": {
+    "checked": "2026-12-29",
+    "basis": "Owner-supplied funding disclosures and support URL, confirmed by owner. Public access limitations in docs/transparency.md.",
+    "digest": "dd8d97fc9af76ff10f5d8863de324494b0584e0daa86e52df3529a81532c177a"
+  },
+  "vision.html": {
+    "checked": "2026-12-29",
+    "basis": "Eight proposals described in the founder brief. No operational or credential claims.",
+    "digest": "65f60037344a247a374e7ca7228432cf83175820a302d13b71f2e0c76a129918"
+  }
+}

@@ -1,14 +1,44 @@
-import { places, opportunities, institutes, checked } from "../content/guide.mjs";
+import { readFileSync, readdirSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { parse } from "parse5";
+import { places, opportunities, institutes, sources } from "../content/guide.mjs";
 import { tracks } from "../content/mountain.mjs";
-const now = new Intl.DateTimeFormat("sv-SE", { timeZone: "Asia/Kolkata" }).format(new Date());
-let due = 0;
-for (const record of [...places, ...institutes, ...opportunities, ...tracks]) {
-  const age = (Date.parse(now) - Date.parse(record.checked || checked)) / 86400000;
-  const interval = record.start ? 7 : record.courses ? 30 : 90;
-  if (record.end < now || age >= interval || !Number.isFinite(age) || age < 0) {
-    due++;
-    console.log("Review or archive:", record.title || record.name);
+import { verifyListings } from "./evidence.mjs";
+
+const today = new Intl.DateTimeFormat("sv-SE", { timeZone: "Asia/Kolkata" }).format(new Date());
+const count = verifyListings({ places, institutes, opportunities, sources, tracks }, today);
+const reviews = JSON.parse(readFileSync("content/page-reviews.json", "utf8"));
+const pages = readdirSync(".").filter((file) => file.endsWith(".html"));
+const failures = [];
+
+// Detect changed copy and link targets independently of layout-only edits.
+// An exact match identifies the reviewed version. It cannot prove a claim is true.
+function* copy(node) {
+  if (node.nodeName === "#text" && node.value.trim()) yield node.value.trim().replace(/\s+/g, " ");
+  for (const { name, value } of node.attrs ?? []) {
+    if (["href", "src", "alt", "aria-label", "content", "data-fields", "data-start", "data-end", "data-deadline"].includes(name))
+      yield [name, value];
+  }
+  for (const child of node.childNodes ?? []) yield* copy(child);
+}
+
+for (const file of pages) {
+  const html = readFileSync(file, "utf8");
+  const words = [...copy(parse(html))];
+  const digest = createHash("sha256").update(JSON.stringify(words)).digest("hex");
+  const review = reviews[file];
+  if (review?.digest !== digest || !review?.basis?.trim() || !review?.checked ||
+      !Number.isFinite(Date.parse(review.checked)) || new Date(review.checked).toISOString().slice(0, 10) !== review.checked ||
+      review.checked > today) {
+    failures.push(file + " needs source review. Candidate digest " + digest);
   }
 }
-console.log(due, "listings due on", now);
-if (due && process.env.GITHUB_ACTIONS) console.log("::warning::Seasonal content needs editorial review.");
+for (const file of Object.keys(reviews)) {
+  if (!pages.includes(file)) failures.push("Remove obsolete review for " + file);
+}
+if (failures.length) {
+  console.error(failures.join("\n"));
+  process.exitCode = 1;
+} else {
+  console.log(count, "listings,", tracks.length, "Academy tracks and", pages.length, "page reviews checked on", today);
+}

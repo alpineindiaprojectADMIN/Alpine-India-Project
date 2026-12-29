@@ -1,4 +1,4 @@
-import { checked, sources, places, institutes, opportunities } from "../content/guide.mjs";
+import { sources, places, institutes, opportunities } from "../content/guide.mjs";
 import { escape, section, intro, rows, link, mail } from "./layout.mjs";
 import { filters } from "./filters.mjs";
 import { lessons } from "./lessons.mjs";
@@ -12,16 +12,14 @@ const date = (iso) =>
   });
 const sourceLink = (key) => link(sources[key][1], sources[key][0]);
 function evidence(item) {
-  return `<div class="evidence"><p>${escape(item.status || "Source checked")} · ${date(item.checked || checked)}</p>
-<p>${item.sources.map(sourceLink).join(" · ")}</p>
-${link(mail("Correction for " + (item.name || item.title)), "Report incorrect information")}</div>`;
+  return `<div class="evidence"><p>Sources reviewed · ${date(item.checked)}</p>
+${item.identity ? `<p>Institute identity · ${sourceLink(item.identity)}</p>` : ""}
+<p>${item.identity ? "Published programme · " : ""}${item.sources.map(sourceLink).join(" · ")}</p>
+${link(mail("Correction for " + (item.name || item.title)), "Report incorrect information")} · ${link("/training.html#standards", "How we check listings")}</div>`;
 }
 function facts(item, fields) {
-  const unknown = Object.keys(fields)
-    .filter((key) => !item[key])
-    .map((key) => fields[key]);
   const known = Object.entries(fields).filter(([key]) => item[key]);
-  return `<dl>${known.map(([key, label]) => `<div><dt>${label}</dt><dd>${escape(item[key])}</dd></div>`).join("")}${unknown.length ? `<div><dt>Unverified</dt><dd>${unknown.join(", ")}</dd></div>` : ""}</dl>`;
+  return known.length ? `<dl>${known.map(([key, label]) => `<div><dt>${label}</dt><dd>${escape(item[key])}</dd></div>`).join("")}</dl>` : "";
 }
 export const featured = rows(
   places
@@ -43,7 +41,6 @@ const detail = {
   altitude: "Altitude",
   season: "Typical season",
   lifts: "Lifts",
-  operations: "Current operations",
   beginner: "Beginner",
   intermediate: "Intermediate",
   advanced: "Advanced",
@@ -55,28 +52,16 @@ const detail = {
   airport: "Airport",
   rail: "Rail connection",
   road: "Road",
-  permits: "Permits",
-  safety: "Safety",
-  emergency: "Emergency",
-  environment: "Environment",
-};
-const defaults = {
-  ski: true,
-  season: "Winter only as a guide. Check dates.",
-  safety: "Check local advisories and patrol boundaries. Stay within open managed areas.",
-  emergency: "112 is India’s general emergency line. Check local patrol contacts on arrival.",
-  environment: "Respect closures, pack out waste and check local rules.",
 };
 const directory = filters(
   "destinations",
   { Region: places.map((p) => p.state), Type: places.map((p) => p.type) },
-  places.map((place) => {
-    const p = { ...defaults, ...place };
+  places.map((p) => {
     const tags = Object.keys(features).filter((key) => p[features[key]]);
     return {
       fields: { Region: p.state, Type: p.type, tags },
       html: `<article id="${p.id}"><p class="eyebrow">${escape(p.state)} · ${escape(p.region)}</p><h3>${escape(p.name)}</h3>
-<p class="meta">${escape(p.type)} · ${escape(p.status || "Operations unverified")}</p><p>${escape(p.summary)}</p>
+<p class="meta">${escape(p.type)} · Sources reviewed ${date(p.checked)}</p><p>${escape(p.summary)}</p>
 <details><summary>Travel, facilities and sources</summary>${facts(p, detail)}
 <p>${sourceLink("emergency")} · ${link("/learn.html#risk", "Terrain and risk")}</p>${evidence(p)}</details></article>`,
     };
@@ -87,21 +72,22 @@ const explore =
   intro(
     "Explore",
     "Skiing and snowboarding in India",
-    "Compare destinations, training locations and early proposals. A listing doesn’t mean a lift is running or a slope is open.",
+    "Compare places described in district records and course notices. A listing doesn’t mean a lift is running or a slope is open.",
   ) +
   section(
     "Find a place",
-    `<p>Filters show documented options, including past programmes. Confirm snow, transport, permits, costs and lessons directly before booking.</p><div class="actions">${link("/conditions.html", "Weather and warnings", "btn")}${link("/learn.html#risk", "Read about mountain risks")}</div>` +
+    `<p>Filters reflect published sources. Confirm current transport, access, fees and lessons directly before booking.</p><div class="actions">${link("/conditions.html", "Weather and warnings", "btn")}${link("/learn.html#risk", "Read about mountain risks")}</div>` +
       directory,
   );
 const training =
   intro(
     "Learn and train",
     "Training institutes",
-    "Compare programmes before applying. Fees, eligibility and dates change. AIP has no affiliation with the institutes listed.",
+    "Compare published programmes. We check the institute’s identity and course sources. Accreditation, individual qualifications and current availability require separate checks.",
+    link("#standards", "How we check listings") + link("#credentials", "Check a guide’s credentials"),
   ) +
   section(
-    "Where to apply",
+    "Published programmes",
     filters(
       "institutes",
       {},
@@ -111,6 +97,17 @@ const training =
  ${facts(i, { courses: "Courses", eligibility: "Entry", duration: "Length", fees: "Indicative fees", registration: "Registration" })}${evidence(i)}</article>`,
       })),
     ),
+  ) +
+  section(
+    "How we check listings",
+    rows([
+      ["Institute identity", "We cross-check the name and location against a government source and link to the institute’s own materials. AIP has no affiliation with the listed institutes."],
+      ["Course details", "Dates and fees belong to the cited programme. We omit disputed amounts. Check your batch, final price and cancellation terms directly with the organiser before paying."],
+      ["Guides and instructors", "AIP does not list individual guides or certify instructors. Ask for the exact award, issuing body, discipline and validity dates. Confirm current status and the scope of practice directly with the issuer. Check any local permissions separately.", "credentials"],
+      ["Corrections", `Use the correction link on the listing. Include the public source and date, and keep personal records and certificate images private. ${link(mail("Training listing review"), "Request a review")}`],
+    ]),
+    "standards",
+    "paper",
   ) +
   section(
     "Choosing a course",
@@ -125,10 +122,10 @@ export function calendar(compact = false) {
   if (!opportunities.length) return "<p>No verified dates yet. Check the institute calendar.</p>";
   const cards = opportunities.map((o) => ({
     fields: { Discipline: o.discipline, Type: o.kind },
-    html: `<article data-start="${o.start}" data-end="${o.end}" data-deadline="${o.deadline || ""}">
+    html: `<article data-start="${o.start}" data-end="${o.end}" data-checked="${o.checked}" data-deadline="${o.deadline || ""}">
 <p class="eyebrow"><span class="timing">Published dates</span> · ${escape(o.organiser)} · ${escape(o.kind)}</p>
 <h3>${escape(o.title)}</h3><p>${date(o.start)} – ${date(o.end)}</p>
-${compact ? "" : facts({ ...o, deadline: o.deadline ? date(o.deadline) : null }, { location: "Location", discipline: "Discipline", eligibility: "Eligibility", deadline: "Apply by", fees: "Fees" }) + sourceLink(o.registration) + evidence(o)}
+${compact ? `<p class="meta">Notice reviewed ${date(o.checked)}</p>` : facts({ ...o, deadline: o.deadline ? date(o.deadline) : null }, { location: "Location", discipline: "Discipline", eligibility: "Eligibility", deadline: "Apply by", fees: "Fees" }) + sourceLink(o.registration) + evidence(o)}
 </article>`,
   }));
   const body = compact
@@ -138,11 +135,11 @@ ${compact ? "" : facts({ ...o, deadline: o.deadline ? date(o.deadline) : null },
         {
           Discipline: opportunities.map((o) => o.discipline),
           Type: opportunities.map((o) => o.kind),
-          Status: ["Upcoming", "In progress", "Deadline passed", "Expired"],
+          Status: ["Upcoming", "Within scheduled dates", "Deadline passed", "Expired", "Recheck notice"],
         },
         cards,
       );
-  return `<p>Published dates only. Confirm places and deadlines with the organiser. ${sourceLink("schedule")}</p>${body}`;
+  return `<p>These are scheduled dates. Confirm the course is running and places are available with the organiser. ${sourceLink("schedule")}</p>${body}`;
 }
 const events =
   intro(
@@ -171,6 +168,7 @@ export const directories = {
     lessons +
       evidence({
         name: "Beginner guide",
+        checked: "2026-12-29",
         sources: [
           "helmet",
           "conduct",
