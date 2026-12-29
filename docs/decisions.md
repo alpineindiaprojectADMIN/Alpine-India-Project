@@ -11,6 +11,7 @@
 | Keep the Mountain Pledge on the page | A private checklist needs no identity, stored answers or public tally. Local cleanup planning stays separate. | A community partner requests an event with a reviewed privacy and waste management plan |
 | Configure [traffic measurement](analytics.md) at build time | Keep the Google ownership tag on the homepage and exclude idea drafts and the Mountain Pledge from Cloudflare Web Analytics. The owner supplied both public values. | The owner changes dashboards, tracking scope or account access |
 | Describe the site and publisher in the homepage HTML | Give search engines the same name, address and logo visitors see. Keep forecasts, seasonal dates and third-party courses out of the identity markup. See [search checks](analytics.md#search-visibility). | The name, domain, publisher, logo or scope of the course calendar changes |
+| Keep the mobile pilot in [mobile/](../mobile/README.md) | Contributors can review one plan alongside the website. Separate dependencies and a Pages exclusion keep website publishing independent. | Device testing supports a platform choice or a separate release team needs its own repository |
 | Keep integrations optional | The owner confirmed the external support link. Visitors can also contact the community directly. | A destination changes or visitors report access problems |
 | Retain existing MIT licence and QC | Preserves prior terms, protections and media caveats. | Owner and rights holders authorise a change |
 

@@ -70,6 +70,8 @@ Start with one ski area and one local reviewer. A useful first pilot lets a lear
 
 ## Mobile design proposal
 
+The [mobile roadmap](../mobile/docs/roadmap.md) carries this original proposal into the prototype. Compare the Learn tab below with an Explore tab that includes Learn. Use the [device checks](../mobile/tests/README.md) to record the decision.
+
 Give visitors four destinations and keep **Help** visible from each. Use large touch targets for gloves, readable labels in sunlight, a low-data option, text alternatives to maps and explicit update times in India time.
 
 | Screen | What a visitor can do |

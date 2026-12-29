@@ -36,7 +36,8 @@ Anyone can submit a pull request from a fork. The [contributor guide](CONTRIBUTI
 | Maintain the Academy and weather guide | [Learning library and mountain planning](docs/mountain-day.md) |
 | Check the roadmap or triage a suggestion | [Roadmap](docs/roadmap.md) and [private workflow](docs/community-management.md) |
 | Adjust typography, spacing or breakpoints | [css/style.css](css/style.css) |
-| Change mobile navigation or motion behaviour | [js/main.js](js/main.js) |
+| Plan the Android and iPhone app | [Mobile folders](mobile/README.md) and [development stages](mobile/docs/roadmap.md) |
+| Change website navigation or motion behaviour | [js/main.js](js/main.js) |
 | Update photos, the logo or the hero video | [assets](assets) and [media guidelines](CONTRIBUTING.md#content-and-media) |
 | Understand the domain, hosting and email | [Architecture](docs/architecture.md) |
 | Review a change, diagnose a check or roll back a release | [Maintainer guide](docs/development-workflow.md) |

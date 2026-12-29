@@ -1,0 +1,21 @@
+# Local mobile tooling and device builds
+.expo/
+.gradle/
+Pods/
+DerivedData/
+build/
+dist/
+*.apk
+*.aab
+*.ipa
+*.xcarchive/
+*.xcuserstate
+*.mobileprovision
+*.p8
+local.properties
+google-services.json
+GoogleService-Info.plist
+
+# Personal tracks and offline map exports
+*.gpx
+*.mbtiles
