@@ -1,170 +1,166 @@
 import { useState } from "react";
 import { ImageBackground, View } from "react-native";
 import { LinearGradient } from "expo-linear-gradient";
-import {
-  Bookmark,
-  BookmarkCheck,
-  CableCar,
-  Clock3,
-  CloudSun,
-  Snowflake,
-  Sunset,
-  TriangleAlert,
-} from "lucide-react-native";
-import { areas, conditions, duration, time, type AreaID } from "../../data/demo";
+import { RefreshCw, Snowflake, Map as MapIcon, ChevronDown } from "lucide-react-native";
+import { resorts, type ResortID } from "../../data/resorts";
+import { cm, indiaTime, speed, duration, type Report } from "../../data/weather";
 import { Button, Card, Stat, T, c, s } from "../../ui/kit";
-
-const cm = (n: number | null) => (n === null ? "Unknown" : n + " cm");
+import { External } from "../../ui/External";
+import { Favourite } from "../explore/Explore";
+import { Outlook } from "./Outlook";
+import { Ride } from "./Ride";
 
 export function Today({
   id,
-  minute,
-  onTime,
+  now,
+  report,
+  expired,
+  loading,
+  error,
+  load,
   onMap,
-  onSave,
-  saved,
+  onSwitch,
+  toggle,
+  favourite,
+  offline,
 }: {
-  id: AreaID;
-  minute: number;
-  onTime: () => void;
+  id: ResortID;
+  now: number;
+  report?: Report;
+  expired: boolean;
+  loading: boolean;
+  error: string;
+  load: () => void;
   onMap: () => void;
-  onSave: () => void;
-  saved: boolean;
+  onSwitch: () => void;
+  toggle: () => void;
+  favourite: boolean;
+  offline: boolean;
 }) {
-  const [expanded, setExpanded] = useState(false);
-  const area = areas[id];
-  const { report, lift, daylight } = conditions(id, minute);
+  const area = resorts[id];
+  const daylight = report?.forecast[0];
+  const remaining = daylight
+    ? Math.max(
+        0,
+        Math.min(
+          daylight.daylight,
+          (Date.parse(daylight.date + "T" + daylight.set + ":00+05:30") - now) / 1000,
+        ),
+      )
+    : null;
+  const [history, setHistory] = useState(false);
   return (
     <>
       <ImageBackground
         source={require("../../../assets/ridge.jpg")}
         resizeMode="cover"
-        style={{ borderRadius: 23, overflow: "hidden", backgroundColor: c.green }}
+        style={{ borderRadius: 22, overflow: "hidden", backgroundColor: c.green }}
       >
         <LinearGradient
-          colors={["rgba(6,29,35,.38)", "rgba(6,29,35,.09)", "rgba(3,30,26,.95)"]}
-          style={{ padding: 19, minHeight: 208, justifyContent: "space-between", gap: 20 }}
+          colors={["rgba(6,29,35,.38)", "rgba(6,29,35,.15)", "rgba(3,30,26,.95)"]}
+          style={{ padding: 17, minHeight: 190, justifyContent: "space-between", gap: 18 }}
         >
           <View style={s.spread}>
-            <T tone="white" size={13} bold>
-              DEMO / {area.elevation}
-            </T>
-            <T tone="white" size={13} bold>
-              {time(minute)} IST
-            </T>
+            <Button label="Change resort" icon={ChevronDown} kind="plain" onPress={onSwitch} />
+            <Favourite active={favourite} id={id} toggle={toggle} />
           </View>
-          <View style={{ gap: 5 }}>
-            <T heading tone="white" size={31}>
+          <View style={{ gap: 3 }}>
+            <T tone="white" size={13} bold>
+              {area.region}
+            </T>
+            <T heading tone="white" size={30}>
               {area.name}
             </T>
-            {report ? (
-              <View style={s.row}>
-                <CloudSun color={c.orange} size={24} />
-                <T tone="white" size={15} bold>
-                  {area.temperature}°C · Wind {area.wind} km/h
-                </T>
-              </View>
-            ) : (
+            {report && (
               <T tone="white" bold>
-                Forecast expired
+                {report.temperature === null ? "—" : Math.round(report.temperature) + "°C"} · Wind{" "}
+                {speed(report.wind)} km/h · {report.elevation} m model
               </T>
             )}
           </View>
         </LinearGradient>
       </ImageBackground>
-      <Card>
-        <View style={s.row}>
-          <Snowflake color={c.green} size={21} />
-          <T heading size={19}>
-            Snow report
-          </T>
-        </View>
-        {report ? (
-          <>
-            <View style={s.row}>
-              <Stat label="On ground" value={cm(report.depth)} />
-              <Stat label="Past 24 h" value={cm(report.past)} />
-              <Stat label="Next 24 h" value={cm(report.next)} />
-            </View>
-            {expanded && (
-              <View style={s.row}>
-                <Stat label="Past 48 h" value={cm(report.twoDays)} />
-                <Stat label="Past 72 h" value={cm(report.threeDays)} />
-              </View>
-            )}
-            <T tone={c.muted} size={13}>
-              Sample estimates · 08:05–08:35 IST
+      {report && (
+        <Card>
+          <View style={s.row}>
+            <Snowflake color={c.green} size={20} />
+            <T heading size={20}>
+              Estimated snow
             </T>
-            {expanded && (
-              <T size={13}>
-                Depth includes older layers. A missing hour makes the full snowfall total unknown.
-              </T>
-            )}
-            <Button
-              label={expanded ? "Hide history" : "See 48 h and 72 h snowfall"}
-              kind="plain"
-              onPress={() => setExpanded(!expanded)}
-            />
-          </>
-        ) : (
-          <T tone={c.amber}>No current estimate. The sample ended at 08:35 IST.</T>
-        )}
-      </Card>
-      <Card>
-        <View style={s.row}>
-          <CableCar color={c.green} size={22} />
-          <T bold style={{ flex: 1 }}>
-            {area.lift}
+          </View>
+          <View style={s.row}>
+            <Stat label="On ground" value={cm(report.depth)} />
+            <Stat label="Past 24 h" value={cm(report.past[0])} />
+            <Stat label="Next 24 h" value={cm(report.next)} />
+          </View>
+          {history && (
+            <View style={s.row}>
+              {["Past 48 h", "Past 72 h", "Past week"].map((label, i) => (
+                <Stat key={label} label={label} value={cm(report.past[i + 1])} />
+              ))}
+            </View>
+          )}
+          <T size={13} tone={c.muted}>
+            Daylight left · {duration(remaining)} · Sunset {daylight?.set} IST
           </T>
-          <T size={14} bold tone={lift === "Open" ? c.green : c.amber}>
-            {lift}
+          <T size={13} tone={c.muted}>
+            Last snowy hour · {report.last ?? "Unknown"}
+            {report.last?.includes("·") ? " IST" : ""}
           </T>
-        </View>
-        <T tone={c.muted} size={13}>
-          Sample notice · 07:30–09:00 IST
-        </T>
-        <View style={s.divider} />
-        <View style={s.row}>
-          <TriangleAlert color={c.amber} size={22} />
-          <T bold style={{ flex: 1 }}>
-            Avalanche bulletin
+          <T size={12} tone={c.muted}>
+            Windows from {report.asOf} IST · Retrieved {indiaTime(report.received).slice(11)} IST
+            {offline ? " · Offline" : ""}
           </T>
-          <T size={14} bold tone={c.amber}>
-            Unknown
+          <Button
+            kind="plain"
+            label={history ? "Hide history" : "Show 48 h, 72 h and weekly snow"}
+            onPress={() => setHistory(!history)}
+          />
+        </Card>
+      )}
+      {!report && (
+        <Card>
+          <T heading size={22}>
+            Snow, sun and wind
           </T>
-        </View>
-        <T size={13} tone={c.muted}>
-          No bulletin in this exercise. Missing information gives no assurance of safety.
-        </T>
-        <Button label="View area map" kind="plain" onPress={onMap} />
-      </Card>
-      <Card>
-        <View style={s.row}>
-          <Sunset color={c.amber} size={22} />
-          <T heading size={18}>
-            Daylight
+          <T>See seven days of resort weather. Expand any date for a two-hour breakdown.</T>
+          {expired && (
+            <T tone={c.amber} bold>
+              Forecast expired. Refresh for current estimates.
+            </T>
+          )}
+          <T size={13} tone={c.muted}>
+            On request, Open-Meteo receives your IP address and the resort’s area coordinates. No GPS.
           </T>
-        </View>
-        <View style={s.row}>
-          <Stat label="Sunrise" value={time(area.sunrise)} />
-          <Stat label="Sunset" value={time(area.sunset)} />
-          <Stat label="Remaining" value={daylight ?? "—"} />
-        </View>
-        <T size={13} tone={c.muted}>
-          {duration(area.sunset - area.sunrise)} of daylight · Sample day in India
-        </T>
-      </Card>
-      <Button
-        icon={saved ? BookmarkCheck : Bookmark}
-        label={saved ? "View saved trip" : "Prepare offline trip"}
-        onPress={onSave}
-      />
-      <Button
-        icon={Clock3}
-        kind="plain"
-        label={minute >= 540 ? "Restart demo at 08:10" : "Test expiry at 09:05"}
-        onPress={onTime}
-      />
+          <Button
+            label={loading ? "Loading forecast…" : "Load " + area.name + " forecast"}
+            disabled={loading || offline}
+            onPress={load}
+          />
+          {offline && <T tone={c.amber}>Reconnect for forecasts. Maps and favourites work offline.</T>}
+        </Card>
+      )}
+      {!!error && <T tone={c.red}>{error}</T>}
+      {report && <Outlook days={report.forecast} />}
+      {report && (
+        <Button
+          label={loading ? "Refreshing…" : "Refresh forecast"}
+          icon={RefreshCw}
+          kind="plain"
+          disabled={offline || loading}
+          onPress={load}
+        />
+      )}
+      <Button icon={MapIcon} label="Pistes and lifts" onPress={onMap} />
+      <Ride id={id} now={now} />
+      <T tone={c.muted} size={13}>
+        Open-Meteo · Model estimates, aggregated in IST. Conditions can vary by slope and altitude. Lift
+        status and avalanche risk are unconfirmed.
+      </T>
+      <View style={s.wrap}>
+        <External label="Open-Meteo" url="https://open-meteo.com/" />
+        <External label="CC BY 4.0" url="https://creativecommons.org/licenses/by/4.0/" />
+      </View>
     </>
   );
 }

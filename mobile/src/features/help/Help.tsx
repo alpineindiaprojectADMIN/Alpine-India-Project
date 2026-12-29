@@ -1,9 +1,9 @@
 import { useState } from "react";
-import { Phone, MapPin } from "lucide-react-native";
+import { Phone } from "lucide-react-native";
 import { Button, Card, T, c } from "../../ui/kit";
-import { areas, type Trip } from "../../data/demo";
+import { External } from "../../ui/External";
 
-export function Help({ trip, close }: { trip: Trip | null; close: () => void }) {
+export function Help({ close }: { close: () => void }) {
   const [simulated, setSimulated] = useState(false);
   return (
     <>
@@ -21,21 +21,12 @@ export function Help({ trip, close }: { trip: Trip | null; close: () => void }) 
         <Button icon={Phone} kind="danger" label="Simulate dialler" onPress={() => setSimulated(true)} />
         {simulated && <T bold>Practice complete. No call placed. No location shared.</T>}
       </Card>
-      <Card>
-        <MapPin color={c.green} size={23} />
-        <T heading size={19}>
-          Saved meeting point
-        </T>
-        <T>
-          {trip
-            ? areas[trip.area].name + " · " + (trip.point.trim() || "No point entered")
-            : "No trip saved yet."}
-        </T>
-        <T size={13} tone={c.muted}>
-          No GPS or network required.
-        </T>
-      </Card>
-      <Button label="Return to trip" onPress={close} />
+      <T>
+        Missing warnings do not indicate safe conditions. Check the original bulletin, area and validity
+        period.
+      </T>
+      <External label="AIP warning sources" url="https://alpineindiaproject.com/conditions.html#bulletins" />
+      <Button label="Return" onPress={close} />
     </>
   );
 }

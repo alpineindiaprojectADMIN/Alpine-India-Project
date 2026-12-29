@@ -1,8 +1,11 @@
-import { key } from "./demo";
+import { key } from "./resorts";
 
 export const load = () => localStorage.getItem(key);
 export const save = (value: string) => localStorage.setItem(key, value);
-export const remove = () => localStorage.removeItem(key);
+export const clear = () => {
+  localStorage.removeItem("aip.demo.trip.v1");
+  localStorage.removeItem(key);
+};
 
 export const readyLabel = "Checking offline access…";
 export function watchCache(update: (message: string) => void) {

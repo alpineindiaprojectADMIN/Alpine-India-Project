@@ -1,6 +1,6 @@
 # Mobile pilot test plan
 
-**v0.1 · Browser checks available. Physical device tests pending.** Run the [fictional trip](fixtures/README.md) on a budget Android phone and an iPhone. Compare an installed web prototype with a native build on the same device. Test Help through a simulated dialler and share sheet. Never place an emergency test call.
+**v0.1 · Physical device tests pending.** Run the [forecast scenario](fixtures/README.md) on a budget Android phone and an iPhone. Compare the web preview and native app. Simulate Help and cancel sharing without sending messages.
 
 ## Automated checks
 
@@ -16,21 +16,21 @@ npm run build:native
 
 [Mobile prototype CI](../../.github/workflows/mobile-prototype.yml) runs these checks on pull requests that touch the mobile workspace or its workflow. This job has read access only. It does not sign, upload or distribute builds.
 
-The unit tests cover missing snow readings, expiry and record validation. Chromium tests cover an offline tab restart, simulated Help, switching trips, deletion, a narrow layout, accessibility and blocked storage. They use a separate loopback server on port 4176. A successful native export verifies bundling only.
+Unit tests cover time windows, missing values and data validation. Browser tests cover offline restart, simulated Help, switching resorts, sharing, storage failures, narrow screens and accessibility. They use a loopback server on port 4176. A successful native export verifies bundling only.
 
 ## Device work still open
 
-The demo bundles its content with the app, stores one trip and shows a lesson note. Downloadable area packs, background reminders, Hindi labels, real maps and operational sources remain future work. The checklist below includes those future pilot criteria.
+Use a clean installation for each run. Keep the device in another time zone for one run to check India dates.
 
 | Check | Expected result |
 | --- | --- |
 | First launch | Choose an area and reach Help from each tab with location denied and no account. |
-| Prepare on Wi-Fi | Review pack size, save one trip and see download time and source dates. Interrupt a refresh and verify the previous valid pack remains usable. |
-| Cold start in airplane mode | Force-close and reopen. Show the offline state, meeting point, checklist and cached facility list. Explain which actions need connectivity. |
-| Expiry | Advance the test clock while open and while suspended. Confirm expired notices disappear from current views and missing values stay unknown. |
+| Prepare on Wi-Fi | Favourite a resort, load its forecast and expand the last day. Preview a dated invitation and cancel. |
+| Cold start in airplane mode | Force-close and reopen. Check favourites, maps and the list. Confirm a forecast requires connectivity. |
+| Expiry | Advance the clock while open and suspended. Expired reports disappear and missing values stay unknown. |
 | Accessibility | Check large text, screen reader labels, one-handed use, strong sunlight, gloves and Hindi and English labels. Test list alternatives for every map action. |
-| Storage and battery | Compare launch time, saved size and battery change over the same session. Simulate storage eviction, recover without a crash and explain how to download again. |
-| Delete | Remove the saved trip and clear all local data. Restart offline and confirm no notes, reminders or cached trip remain. |
+| Storage and battery | Compare launch time, storage and battery change over the same session. Simulate storage eviction and recover without a crash. |
+| Delete | Clear local data and restart. Confirm no favourites or earlier trip notes remain. |
 
 Record the build, device class, OS version, test duration, results and limitations. Assign an owner to each unresolved failure. Use synthetic data and keep identifying logs and screenshots out of Git.
 

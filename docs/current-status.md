@@ -9,7 +9,7 @@
 
 ## Mobile planning
 
-[AIP Mobile v0.1](../mobile/README.md) is an isolated prototype with a fictional offline trip, snow estimates, map, checklist and simulated Help. Physical Android and iPhone comparisons are pending. There is no mobile release yet.
+[AIP Mobile v0.1](../mobile/README.md) is a local prototype for Gulmarg, Auli and Solang Valley. It offers on-demand model forecasts, offline community maps, favourites, private ride invitations and simulated Help. Physical device testing and distribution remain pending.
 
 ## Follow-up checks
 

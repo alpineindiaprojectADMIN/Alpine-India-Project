@@ -1,56 +1,47 @@
 import { useEffect, useState } from "react";
 import { AppState, BackHandler, Image, Pressable, ScrollView, StatusBar, View } from "react-native";
 import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
-import { Bookmark, Compass, Map as MapIcon, MountainSnow, Phone } from "lucide-react-native";
+import { Compass, Map as MapIcon, MountainSnow, Phone } from "lucide-react-native";
 import { useFonts } from "expo-font";
 import { useNetworkState } from "expo-network";
 import { Today } from "../features/today/Today";
 import { AreaMap } from "../features/map/AreaMap";
 import { Explore } from "../features/explore/Explore";
-import { Saved } from "../features/saved/Saved";
+import { useForecast } from "./useForecast";
 import { Help } from "../features/help/Help";
 import { Button, T, c, s } from "../ui/kit";
-import {
-  clockStart,
-  minutes,
-  freshTime,
-  expiredTime,
-  decodeTrip,
-  type AreaID,
-  type Trip,
-} from "../data/demo";
+import { decode, type Preferences, type ResortID } from "../data/resorts";
 import * as storage from "../data/storage";
 
 const tabs = [
-  ["Today", MountainSnow],
+  ["Forecast", MountainSnow],
   ["Map", MapIcon],
-  ["Explore", Compass],
-  ["Saved", Bookmark],
+  ["Resorts", Compass],
 ] as const;
 type Tab = (typeof tabs)[number][0];
 
 function restore() {
   try {
-    const raw = storage.load();
-    const trip = decodeTrip(raw);
-    return { trip, message: raw && !trip ? "Saved trip unreadable. Prepare a new trip." : "" };
+    return { prefs: decode(storage.load()), message: "" };
   } catch {
-    return { trip: null, message: "Device storage unavailable. You can still explore." };
+    return { prefs: decode(null), message: "Saved resorts unavailable. You can still explore." };
   }
 }
-
 function Companion() {
   const [initial] = useState(restore);
-  const [trip, setTrip] = useState(initial.trip);
+  const [prefs, setPrefs] = useState<Preferences>(initial.prefs);
   const [error, setError] = useState(initial.message);
   const [cache, setCache] = useState(storage.readyLabel);
+  const [tab, setTab] = useState<Tab>("Forecast");
+  const [clear, setClear] = useState(false);
+  useEffect(() => {
+    setClear(false);
+  }, [tab]);
   useEffect(() => storage.watchCache(setCache), []);
-  const [tab, setTab] = useState<Tab>("Today");
   const [help, setHelp] = useState(false);
-  const [id, setId] = useState<AreaID>(trip?.area ?? 0);
-  const [start, setStart] = useState(() => trip?.clockStart ?? clockStart(freshTime));
+  const id = prefs.selected;
   const [now, setNow] = useState(Date.now);
-  const minute = minutes(start, now);
+  const forecast = useForecast(id, now);
   const network = useNetworkState();
 
   useEffect(() => {
@@ -68,8 +59,8 @@ function Companion() {
         setHelp(false);
         return true;
       }
-      if (tab !== "Today") {
-        setTab("Today");
+      if (tab !== "Forecast") {
+        setTab("Forecast");
         return true;
       }
       return false;
@@ -77,28 +68,30 @@ function Companion() {
     return () => sub.remove();
   }, [tab, help]);
 
-  function update(next: Trip | null) {
+  function update(next: Preferences, reset = false) {
     try {
-      if (next) storage.save(JSON.stringify(next));
-      else storage.remove();
-      setTrip(next);
+      if (reset) storage.clear();
+      else storage.save(JSON.stringify(next));
       setError("");
-      return true;
     } catch {
-      setError("Could not change device storage. Your changes were not saved.");
-      return false;
+      setError(
+        reset
+          ? "Could not clear device storage."
+          : "Changes are for this session only. Device storage unavailable.",
+      );
+      if (reset) return;
     }
+    setPrefs(next);
   }
-  function choose(area: AreaID) {
-    setId(area);
-    setTab("Today");
+  function choose(selected: ResortID) {
+    update({ ...prefs, selected });
+    setTab("Forecast");
   }
-  function changeTime() {
-    const instant = Date.now();
-    const next = clockStart(minute >= 540 ? freshTime : expiredTime, instant);
-    if (trip && !update({ ...trip, clockStart: next })) return;
-    setNow(instant);
-    setStart(next);
+  function toggle(area: ResortID) {
+    const favourites = prefs.favourites.includes(area)
+      ? prefs.favourites.filter((v) => v !== area)
+      : [...prefs.favourites, area];
+    update({ ...prefs, favourites });
   }
   const offline = network.isConnected === false || network.isInternetReachable === false;
   return (
@@ -113,7 +106,7 @@ function Companion() {
                 Alpine India Project
               </T>
               <T size={12} tone={c.amber} bold>
-                {offline ? "Offline · " : ""}Fictional demo
+                {offline ? "Offline · " : ""}Resort preview
               </T>
             </View>
           </View>
@@ -135,30 +128,48 @@ function Companion() {
           keyboardShouldPersistTaps="handled"
           contentContainerStyle={{ paddingHorizontal: 16, paddingTop: 6, paddingBottom: 28, gap: 14 }}
         >
-          {tab === "Today" && (
+          {tab === "Forecast" && (
             <Today
+              key={id}
               id={id}
-              minute={minute}
+              now={now}
+              {...forecast}
+              offline={offline}
               onMap={() => setTab("Map")}
-              onSave={() => setTab("Saved")}
-              saved={trip?.area === id}
-              onTime={changeTime}
+              onSwitch={() => setTab("Resorts")}
+              toggle={() => toggle(id)}
+              favourite={prefs.favourites.includes(id)}
             />
           )}
-          {tab === "Map" && <AreaMap id={id} minute={minute} />}
-          {tab === "Explore" && <Explore id={id} choose={choose} />}
-          {tab === "Saved" && (
+          {tab === "Map" && <AreaMap key={id} id={id} />}
+          {tab === "Resorts" && (
             <>
+              <Explore prefs={prefs} choose={choose} toggle={toggle} />
               <T size={13} tone={c.muted}>
                 {cache}
               </T>
-              <Saved trip={trip} selected={id} start={start} update={update} view={choose} />
+              {clear && (
+                <T>Remove favourites, the selected resort and any local notes from the older demo?</T>
+              )}
+              <Button
+                label={clear ? "Confirm clear" : "Clear local data"}
+                kind="danger"
+                onPress={() => {
+                  if (!clear) {
+                    setClear(true);
+                    return;
+                  }
+                  update(decode(null), true);
+                  setClear(false);
+                }}
+              />
+              {clear && <Button label="Cancel" kind="plain" onPress={() => setClear(false)} />}
             </>
           )}
         </ScrollView>
         {help && (
           <ScrollView style={{ flex: 1 }} contentContainerStyle={{ padding: 18, gap: 16 }}>
-            <Help trip={trip} close={() => setHelp(false)} />
+            <Help close={() => setHelp(false)} />
           </ScrollView>
         )}
         {!help && (

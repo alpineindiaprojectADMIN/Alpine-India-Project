@@ -1,10 +1,10 @@
 # AIP Mobile · Android and iPhone
 
-**v0.1 · Fictional trip prototype.** Expo and React Native share the Android, iPhone and browser interface. The [website](../README.md) runs independently. This demo uses invented areas, a simulated clock and sample snow and lift information. Never use it for navigation, safety decisions or emergency calls.
+**v0.1 · Resort prototype.** Try Gulmarg, Auli and Solang Valley in a shared Expo and React Native app. The [website](../README.md) runs independently. Weather is modelled, community maps are incomplete and Help is simulated. Never use this prototype for navigation, safety decisions or emergency calls.
 
 [Development stages](docs/roadmap.md) · [Data sources](src/data/README.md) · [Device tests](tests/README.md) · [Prototype issue #49](https://github.com/alpineindiaprojectADMIN/Alpine-India-Project/issues/49)
 
-## Try the offline preview
+## Try the local preview
 
 Use Node 22.22.2 or later in the 22.x series and npm. From the repository root run the following commands in one terminal.
 
@@ -17,13 +17,15 @@ npm run preview
 
 Open [the local preview](http://127.0.0.1:4175/) on the same computer. The server binds to the loopback address and serves only the mobile export. Use a dedicated origin for this demo because the service worker caches the full app at the origin root. Stop with Ctrl+C.
 
-1. Start at Example Ridge. Compare 82 cm on the ground with 0 cm of fresh snow. Open the longer history to see what happens when a reading is missing.
-2. Filter the fictional map by grade, switch to the list, or use Explore to try Cedar Bowl and the Learn question. Both example areas share one diagram.
-3. In Saved, wait for **Preview ready offline**. Edit the meeting point, tick an item and save. Go offline, close the tab and open the same URL again. The browser can remove cached data under storage pressure.
-4. On Today, select **Test expiry at 09:05**. Check the lift and forecast. Open Help and simulate a dial action. No phone, messaging or GPS APIs are used.
-5. Delete the trip in Saved. This removes the local record. Clear the preview's site data in the browser to remove its cached app files too.
+1. Open **Resorts**, choose an area and mark a favourite. Use **Change resort** to switch.
+2. Load a forecast on demand. Compare depth with fresh snow, then tap a date to see sunshine, wind, gusts, temperature and snowfall every two hours in India time.
+3. On **Map**, filter lifts and pistes or select a feature from the list. Solang Valley has only a ropeway in this extract. Satellite imagery opens externally.
+4. Choose **Ride together** on Forecast, pick a date and preview an invitation. People can reply in your own chat. Cancel the share sheet when testing.
+5. Wait for offline readiness in **Resorts**. Reopen the app offline to check maps and favourites. Forecasts need connectivity after restart. **Clear local data** also removes earlier demo trip notes.
 
-[Today](docs/previews/Today.png) · [Map](docs/previews/Map.png) · [Explore](docs/previews/Explore.png) · [Saved](docs/previews/Saved.png) · [Help](docs/previews/Help.png)
+[Home](docs/previews/Home.png) · [Forecast](docs/previews/Forecast.png) · [Week](docs/previews/Week.png) · [Two-hour detail](docs/previews/Details.png) · [Map](docs/previews/Map.png) · [Resorts](docs/previews/Resorts.png) · [Invitation](docs/previews/Ride.png) · [Help](docs/previews/Help.png)
+
+Illustrative capture from 30 December 2026 IST. Hourly [Open-Meteo](https://open-meteo.com/) model data aggregated for display under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Map © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL.
 
 ## Native development and release
 
@@ -35,16 +37,15 @@ Run `npm start` inside `mobile/` for the Expo development server, or `npm run we
 
 | Area | Folder | First task |
 | --- | --- | --- |
-| Navigation | [src/app](src/app/) | Four tabs with a persistent Help action. Keep screen logic in the feature folders. |
-| Today | [src/features/today](src/features/today/) | Compare snow on the ground, recent snowfall, forecast and remaining daylight. |
+| Navigation | [src/app](src/app/) | Three tabs with persistent Help, local preferences and on-demand forecasts. |
+| Forecast | [src/features/today](src/features/today/) | Review snow, sunshine and wind by date and prepare an invitation. |
 | Map | [src/features/map](src/features/map/) | Switch between an area map and a list of facilities with the same filters. |
-| Explore | [src/features/explore](src/features/explore/) | Choose a destination, open its sources and reach Learn. |
-| Saved | [src/features/saved](src/features/saved/) | Save, refresh or delete one trip, including a checklist and meeting point. |
-| Help | [src/features/help](src/features/help/) | Show reviewed emergency contacts offline. Simulate calls in all tests. |
+| Resorts | [src/features/explore](src/features/explore/) | Choose an area, manage favourites and try the learning question. |
+| Help | [src/features/help](src/features/help/) | Simulate help actions without placing calls. |
 | Shared controls | [src/ui](src/ui/) | Use large touch targets and readable text labels for state, time and source. |
 | Data and storage | [src/data](src/data/) | Validate incoming data and expire time-sensitive information. |
 | Media | [assets](assets/) | Keep approved mobile assets with attribution and reuse rights. |
-| Testing | [tests](tests/) | Run the same fictional trip on both platforms. |
+| Testing | [tests](tests/) | Compare forecast, map and offline behaviour across platforms. |
 
 ## Start contributing
 

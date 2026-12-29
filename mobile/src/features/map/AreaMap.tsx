@@ -1,135 +1,211 @@
 import { useState } from "react";
-import { View } from "react-native";
-import Svg, { Path, G, Circle, Text as Label } from "react-native-svg";
-import { areas, conditions, type AreaID } from "../../data/demo";
+import { View, Pressable } from "react-native";
+import Svg, { G, Circle, Path, Text as Label } from "react-native-svg";
+import { CableCar, MountainSnow } from "lucide-react-native";
+import data from "../../data/osm.json";
+import { resorts, satelliteURL, type ResortID } from "../../data/resorts";
 import { Button, Card, T, c, s } from "../../ui/kit";
+import { External } from "../../ui/External";
 
-const runs = [
-  {
-    number: 1,
-    title: "Birch Lane",
-    level: "Beginner",
-    color: "#11714B",
-    path: "M146 112 Q83 120 93 154 T53 184 Q25 216 155 243",
-  },
-  {
-    number: 2,
-    title: "East Turn",
-    level: "Intermediate",
-    color: "#165BA5",
-    path: "M197 40 Q175 71 221 92 T235 154 Q192 180 242 201 T155 243",
-  },
-  {
-    number: 3,
-    title: "The Spine",
-    level: "Advanced",
-    color: "#3F3B53",
-    path: "M197 40 L146 112 Q131 144 161 168 T155 243",
-  },
-];
-export function AreaMap({ id, minute }: { id: AreaID; minute: number }) {
-  const [grade, setGrade] = useState("All");
-  const [showLift, setShowLift] = useState(true);
-  const [showMap, setShowMap] = useState(true);
-  const filtered = runs.filter((r) => grade === "All" || r.level === grade);
-  const lift = conditions(id, minute).lift;
+type Feature = (typeof data.areas)[ResortID][number];
+function colour(f: Feature) {
+  return f.kind !== "piste" ? "#7C3C13" : f.grade === "novice" ? "#087045" : "#145AAF";
+}
+const typeLabel = (f: Feature) => (f.kind === "piste" ? (f.grade === "novice" ? "Novice" : "Easy") : "Lift");
+
+// Separate nearby markers while keeping each leader anchored to its mapped feature.
+function placeLabels(features: Feature[], project: (p: number[]) => number[]) {
+  const placed: { x: number; y: number; anchorX: number; anchorY: number }[] = [];
+  for (const feature of features) {
+    const [anchorX, anchorY] = project(feature.points[Math.floor(feature.points.length / 2)]);
+    let x = anchorX,
+      y = anchorY;
+    search: for (let radius = 0; radius <= 120; radius += 24) {
+      for (let step = 0; step < 16; step++) {
+        const px = anchorX + radius * Math.cos((step * Math.PI) / 8);
+        const py = anchorY + radius * Math.sin((step * Math.PI) / 8);
+        if (
+          px >= 13 &&
+          px <= 307 &&
+          py >= 14 &&
+          py <= 235 &&
+          placed.every((p) => Math.hypot(p.x - px, p.y - py) >= 23)
+        ) {
+          x = px;
+          y = py;
+          break search;
+        }
+      }
+    }
+    placed.push({ x, y, anchorX, anchorY });
+  }
+  return placed;
+}
+
+// Local equirectangular projection, north up. Preserve relative distances and fit the selected shapes.
+function Plot({
+  features,
+  numbers,
+  select,
+}: {
+  features: Feature[];
+  numbers: number[];
+  select: (way: number) => void;
+}) {
+  const points = features.flatMap((f) => f.points);
+  const xs = points.map((p) => p[0]),
+    ys = points.map((p) => p[1]);
+  const cx = (Math.max(...xs) + Math.min(...xs)) / 2,
+    cy = (Math.max(...ys) + Math.min(...ys)) / 2;
+  const cos = Math.cos((cy * Math.PI) / 180);
+  const scale = Math.min(
+    270 / ((Math.max(...xs) - Math.min(...xs)) * cos),
+    206 / (Math.max(...ys) - Math.min(...ys)),
+  );
+  const project = ([x, y]: number[]) => [160 + (x - cx) * cos * scale, 126 - (y - cy) * scale];
+  const markers = placeLabels(features, project);
+  const metres = [1000, 500, 200, 100, 50, 20, 10].find((n) => (n * scale) / 111320 <= 80) ?? 5;
+  return (
+    <View
+      style={{ backgroundColor: "#E6EFE9", borderRadius: 18, overflow: "hidden", aspectRatio: 320 / 270 }}
+    >
+      <Svg width="100%" height="100%" viewBox="0 0 320 270" accessible={false}>
+        {Array.from({ length: 9 }, (_, i) => (
+          <Path key={i} d={"M" + i * 40 + " 0v270 M0 " + i * 40 + "h320"} stroke="#D4E2D9" />
+        ))}
+        <Path d="M20 15L14 31L20 28L26 31Z" fill={c.ink} />
+        <Label x={20} y={45} fontSize={11} textAnchor="middle">
+          N
+        </Label>
+        {features.map((f) => {
+          const path = "M" + f.points.map((p) => project(p).join(",")).join(" L") + (f.area ? " Z" : "");
+          const lift = f.kind !== "piste";
+          return (
+            <G key={f.way}>
+              <Path d={path} stroke="white" strokeWidth={lift ? 4 : 7} fill="none" />
+              <Path
+                d={path}
+                stroke={colour(f)}
+                strokeWidth={lift ? 2 : 4}
+                strokeDasharray={lift ? "5 3" : undefined}
+                fill={f.area ? "#98D6AE" : "none"}
+              />
+            </G>
+          );
+        })}
+        {markers.map(({ x, y, anchorX, anchorY }, i) => (
+          <Path
+            key={i}
+            d={"M" + anchorX + " " + anchorY + "L" + x + " " + y}
+            stroke={c.ink}
+            strokeWidth={1.5}
+          />
+        ))}
+        {features.map((f, i) => {
+          const { x, y } = markers[i];
+          return (
+            <G onPress={() => select(f.way)} key={f.way} transform={"translate(" + x + " " + y + ")"}>
+              <Circle r={10} stroke="#fff" strokeWidth={2} fill={colour(f)} />
+              <Label y={4} fontSize={11} textAnchor="middle" fontWeight="bold" fill="white">
+                {numbers[i]}
+              </Label>
+            </G>
+          );
+        })}
+        <Path stroke={c.ink} strokeWidth={2} d={"M16 246v4h" + (metres * scale) / 111320 + "v-4"} />
+        <Label x={16} y={264} fontSize={11}>
+          {metres + " m"}
+        </Label>
+        <Label x={308} y={264} textAnchor="end" fontSize={10} fill={c.ink}>
+          © OpenStreetMap contributors
+        </Label>
+      </Svg>
+    </View>
+  );
+}
+
+export function AreaMap({ id }: { id: ResortID }) {
+  const area = resorts[id];
+  const [filter, setFilter] = useState("All");
+  const [focus, setFocus] = useState<number | null>(null);
+  const [show, setShow] = useState(true);
+  const all: Feature[] = data.areas[id];
+  const filtered = all.filter((f) => filter === "All" || typeLabel(f) === filter);
+  const visible = focus === null ? filtered : filtered.filter((f) => f.way === focus);
+  const numbers = visible.map((f) => all.indexOf(f) + 1);
+  function select(way: number) {
+    setShow(true);
+    setFocus(focus === way ? null : way);
+  }
   return (
     <>
       <T heading size={26}>
-        {areas[id].name}
+        {area.name}
       </T>
-      <T tone={c.muted}>Shared training diagram · Fictional marked runs. Never use for navigation.</T>
+      <T tone={c.muted} size={14}>
+        Community map · Partial coverage. Grades are map tags. Opening and grooming are unconfirmed. Never use
+        for navigation.
+      </T>
+      {!all.some((f) => f.kind === "piste") && (
+        <T bold tone={c.amber}>
+          Ropeway only. No reviewed piste geometry available.
+        </T>
+      )}
       <View style={s.wrap}>
-        {["All", ...runs.map((r) => r.level)].map((level) => (
+        {["All", ...new Set(all.map(typeLabel))].map((k) => (
           <Button
-            key={level}
-            label={level}
-            selected={grade === level}
-            kind={grade === level ? "solid" : "plain"}
-            onPress={() => setGrade(level)}
+            key={k}
+            label={k}
+            selected={k === filter}
+            kind={k === filter ? "solid" : "plain"}
+            onPress={() => {
+              setFilter(k);
+              setFocus(null);
+            }}
           />
         ))}
       </View>
+      {show && <Plot features={visible} numbers={numbers} select={select} />}
       <View style={s.wrap}>
-        <Button
-          kind="plain"
-          label={showLift ? "Hide lift" : "Show lift"}
-          onPress={() => setShowLift(!showLift)}
-        />
-        <Button
-          kind="plain"
-          label={showMap ? "List only" : "Show map"}
-          onPress={() => setShowMap(!showMap)}
-        />
+        <Button label={show ? "List only" : "Show map"} kind="plain" onPress={() => setShow(!show)} />
+        {focus !== null && <Button label="Show all" onPress={() => setFocus(null)} />}
+        <External label="Satellite view" url={satelliteURL(id)} />
       </View>
-      {showMap && (
-        <View
-          style={{ overflow: "hidden", borderRadius: 18, backgroundColor: "#E1ECE6", aspectRatio: 320 / 280 }}
-        >
-          <Svg viewBox="0 0 320 280" width="100%" height="100%" accessible={false}>
-            <Path d="M0 0H320V110L283 126L242 66L202 27L112 100L50 84L0 152Z" fill="#BBD2C7" />
-            <Path d="M0 170L88 105L197 17L320 180V257L150 249L35 218Z" fill="#F9FBF9" />
-            <G stroke="#93ADA4" strokeOpacity={0.44} fill="none">
-              {Array.from({ length: 21 }, (_, i) => (
-                <Path
-                  key={i}
-                  transform={"translate(0 " + (i * 14 - 90) + ")"}
-                  d="M-12 100 C35 60 57 98 112 35 S212 -49 251 15 S316 77 350 40"
-                />
-              ))}
-            </G>
-            {showLift && (
-              <G>
-                <Path d="M155 243 L197 40" stroke={c.amber} strokeWidth={3} strokeDasharray="6 4" />
-                {[0, 1, 2, 3, 4].map((n) => (
-                  <Circle key={n} cx={155 + n * 10.5} cy={243 - n * 50.75} r={4} fill={c.amber} />
-                ))}
-              </G>
-            )}
-            {filtered.map((r) => (
-              <G key={r.title}>
-                <Path d={r.path} stroke={r.color} strokeWidth={5} strokeLinecap="round" fill="none" />
-                <G
-                  transform={["translate(87 134)", "translate(239 142)", "translate(151 155)"][r.number - 1]}
-                >
-                  <Circle r={12} fill={r.color} stroke="white" strokeWidth={2} />
-                  <Label y={4} fontSize={12} fontWeight="bold" textAnchor="middle" fill="white">
-                    {r.number}
-                  </Label>
-                </G>
-              </G>
-            ))}
-            <Label x={197} y={24} textAnchor="middle" fontSize={13} fontWeight="bold" fill={c.ink}>
-              Summit
-            </Label>
-            <Label x={155} y={264} textAnchor="middle" fontSize={13} fontWeight="bold" fill={c.ink}>
-              Base
-            </Label>
-          </Svg>
-        </View>
-      )}
       <Card>
-        {filtered.map((r) => (
-          <View key={r.title} style={s.row}>
-            <T size={14} bold tone={r.color}>
-              {r.number}
-            </T>
-            <T bold style={{ flex: 1 }}>
-              {r.title}
-            </T>
-            <T size={13}>{r.level}</T>
-          </View>
-        ))}
-        {showLift && (
-          <>
-            <View style={s.divider} />
-            <T bold tone={c.amber}>
-              {areas[id].lift} · {lift}
-            </T>
-            <T size={13}>Practice lift notice · 07:30–09:00 IST</T>
-          </>
+        <T size={13} tone={c.muted}>
+          Select a feature to fit the map to it. Lift lines are dashed.
+        </T>
+        {visible.map((f, i) => {
+          const Icon = f.kind === "piste" ? MountainSnow : CableCar;
+          return (
+            <Pressable
+              accessibilityRole="button"
+              accessibilityHint="Fit this feature to the map"
+              key={f.way}
+              style={[s.row, { minHeight: 46 }]}
+              onPress={() => select(f.way)}
+            >
+              <T tone={colour(f)} bold>
+                {numbers[i]}
+              </T>
+              <Icon color={colour(f)} size={18} />
+              <T style={{ flex: 1 }} bold>
+                {f.title}
+              </T>
+              <T size={13}>{typeLabel(f)}</T>
+            </Pressable>
+          );
+        })}
+        {focus !== null && (
+          <External label="View original map record" url={"https://www.openstreetmap.org/way/" + focus} />
         )}
       </Card>
+      <External label={area.sourceName} url={area.source} />
+      <T size={13} tone={c.muted}>
+        Selected ways · {data.snapshot.slice(0, 10)} UTC. Satellite opens Google Maps. No map tiles or GPS are
+        requested in the app.
+      </T>
+      <External label="© OpenStreetMap contributors · ODbL" url={data.license} />
     </>
   );
 }
