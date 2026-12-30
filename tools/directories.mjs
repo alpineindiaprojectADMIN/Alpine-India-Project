@@ -63,7 +63,7 @@ const directory = filters(
       fields: { Region: p.state, Type: p.type, tags },
       html: `<article id="${p.id}"><p class="eyebrow">${escape(p.state)} · ${escape(p.region)}</p><h3>${escape(p.name)}</h3>
 <p class="meta">${escape(p.type)} · Sources reviewed ${date(p.checked)}</p><p>${escape(p.summary)}</p>${forecastPoints[p.id] ? link("/conditions.html?place=" + p.id + "#forecast", p.name + " forecast") : ""}
-${p.id === "gulmarg" ? `<p>${link("/iism-course.html", "Past students on the IISM course")}</p>` : ""}
+${p.id === "gulmarg" ? `<p>${link("/iism-course.html", "IISM ski course alumni guide")}</p>` : ""}
 <p>${link("/conditions.html#facilities-" + p.id, p.name + " facilities and status")}</p>
 <details><summary>Travel, facilities and sources</summary>${facts(p, detail)}
 <p>${sourceLink("emergency")} · ${link("/learn.html#risk", "Terrain and risk")}</p>${evidence(p)}</details></article>`,
@@ -104,7 +104,7 @@ const training =
   section(
     "Inside the Gulmarg course",
     `<p>${escape(gulmargFees)} IISM says the course fee includes your bed, meals, training and ski equipment.</p>
-<p>Past students share how booking works, what the trip costs, the daily routine and what to pack.</p>
+<p>Check the application steps and packing list, then see how past students spent a day in training.</p>
 ${link("/iism-course.html", "Read the alumni guide", "btn")}`,
     "gulmarg-course",
     "paper",
@@ -136,7 +136,7 @@ export function calendar(compact = false) {
     html: `<article data-start="${o.start}" data-end="${o.end}" data-checked="${o.checked}" data-deadline="${o.deadline || ""}">
 <p class="eyebrow"><span class="timing">Published dates</span> · ${escape(o.organiser)} · ${escape(o.kind)}</p>
 <h3>${escape(o.title)}</h3><p>${date(o.start)} – ${date(o.end)}</p>
-${compact ? `<p class="meta">Notice reviewed ${date(o.checked)}</p>` : facts({ ...o, deadline: o.deadline ? date(o.deadline) : null }, { location: "Location", discipline: "Discipline", eligibility: "Eligibility", deadline: "Apply by", fees: "Fees" }) + (o.location === "Gulmarg" ? `<p>${link("/iism-course.html", "Read the alumni guide")}</p>` : "") + sourceLink(o.registration) + evidence(o)}
+${compact ? `<p class="meta">Notice reviewed ${date(o.checked)}</p>` : facts({ ...o, deadline: o.deadline ? date(o.deadline) : null }, { location: "Location", discipline: "Discipline", eligibility: "Eligibility", deadline: "Apply by", fees: "Fees" }) + (o.organiser === "IISM" && o.location === "Gulmarg" && o.discipline === "Skiing" ? `<p>${link("/iism-course.html", "Read the alumni guide")}</p>` : "") + sourceLink(o.registration) + evidence(o)}
 </article>`,
   }));
   const body = compact

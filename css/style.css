@@ -1307,7 +1307,7 @@ nav a[aria-current] {
   margin: 36px 0 8px;
 }
 .guide .guide-body,
-.guide .guide-body p {
+.guide .guide-body p:where(:not(.eyebrow)) {
   font-size: 1.0625rem;
   line-height: 1.65;
 }
@@ -1315,6 +1315,7 @@ nav a[aria-current] {
   font-size: 0.95rem;
 }
 .guide .fees {
+  margin-top: 20px;
   display: flex;
   flex-wrap: wrap;
   gap: 12px 56px;
@@ -1344,56 +1345,25 @@ nav a[aria-current] {
   color: var(--link);
   font-weight: 700;
 }
-.guide .skills {
-  gap: 8px 32px;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr));
-}
 .guide .pair {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
   gap: 28px 48px;
   margin-top: 28px;
 }
-.guide .guide-body > .pair:first-child {
-  margin-top: 0;
-}
-.guide .stack {
-  display: grid;
-  align-content: start;
-  gap: 28px;
-}
-.guide .guide-body > :first-child {
-  margin-top: 0;
-}
-.guide :is(.warning, .pair, .timeline) h3 {
+.guide .timeline h3 {
   margin-bottom: 4px;
 }
 .guide .pair + p {
   margin-top: 20px;
 }
-.guide .options {
-  gap: 24px;
-}
-.guide .options > div {
-  background: white;
-  padding: 22px 24px 26px;
-}
-.guide .guide-body .price {
-  color: var(--link);
-  font-size: 1.5rem;
-  font-weight: 700;
-  letter-spacing: -0.025em;
-  line-height: 1.4;
-}
-.guide .options p + p {
-  margin-top: 8px;
-}
-.guide .warning {
+.guide .alumni-note {
   margin-top: 32px;
   padding: 20px 24px;
   background: #ffdcab;
 }
 .guide .cost-table {
+  margin-top: 20px;
   width: 100%;
   border-collapse: collapse;
   margin-bottom: 24px;
@@ -1475,12 +1445,6 @@ nav a[aria-current] {
   border-left: 10px solid;
   padding: 4px 0 4px 18px;
   margin-bottom: 18px;
-}
-.guide .levels .skills {
-  margin: 8px 0 12px;
-}
-.guide .levels .meta {
-  display: block;
 }
 .guide .levels .basic {
   border-color: #2c8a4b;

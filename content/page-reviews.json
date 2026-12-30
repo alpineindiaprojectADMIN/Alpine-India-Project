@@ -22,7 +22,7 @@
   "explore.html": {
     "checked": "2026-12-30",
     "basis": "Eight locations with published district, state, institute or course references listed on each card. Three links select reviewed forecast areas. Facility links point to separately sourced notices.",
-    "digest": "0802b3aa7fb0a1e35c97fc3972b1eef20f03a62c438bde40e1f81da7504d0fbe"
+    "digest": "be0f2778104a51da5305c8fd1a7a55604a072b95e5fbb1b5362e5b3c05d9e390"
   },
   "ideas.html": {
     "checked": "2026-12-30",
@@ -31,13 +31,13 @@
   },
   "iism-course.html": {
     "checked": "2026-12-30",
-    "basis": "First-hand alumni account of the course, attributed on the page. Fees, inclusions, arrival rules and medical certificate from IISM. Conflicting refund terms withheld. See docs/research-sources.md. Safety wording requires practitioner review. Train stops from the Ministry of Railways timetable announcement. Heater ban from IISM hostel rules. JKTDC accommodation types from its Gulmarg listing.",
-    "digest": "68212fe1ffba29f8bdc3065b16e3aa3fb1245cec40c4982bc1eba193867b6408"
+    "basis": "IISM 2026–27 schedule, admissions, registration, clothing, hostel, hot water and directions checked against the guide. Undated alumni recollections and illustrative expenses are labelled separately. See docs/research-sources.md.",
+    "digest": "bf31ea54a037a703c4a222fadbc3f0fea0caa33ac0ee64d2028484e130be3008"
   },
   "index.html": {
     "checked": "2026-12-30",
     "basis": "Featured source-backed directory entries and dated course notices. Selected project proposals and founder update. Waste guidance from Leave No Trace and voluntary packing suggestions. Owner-supplied Search Console verification and Cloudflare Web Analytics site tag. Site identity and search metadata reviewed against public content. See docs/research-sources.md.",
-    "digest": "76f95c40eab2d414a7612c34abb2b0ef9812bb3aafdb605fd7bada6c4ae0ed7c"
+    "digest": "410637ec0e8065a94bf58242720105cc31a745ad6fd5b8ad31f815767dec8c13"
   },
   "learn.html": {
     "checked": "2026-12-30",
@@ -47,7 +47,7 @@
   "opportunities.html": {
     "checked": "2026-12-30",
     "basis": "IISM winter schedule 2026–27, admissions and registration instructions. Kargil price withheld.",
-    "digest": "d46c2f2ca346f448d63215b129b193b0eb18147eb436658ab8237b03d06131c9"
+    "digest": "5bde623557f35ecf348ea126516168eb4b364f32cb67bdca94d16699dea8a680"
   },
   "progress.html": {
     "checked": "2026-12-30",
@@ -67,7 +67,7 @@
   "training.html": {
     "checked": "2026-12-30",
     "basis": "Government identity references, the four institutes’ published materials and limits of credential checks. See docs/research-sources.md. Gulmarg fee inclusions from IISM admissions. Links to the alumni guide.",
-    "digest": "8fd9846075d2b57b97d49529edfd87503ad82d258178048d43e59d2adb501efe"
+    "digest": "927b1f427d1db4dae2fa51fab53d84e1ef1dd2899fe3d1535056ef26db08dd38"
   },
   "transparency.html": {
     "checked": "2026-12-30",

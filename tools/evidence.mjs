@@ -16,6 +16,10 @@ const publishers = {
   baramulla: "baramulla.nic.in",
   hire: "iismgulmarg.in",
   admission: "iismgulmarg.in",
+  clothing: "iismgulmarg.in",
+  reach: "iismgulmarg.in",
+  hostel: "www.iismgulmarg.in",
+  water: "www.iismgulmarg.in",
   register: "admission.iismgulmarg.in",
   teaching: "www.abvimas.org",
   jispa: "www.abvimas.org",
@@ -51,7 +55,7 @@ function checkPublisher(sources, key) {
   assert(Object.hasOwn(publishers, key) && publishers[key] === url.hostname, "Unexpected publisher for " + key);
 }
 
-export function verifyListings({ places, institutes, opportunities, sources, tracks }, today) {
+export function verifyListings({ places, institutes, opportunities, sources, tracks, iismGuide }, today) {
   const now = day(today);
   const seen = new Set();
   function check(item, id, interval) {
@@ -68,6 +72,9 @@ export function verifyListings({ places, institutes, opportunities, sources, tra
     assert(!/\b(certified|accredited|licensed|guaranteed|endorsed|authorised|authorized)\b/i.test(JSON.stringify(item)),
       id + " contains an unsupported status claim");
   }
+  check(iismGuide, "iism-course", 30);
+  assert(["schedule", "admission", "register", "clothing", "reach", "hostel", "water"]
+    .every((key) => iismGuide.sources.includes(key)), "Missing IISM guide evidence");
   for (const place of places) {
     check(place, place.id, place.courses ? 30 : 90);
     assert(Object.hasOwn(destinations, place.id) && destinations[place.id].every((key) => place.sources.includes(key)),
