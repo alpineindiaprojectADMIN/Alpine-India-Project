@@ -1,0 +1,43 @@
+name: Mobile prototype
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'mobile/**'
+      - '.github/workflows/mobile-prototype.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mobile-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  prototype:
+    name: AIP mobile prototype
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      EXPO_NO_TELEMETRY: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          package-manager-cache: false
+      - name: Install browser test tools
+        run: |
+          npm ci --ignore-scripts --no-audit
+          npx --no-install playwright install --with-deps --only-shell chromium
+      - name: Check the prototype and export unsigned bundles
+        working-directory: mobile
+        run: |
+          npm ci --ignore-scripts --no-audit
+          npm run typecheck
+          npm test
+          npm run build:web
+          npm run test:web
+          npm run build:native

@@ -1,16 +1,44 @@
-# Mobile data sources
+# Mobile data and attribution
 
-The mobile prototype starts with [fictional records](../../tests/fixtures/README.md). These website sources are references for later work. Keep their review dates and publisher links when adapting records.
+## Area forecasts
 
-| Information | Existing source | Mobile behaviour to test |
+[Resort points](resorts.ts) follow the [website forecast points](../../../content/forecast.mjs). For each area a single request combines the resort coordinates with the upper endpoint of a mapped lift. Checked against the bundled extract and live responses on 30 December 2026 UTC.
+
+| Area | Upper point from OpenStreetMap | Example model elevations, resort / upper |
 | --- | --- | --- |
-| Destination and facility names | [Guide](../../../content/guide.mjs) and [facilities](../../../content/facilities.mjs) | Choose the area manually. List facilities even when operating status is unconfirmed. |
-| Area forecast | [Forecast points](../../../content/forecast.mjs) and [browser implementation](../../../js/forecast.js) | Request only the selected area. Reject unexpected units, area or time window. A missing value stays unknown. |
-| Lift status | [Notice validation](../../../tools/facilities.mjs) and [expiry behaviour](../../../js/facilities.js) | Display a status only during the named operator's notice window. Restore unconfirmed status offline when the notice expires. |
-| Warnings and Help | [Source review](../../../docs/research-sources.md) and [verification policy](../../../docs/content-verification.md) | Preserve the issuer, scope and validity. Keep expired notices out of the current view. |
+| Gulmarg | [Gondola](https://www.openstreetmap.org/way/41747295) | 2,672 / 3,953 m |
+| Auli | [Ropeway](https://www.openstreetmap.org/way/509166700) | 2,525 / 3,016 m |
+| Solang Valley | [Ropeway](https://www.openstreetmap.org/way/202011453) | 2,432 / 2,884 m |
 
-## What belongs on the device
+Read elevation from each [forecast response](https://open-meteo.com/en/docs). It represents model terrain above sea level. Lift station elevations may differ. Grid centres can be kilometres away and both points can use the same cell, as seen at Solang Valley. The UI flags this and never interpolates across pistes. Hide an invalid or missing upper series and preserve a valid resort forecast.
 
-Keep saved destinations, reminders, meeting notes and checklists local. Show the download size and time, what works offline and which items require a connection. Refresh a pack only after its replacement validates. Recheck expiry on launch, resume, area change and while the screen is open. Delete local data on request.
+Only a visitor's load or refresh action requests data. [Open-Meteo](https://open-meteo.com/en/docs) receives both sets of coordinates and the network address of the request. The app never requests device location. Review the [non-commercial API terms](https://open-meteo.com/en/terms) before distribution or commercial use. Forecast data © Open-Meteo, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
-Use reviewed data records as the source of truth. Avoid copying the website directory by hand or importing browser scripts that depend on the DOM. Before sharing code, compare results against the website's [forecast](../../../tests/forecast.spec.mjs) and [facility](../../../tests/facilities.spec.mjs) cases. The website build must work without installing anything in this folder.
+[Weather processing](weather.ts) checks the returned grid point, elevation, India time offset, dates, hourly continuity, units and value ranges. The request includes seven past days and eight forecast dates so the midnight reading after the seventh displayed date closes its last interval.
+
+- Depth is modelled snow on the ground, converted from metres to centimetres. New snow is accumulated snowfall. Missing hours leave the corresponding total unknown.
+- Each day has twelve two-hour intervals in India time. Sum the two preceding-hour snowfall and sunshine values ending inside each interval, including its closing hour. Show temperature at the start, the strongest sampled wind with its direction and the peak gust separately.
+- Each daily high and low requires all 24 hourly temperatures. Icons use the daily WMO weather code for the strongest condition. The gold bar shows the share of daylight with estimated sunshine. Blue bars fill at 10 cm of new snow and the numeric totals remain uncapped. These scales carry no safety rating.
+- The Map tab displays 6, 12, 24 and 48 hour snowfall totals forward from the model hour for the selected altitude. Resorts compares current depth and daily sunshine at both heights for unexpired reports.
+- Sunrise to sunset gives daylight. Sunshine is the model's estimate of time with direct sun. The daily summary includes earlier hours of today.
+- [In-memory reports](../app/useForecast.ts) expire after 30 minutes or at the next India hour, whichever comes first. Reloading starts without forecasts. A model grid point cannot establish local piste conditions or avalanche danger.
+
+## Community map extract
+
+[osm.json](osm.json) contains selected geometry © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), available under the [Open Database Licence 1.0](https://opendatacommons.org/licenses/odbl/1-0/). This licence applies to the map database separately from the code licence. Preserve attribution and make the database available under ODbL when distributing the map.
+
+Snapshot taken 29 December 2026 at 22:44:32 UTC via Overpass. Query ways tagged `piste:type=downhill` or `aerialway` within each box. Review each way against the stored ID, classification and geometry before updating. The extract retains longitude and latitude pairs and a subset of labels and tags. The app links each record to its original way, for example [Groomer Run](https://www.openstreetmap.org/way/1358174206).
+
+| Area | South, west, north, east | Included coverage |
+| --- | --- | --- |
+| Gulmarg | 33.993, 74.308, 34.083, 74.422 | Selected downhill features and lifts |
+| Auli | 30.50, 79.51, 30.566, 79.62 | Selected downhill features and lifts |
+| Solang Valley | 32.3, 77.115, 32.345, 77.18 | Ropeway only |
+
+The community extract omits backcountry routes, abandoned facilities and unconfirmed downhill connections. It is incomplete and has no operator approval or opening status. Never use it for route finding. The area links in [resorts.ts](resorts.ts) provide context. The [satellite link](https://developers.google.com/maps/documentation/urls/get-started) opens Google Maps at the area centre on demand. AIP bundles no satellite tiles.
+
+## Local storage and sharing
+
+[Native SQLite](storage.ts) and [browser storage](storage.web.ts) keep the selection and favourites. **Clear local data** removes these and any earlier demo trip. The browser service worker caches the static export. Clear browser site data to remove cached app files.
+
+**Ride together** prepares text for a resort and date. Users choose where to send it. AIP has no account system, guest list or message archive. Help remains a simulation. Follow the [verification policy](../../../docs/content-verification.md) before introducing operator reports, hazard information or real contacts.

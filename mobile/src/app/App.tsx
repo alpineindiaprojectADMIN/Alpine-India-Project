@@ -1,0 +1,230 @@
+import { useEffect, useState } from "react";
+import { AppState, BackHandler, Image, Pressable, ScrollView, StatusBar, View } from "react-native";
+import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
+import { Compass, Map as MapIcon, MountainSnow, Phone } from "lucide-react-native";
+import { useFonts } from "expo-font";
+import { useNetworkState } from "expo-network";
+import { Today } from "../features/today/Today";
+import { AreaMap } from "../features/map/AreaMap";
+import { Explore } from "../features/explore/Explore";
+import { useForecast } from "./useForecast";
+import { Help } from "../features/help/Help";
+import { Button, T, c, s } from "../ui/kit";
+import { decode, type Preferences, type ResortID } from "../data/resorts";
+import * as storage from "../data/storage";
+
+const tabs = [
+  ["Forecast", MountainSnow],
+  ["Map", MapIcon],
+  ["Resorts", Compass],
+] as const;
+type Tab = (typeof tabs)[number][0];
+
+function restore() {
+  try {
+    return { prefs: decode(storage.load()), message: "" };
+  } catch {
+    return { prefs: decode(null), message: "Saved resorts unavailable. You can still explore." };
+  }
+}
+function Companion() {
+  const [initial] = useState(restore);
+  const [prefs, setPrefs] = useState<Preferences>(initial.prefs);
+  const [error, setError] = useState(initial.message);
+  const [cache, setCache] = useState(storage.readyLabel);
+  const [tab, setTab] = useState<Tab>("Forecast");
+  const [clear, setClear] = useState(false);
+  useEffect(() => {
+    setClear(false);
+  }, [tab]);
+  useEffect(() => storage.watchCache(setCache), []);
+  const [help, setHelp] = useState(false);
+  const id = prefs.selected;
+  const [now, setNow] = useState(Date.now);
+  const forecast = useForecast(id, now);
+  const network = useNetworkState();
+
+  useEffect(() => {
+    const tick = () => setNow(Date.now());
+    const timer = setInterval(tick, 5000);
+    const sub = AppState.addEventListener("change", tick);
+    return () => {
+      clearInterval(timer);
+      sub.remove();
+    };
+  }, []);
+  useEffect(() => {
+    const sub = BackHandler.addEventListener("hardwareBackPress", () => {
+      if (help) {
+        setHelp(false);
+        return true;
+      }
+      if (tab !== "Forecast") {
+        setTab("Forecast");
+        return true;
+      }
+      return false;
+    });
+    return () => sub.remove();
+  }, [tab, help]);
+
+  function update(next: Preferences, reset = false) {
+    try {
+      if (reset) storage.clear();
+      else storage.save(JSON.stringify(next));
+      setError("");
+    } catch {
+      setError(
+        reset
+          ? "Could not clear device storage."
+          : "Changes are for this session only. Device storage unavailable.",
+      );
+      if (reset) return;
+    }
+    setPrefs(next);
+  }
+  function choose(selected: ResortID) {
+    update({ ...prefs, selected });
+    setTab("Forecast");
+  }
+  function toggle(area: ResortID) {
+    const favourites = prefs.favourites.includes(area)
+      ? prefs.favourites.filter((v) => v !== area)
+      : [...prefs.favourites, area];
+    update({ ...prefs, favourites });
+  }
+  const offline = network.isConnected === false || network.isInternetReachable === false;
+  return (
+    <SafeAreaView style={{ flex: 1, alignItems: "center", backgroundColor: "#DEE7E0" }}>
+      <StatusBar barStyle="dark-content" />
+      <View style={{ flex: 1, width: "100%", maxWidth: 540, backgroundColor: c.paper }}>
+        <View style={[s.spread, { paddingHorizontal: 16, paddingVertical: 10 }]}>
+          <View style={[s.row, { flex: 1 }]}>
+            <Image source={require("../../assets/logo.png")} style={{ width: 42, height: 42 }} />
+            <View style={{ flex: 1 }}>
+              <T bold size={15}>
+                Alpine India Project
+              </T>
+              <T size={12} tone={c.amber} bold>
+                {offline ? "Offline · " : ""}Resort preview
+              </T>
+            </View>
+          </View>
+          <Button
+            label={help ? "Close" : "Help"}
+            icon={help ? undefined : Phone}
+            kind="danger"
+            onPress={() => setHelp(!help)}
+          />
+        </View>
+        {error !== "" && (
+          <View accessibilityRole="alert" style={{ padding: 12, backgroundColor: "#FBECE8" }}>
+            <T tone={c.red}>{error}</T>
+          </View>
+        )}
+        <ScrollView
+          key={tab}
+          style={{ flex: 1, display: help ? "none" : "flex" }}
+          keyboardShouldPersistTaps="handled"
+          contentContainerStyle={{ paddingHorizontal: 16, paddingTop: 6, paddingBottom: 28, gap: 14 }}
+        >
+          {tab === "Forecast" && (
+            <Today
+              key={id}
+              id={id}
+              now={now}
+              {...forecast}
+              offline={offline}
+              onMap={() => setTab("Map")}
+              onSwitch={() => setTab("Resorts")}
+              toggle={() => toggle(id)}
+              favourite={prefs.favourites.includes(id)}
+            />
+          )}
+          {tab === "Map" && <AreaMap key={id} id={id} report={forecast.report} upper={forecast.upper} />}
+          {tab === "Resorts" && (
+            <>
+              <Explore available={forecast.available} prefs={prefs} choose={choose} toggle={toggle} />
+              <T size={13} tone={c.muted}>
+                {cache}
+              </T>
+              {clear && (
+                <T>Remove favourites, the selected resort and any local notes from the older demo?</T>
+              )}
+              <Button
+                label={clear ? "Confirm clear" : "Clear local data"}
+                kind="danger"
+                onPress={() => {
+                  if (!clear) {
+                    setClear(true);
+                    return;
+                  }
+                  update(decode(null), true);
+                  setClear(false);
+                }}
+              />
+              {clear && <Button label="Cancel" kind="plain" onPress={() => setClear(false)} />}
+            </>
+          )}
+        </ScrollView>
+        {help && (
+          <ScrollView style={{ flex: 1 }} contentContainerStyle={{ padding: 18, gap: 16 }}>
+            <Help close={() => setHelp(false)} />
+          </ScrollView>
+        )}
+        {!help && (
+          <View
+            accessibilityRole="tablist"
+            accessibilityLabel="Main navigation"
+            style={[
+              s.row,
+              { padding: 8, gap: 2, backgroundColor: c.white, borderTopWidth: 1, borderColor: c.line },
+            ]}
+          >
+            {tabs.map(([name, Icon]) => {
+              const active = name === tab;
+              const color = active ? c.green : c.muted;
+              return (
+                <Pressable
+                  key={name}
+                  accessibilityRole="tab"
+                  aria-selected={active}
+                  accessibilityState={{ selected: active }}
+                  accessibilityLabel={name}
+                  onPress={() => setTab(name)}
+                  style={{
+                    flex: 1,
+                    paddingVertical: 8,
+                    gap: 3,
+                    alignItems: "center",
+                    borderRadius: 14,
+                    backgroundColor: active ? c.pale : c.white,
+                  }}
+                >
+                  <Icon color={color} size={22} strokeWidth={active ? 2.5 : 1.8} />
+                  <T tone={color} bold size={12} style={{ textAlign: "center" }}>
+                    {name}
+                  </T>
+                </Pressable>
+              );
+            })}
+          </View>
+        )}
+      </View>
+    </SafeAreaView>
+  );
+}
+
+export default function App() {
+  const [ready, error] = useFonts({
+    Inter: require("@expo-google-fonts/inter/400Regular/Inter_400Regular.ttf"),
+    InterBold: require("@expo-google-fonts/inter/700Bold/Inter_700Bold.ttf"),
+    InterExtra: require("@expo-google-fonts/inter/800ExtraBold/Inter_800ExtraBold.ttf"),
+  });
+  if (!ready && !error) return null;
+  return (
+    <SafeAreaProvider>
+      <Companion />
+    </SafeAreaProvider>
+  );
+}

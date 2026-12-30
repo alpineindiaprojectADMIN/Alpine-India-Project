@@ -68,18 +68,8 @@ Start with one ski area and one local reviewer. A useful first pilot lets a lear
 | Academy | [Backcountry education #48](https://github.com/alpineindiaprojectADMIN/Alpine-India-Project/issues/48), [bilingual lessons #51](https://github.com/alpineindiaprojectADMIN/Alpine-India-Project/issues/51) | Qualified local review, original summaries, accessible language and supervised training options |
 | Mobile and accounts | [Android and iOS #49](https://github.com/alpineindiaprojectADMIN/Alpine-India-Project/issues/49), [future course accounts #50](https://github.com/alpineindiaprojectADMIN/Alpine-India-Project/issues/50) | Test guest use and offline recovery before adding an account, identity data or enrolment |
 
-## Mobile design proposal
+## Mobile prototype
 
-The [mobile roadmap](../mobile/docs/roadmap.md) carries this original proposal into the prototype. Compare the Learn tab below with an Explore tab that includes Learn. Use the [device checks](../mobile/tests/README.md) to record the decision.
+The [mobile roadmap](../mobile/docs/roadmap.md) starts with three tabs and persistent simulated Help. **Forecast** shows modelled snow, daylight and sunshine, with two-hour details for each date. Riders can prepare a dated invitation for a private chat. **Map** offers a filtered community map and list. **Resorts** holds area selection, favourites and a learning question.
 
-Give visitors four destinations and keep **Help** visible from each. Use large touch targets for gloves, readable labels in sunlight, a low-data option, text alternatives to maps and explicit update times in India time.
-
-| Screen | What a visitor can do |
-| --- | --- |
-| Today | Choose a destination manually. Compare the current forecast, last observation and official warnings. Check the last bus and lesson changes. |
-| Map | Open an approved area map or accessible facility list. Find the meeting point, rental desk and patrol. Keep operating status separately dated. |
-| Learn | Resume a lesson, read a low-data Hindi or English guide, review the packing list and prepare questions for an instructor. |
-| Saved | Download or delete one trip pack. Show its size, download time, source dates and what needs a connection. |
-| Help | Read the emergency number and access local contacts. Offer a user-controlled location preview only after review. AIP cannot dispatch responders. |
-
-Test a guest trip on a low-cost Android phone and an iPhone first. Compare an installable web version with native development using offline startup, access with one hand, storage loss and battery use. Consider optional accounts only when learners need cross-device progress or a real course provider needs enrolment. Separate self-reported progress from assessed qualifications.
+The [source notes](../mobile/src/data/README.md) document coverage and expiry. Community geometry cannot establish operating status. Run the [device checks](../mobile/tests/README.md) before a pilot. Verify that people recognise missing data, can reopen maps offline and understand that Help cannot dispatch responders.

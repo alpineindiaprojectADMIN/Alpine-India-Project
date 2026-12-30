@@ -1,25 +1,53 @@
 # AIP Mobile · Android and iPhone
 
-**Stage 0 · Planning.** This folder contains the development plan, test scenarios and a proposed source layout. There is no installable app or mobile build command yet. The [website](../README.md) runs independently.
+**v0.1 · Resort prototype.** Try Gulmarg, Auli and Solang Valley in a shared Expo and React Native app. The [website](../README.md) runs independently. Weather is modelled, community maps are incomplete and Help is simulated. Never use this prototype for navigation, safety decisions or emergency calls.
 
 [Development stages](docs/roadmap.md) · [Data sources](src/data/README.md) · [Device tests](tests/README.md) · [Prototype issue #49](https://github.com/alpineindiaprojectADMIN/Alpine-India-Project/issues/49)
 
-## First trip
+## Try the local preview
 
-A rider prepares on Wi-Fi, saves Gulmarg and reopens the trip with no reception. They can see which information is still current, find a meeting point and reach Help without signing in or sharing their location.
+Use Node 22.22.2 or later in the 22.x series and npm. From the repository root run the following commands in one terminal.
+
+```sh
+cd mobile
+npm ci --ignore-scripts --no-audit
+npm run build:web
+npm run preview
+```
+
+Open [the local preview](http://127.0.0.1:4175/) on the same computer. The server binds to the loopback address and serves only the mobile export. Use a dedicated origin for this demo because the service worker caches the full app at the origin root. Stop with Ctrl+C.
+
+If an older preview still shows the trip checklist, open [the resort preview](http://127.0.0.1:4175/resorts.html) once while the server is running. Refresh any older tabs. This keeps favourites in place. Subsequent page loads check the server for updated HTML and use the last complete export offline.
+
+1. Open **Resorts**, choose an area and mark a favourite. Use **Change resort** to switch.
+2. Load a forecast and switch between **Resort** and **Upper lift**. Each card shows its model altitude, temperature and snow depth. Swipe the week or use the arrows. Compare gold sunshine bars, blue snowfall bars and hourly temperature extremes. Tap a day for its sunshine chart and two-hour details in India time.
+3. On **Map**, compare the next 6, 12, 24 or 48 hours of snowfall at the selected altitude. Filter lifts and pistes or select a feature from the list. Solang Valley has only a ropeway in this extract. Satellite imagery opens externally.
+4. Choose **Ride together** on Forecast, pick a date and preview an invitation. People can reply in your own chat. Cancel the share sheet when testing.
+5. Wait for offline readiness in **Resorts**. Reopen the app offline to check maps and favourites. Forecasts need connectivity after restart. **Clear local data** also removes earlier demo trip notes.
+
+[Home](docs/previews/Home.png) · [Forecast](docs/previews/Forecast.png) · [Week](docs/previews/Week.png) · [Two-hour detail](docs/previews/Details.png) · [Map](docs/previews/Map.png) · [Resorts](docs/previews/Resorts.png) · [Invitation](docs/previews/Ride.png) · [Help](docs/previews/Help.png)
+
+Illustrative capture from 30 December 2026 IST. Hourly [Open-Meteo](https://open-meteo.com/) model data aggregated for display under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Map © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL.
+
+## Native development and release
+
+Run `npm start` inside `mobile/` for the Expo development server, or `npm run web` for browser development. Offline cold starts in the browser require the export above. Use compatible releases of Expo Go and the Expo SDK. [Expo’s device instructions](https://docs.expo.dev/get-started/start-developing/) cover the QR code and matching Expo account sign-in for physical iPhones. An Expo Go session depends on the development server. Verify offline cold starts in a standalone build on both platforms before a pilot.
+
+`npm run build:native` exports Android and iOS JavaScript bundles and assets under `build/native/`. Signing, device builds, distribution and store accounts are separate later steps. No AWS service, API key or paid account is required for the local browser tests. See [Apple membership](https://developer.apple.com/programs/whats-included/) and [Play Console registration](https://support.google.com/googleplay/android-developer/answer/6112435?hl=en) before release.
+
+## Source layout
 
 | Area | Folder | First task |
 | --- | --- | --- |
-| Navigation | [src/app](src/app/) | Four tabs with a persistent Help action. Keep screen logic in the feature folders. |
-| Today | [src/features/today](src/features/today/) | Compare snow on the ground, recent snowfall, forecast and remaining daylight. |
+| Navigation | [src/app](src/app/) | Three tabs with persistent Help, local preferences and on-demand forecasts. |
+| Forecast | [src/features/today](src/features/today/) | Review snow, sunshine and wind by date and prepare an invitation. |
 | Map | [src/features/map](src/features/map/) | Switch between an area map and a list of facilities with the same filters. |
-| Explore | [src/features/explore](src/features/explore/) | Choose a destination, open its sources and reach Learn. |
-| Saved | [src/features/saved](src/features/saved/) | Save, refresh or delete one trip, including a checklist and meeting point. |
-| Help | [src/features/help](src/features/help/) | Show reviewed emergency contacts offline. Simulate calls in all tests. |
+| Resorts | [src/features/explore](src/features/explore/) | Choose an area, manage favourites and try the learning question. |
+| Help | [src/features/help](src/features/help/) | Simulate help actions without placing calls. |
 | Shared controls | [src/ui](src/ui/) | Use large touch targets and readable text labels for state, time and source. |
 | Data and storage | [src/data](src/data/) | Validate incoming data and expire time-sensitive information. |
 | Media | [assets](assets/) | Keep approved mobile assets with attribution and reuse rights. |
-| Testing | [tests](tests/) | Run the same fictional trip on both platforms. |
+| Testing | [tests](tests/) | Compare forecast, map and offline behaviour across platforms. |
 
 ## Start contributing
 
@@ -31,4 +59,4 @@ A rider prepares on Wi-Fi, saves Gulmarg and reopens the trip with no reception.
 
 GitHub Pages excludes `mobile/`. Everything committed here remains visible on GitHub, and a local web server started at the repository root may serve it. Use no credentials or private submissions.
 
-Keep the website's root package, lockfile, generator and public files in place. Add mobile dependencies, a separate lockfile, build commands and mobile tests here when the prototype starts. Generate native projects only if the chosen build requires them. Keep the website independent of mobile tooling.
+Keep the website's root package, lockfile, generator and public files in place. Mobile dependencies have a separate lockfile. The web tests reuse the repository's Playwright and axe installation. The mobile copy of the AIP mark and ridge still follows the [existing media guidelines](../CONTRIBUTING.md#content-and-media). Inter comes from the installed font package. The offline preview includes its licence at `/inter-license.txt`.

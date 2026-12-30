@@ -2,7 +2,7 @@
 
 [Folder guide](../README.md) · [Device checks](../tests/README.md) · [Mountain information](../../docs/mountain-day.md)
 
-**Current stage · 0, planning.** The first decision is what a rider needs after losing reception. No mobile feature has shipped. These milestones describe proposed scope. Move to the next stage when its checks pass and link the evidence here.
+**v0.1 · Stage 1 prototype in review.** The [three-resort preview](../README.md) is available locally. Interviews, operator review and physical device comparisons remain open. No mobile feature has shipped.
 
 ```mermaid
 flowchart LR
@@ -20,11 +20,11 @@ flowchart LR
 
 **Ready when** the critical offline tasks and missing sources are documented. Fictional prototypes can proceed while permissions are pending.
 
-## 1 · Test the first trip
+## 1 · Test resort selection and conditions
 
-- [ ] Compare an installable web prototype and a native prototype using the [same trip](../tests/fixtures/README.md). React Native, Expo and TypeScript are the initial native candidates. Compare MapLibre for maps and SQLite for local storage before adding dependencies.
-- [ ] Test Today, Map, Explore and Saved. Keep Help visible on every tab. [#49](https://github.com/alpineindiaprojectADMIN/Alpine-India-Project/issues/49) originally proposed Learn as a tab. Try Learn inside Explore and compare how easily people can find a lesson.
-- [ ] Use guest access, manual area selection and fictional data. Test a cold start offline, large text, one-handed navigation and deleting a saved trip.
+- [ ] Compare the web and native Expo builds using the [same forecast scenario](../tests/fixtures/README.md). Test the on-demand model feed separately for all three resorts.
+- [ ] Test Forecast, Map and Resorts. Check how easily riders find Help, favourites and the Learn question. Compare the layout with the guest tasks in [#49](https://github.com/alpineindiaprojectADMIN/Alpine-India-Project/issues/49).
+- [ ] Check both model elevations, daily sunshine and snow bars, two-hour details, offline maps, storage loss, large text, private invitation previews and clearing favourites without an account.
 
 **Ready when** testers on a budget Android phone and an iPhone complete the [device checks](../tests/README.md). Record the platform choice, trade-offs and any unresolved accessibility issues.
 
@@ -32,10 +32,10 @@ flowchart LR
 
 | Feature | First deliverable | Evidence needed |
 | --- | --- | --- |
-| Today | Snow depth, fresh snow over 24, 48 and 72 hours, most recent snowfall, next 24 hours, seven-day outlook, temperature, wind and visibility. Separate sunrise, sunset, daylight remaining and forecast sunshine. | Check units, area, elevation, missing hours, timestamps and expiry. Label observations and model estimates separately. [#43](https://github.com/alpineindiaprojectADMIN/Alpine-India-Project/issues/43) |
+| Forecast | Snow depth, fresh snow over 24, 48 and 72 hours, most recent snowfall, next 24 hours, seven-day outlook, temperature, wind and visibility. Separate sunrise, sunset, daylight remaining and forecast sunshine. | Check units, area, elevation, missing hours, timestamps and expiry. Label observations and model estimates separately. [#43](https://github.com/alpineindiaprojectADMIN/Alpine-India-Project/issues/43) |
 | Map and lifts | Show the facility list first. Add a map with operator grades, marked runs, beginner areas, lift status and accessible facilities when cleared. | Operator permission, current season, source date, offline rights and local review. Fall back to the list when the map is unavailable. [#45](https://github.com/alpineindiaprojectADMIN/Alpine-India-Project/issues/45) |
 | Official warnings | Link to the issuer. Show a danger level only when the original bulletin matches the area, elevation and time window. | Qualified review of coverage, source and expiry. Missing or expired coverage remains unknown. [#44](https://github.com/alpineindiaprojectADMIN/Alpine-India-Project/issues/44) |
-| Saved | One removable trip pack with source dates, size, refresh time, packing list, meeting point, local lesson reminder and printable fallback. | Reopen without reception, expire old reports, recover after storage loss and delete everything locally. |
+| Ride together | Prepare a resort and date invitation for a private chat. | Check cancellation and accessibility. Confirm users know where to reply and that AIP stores no guest list. |
 | Help | Show verified contacts and a manual landmark option. Offer a location preview only on request, with accuracy, time and an explicit sharing action. | Review with local responders, test denied permissions and simulate the dialler. AIP cannot dispatch help or confirm a connection. [#47](https://github.com/alpineindiaprojectADMIN/Alpine-India-Project/issues/47) |
 
 **Ready when** a local reviewer has checked the pilot content, users can tell stale reports from current ones, and Help works without an account or GPS. Omit unapproved layers and contacts.
@@ -46,7 +46,7 @@ flowchart LR
 - [ ] Run the [device matrix](../tests/README.md) with the selected implementation. Test limited storage, unreliable connections, Hindi and English labels, battery use and accessibility. Coordinate learning resources with [#51](https://github.com/alpineindiaprojectADMIN/Alpine-India-Project/issues/51).
 - [ ] Review location permissions, data deletion, updates and rollback. Obtain owner approval before distributing a build. Track defects without collecting personal trip records.
 
-**Ready when** both platforms pass the offline trip, safety wording has qualified review and release blockers have an owner. Review a public store release separately.
+**Ready when** both platforms pass the offline checks, safety wording has qualified review and release blockers have an owner. Review a public store release separately.
 
 ## 4 · Expand coverage and alerts
 
@@ -55,6 +55,8 @@ Evaluate licensed offline maps, dated webcam images [#46](https://github.com/alp
 **Ready when** each proposed feed has a responsible publisher, reuse terms, expiry rules, a fallback and a tested withdrawal process. Review any backend, costs and privacy changes separately.
 
 ## 5 · Explore touring and community reports
+
+Before adding in-app ride groups, evaluate identity, participant consent, joining and leaving, moderation, reporting and deletion. Keep the private chat option available without an account.
 
 Start with private, user-controlled tracks, GPX import and export, distance and elevation profiles. Keep marked pistes separate from ski touring, splitboarding and backcountry routes. Support filters for activity, local grade, terrain, length, ascent, source and offline availability. Coordinate boundary education with [#48](https://github.com/alpineindiaprojectADMIN/Alpine-India-Project/issues/48).
 
