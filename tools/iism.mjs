@@ -22,7 +22,7 @@ const hero = `<div class="band dark guide-hero"><div class="page-width">
 <p class="lead">Thinking of spending 14 days at the Indian Institute of Skiing and Mountaineering (IISM)? Check the costs and entry rules, then see what past students remember about training in Gulmarg.</p>
 <nav class="jump" aria-label="On this page"><a href="#summary">Fees</a> <a href="#booking">How to apply</a> <a href="#costs">Trip budget</a> <a href="#travel">Travel</a> <a href="#day">A training day</a> <a href="#skills">Skills</a> <a href="#living">Campus life</a> <a href="#packing">Packing list</a></nav>
 </div>
-<figure><img src="/assets/images/iism-campus.jpg" width="1600" height="1200" alt="The IISM building in Gulmarg, with green roofs, seen across a field of snow" /><figcaption>Photo: Sai Kumar</figcaption></figure></div>`;
+<figure><img src="/assets/images/iism-campus.jpg" width="1600" height="1400" alt="The IISM building in Gulmarg, with green roofs, seen across a field of snow" /><figcaption>Photo: Sai Kumar</figcaption></figure></div>`;
 
 const summary = part(
   "Course fees",
