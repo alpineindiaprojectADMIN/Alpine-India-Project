@@ -1,11 +1,15 @@
 // Served only from /app/worker.js. Never take control of the website.
 const base = new URL("/app/", self.location.origin);
 const prefix = "aip-resort-beta-";
-const version = prefix + "f3ffb1a52ac4c11dada7";
+const version = prefix + "1c3eb30b3aaed59f13b5";
 const assets = [
   "Inter_400Regular.ttf",
   "Inter_700Bold.ttf",
   "Inter_800ExtraBold.ttf",
+  "auli-satellite.jpg",
+  "auli-terrain.jpg",
+  "gulmarg-satellite.jpg",
+  "gulmarg-terrain.jpg",
   "icon-180.png",
   "icon-192.png",
   "icon-512.png",
@@ -13,9 +17,11 @@ const assets = [
   "inter-license.txt",
   "logo.png",
   "manifest.webmanifest",
-  "mobile.js?v=f19e39264e6976a8",
+  "mobile.js?v=71c0c9fd39fffa7a",
   "notices.txt",
-  "ridge.jpg"
+  "ridge.jpg",
+  "solang-satellite.jpg",
+  "solang-terrain.jpg"
 ].map(name => new URL(name, base).href);
 self.addEventListener("install", event => {
   event.waitUntil((async () => {

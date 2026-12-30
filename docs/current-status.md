@@ -9,7 +9,7 @@
 
 ## Mobile planning
 
-[AIP Mobile v0.3](../mobile/README.md) has an [installable web beta](https://alpineindiaproject.com/app/) for Gulmarg, Auli and Solang Valley. It offers [optional weather alerts](../mobile/alerts/README.md), offline weather summaries, forecasts at two model elevations, daily sunshine and snow comparisons, offline community maps, favourites, private ride invitations and simulated Help. The web beta includes [optional usage counts](analytics.md#mobile-beta) with private reporting. Physical device testing and native store distribution remain pending.
+[AIP Mobile v0.4](../mobile/README.md) has an [installable web beta](https://alpineindiaproject.com/app/) for Gulmarg, Auli and Solang Valley. It offers [optional weather alerts](../mobile/alerts/README.md), offline weather summaries, forecasts at two model elevations, daily sunshine and snow comparisons, [offline terrain and dated satellite maps](../mobile/cartography/README.md), favourites, private ride invitations and simulated Help. The web beta includes [optional usage counts](analytics.md#mobile-beta) with private reporting. Physical device testing and native store distribution remain pending.
 
 ## Follow-up checks
 

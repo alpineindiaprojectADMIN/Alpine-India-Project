@@ -1,6 +1,6 @@
 # AIP Mobile · Android and iPhone
 
-**v0.3 · Weather beta.** Try Gulmarg, Auli and Solang Valley in a shared Expo and React Native app. The [website](../README.md) runs independently. Weather is modelled, community maps are incomplete and Help is simulated. Never use this prototype for navigation, safety decisions or emergency calls.
+**v0.4 · Mountain maps.** Try Gulmarg, Auli and Solang Valley in a shared Expo and React Native app. The [website](../README.md) runs independently. Weather is modelled, community maps are incomplete and Help is simulated. Never use this prototype for navigation, safety decisions or emergency calls.
 
 [Development stages](docs/roadmap.md) · [Data sources](src/data/README.md) · [Device tests](tests/README.md) · [Prototype issue #49](https://github.com/alpineindiaprojectADMIN/Alpine-India-Project/issues/49)
 
@@ -11,6 +11,12 @@ Open [AIP Mobile](https://alpineindiaproject.com/app/) on a phone. In Safari on 
 The browser stores favourites on the device and caches the app, maps and fonts. Clearing site data or device storage pressure can remove them. Weather needs an internet connection. Help is simulated. See [the release process](../docs/deployment.md#mobile-web-beta) for browser checks and rollback.
 
 The published web beta offers [optional counts](../docs/analytics.md#mobile-beta). Change your choice or tap a feedback button in **Resorts**. The local preview and native builds do not send counts.
+
+## Explore a mountain
+
+Open **Map** and switch between shaded **Terrain** and dated **Satellite** imagery. Select a lift or piste to fit the view to it. Use **Hide labels** for a clear view. Tap elsewhere for approximate elevation. Drag, pinch or use the zoom buttons. On the web, focus the map and use arrow keys and plus or minus. **Expand** opens a larger view with landscape controls.
+
+**My location** requests a single foreground fix on demand. AIP displays it locally for up to a minute. AIP never records a track or sends the fix to analytics, maps or weather services. The map remains usable when permission is denied. Only use it for orientation. Coverage is incomplete. See [map credits and limits](cartography/README.md).
 
 ## Refresh and alerts
 
@@ -36,13 +42,13 @@ If an older preview still shows the trip checklist, open [the resort preview](ht
 
 1. Open **Resorts**, choose an area and mark a favourite. Use **Change resort** to switch.
 2. Load a forecast and switch between **Resort** and **Upper lift**. Each card shows its model altitude, temperature and snow depth. Swipe the week or use the arrows. Compare gold sunshine bars, blue snowfall bars and hourly temperature extremes. Tap a day for its sunshine chart and two-hour details in India time.
-3. On **Map**, compare the next 6, 12, 24 or 48 hours of snowfall at the selected altitude. Filter lifts and pistes or select a feature from the list. Solang Valley has only a ropeway in this extract. Satellite imagery opens externally.
+3. On **Map**, compare the next 6, 12, 24 or 48 hours of snowfall at the selected altitude. Filter lifts and pistes or select a feature from the list. Solang Valley has only a ropeway in this extract. Satellite images are built in. The Google Maps link opens separately.
 4. Choose **Ride together** on Forecast, pick a date and preview an invitation. People can reply in your own chat. Cancel the share sheet when testing.
 5. Wait for offline readiness in **Resorts**. Reopen the app offline to check maps and favourites. Forecasts need connectivity after restart. **Clear local data** also removes earlier demo trip notes.
 
-[Home](docs/previews/Home.png) · [Forecast](docs/previews/Forecast.png) · [Week](docs/previews/Week.png) · [Two-hour detail](docs/previews/Details.png) · [Map](docs/previews/Map.png) · [Resorts](docs/previews/Resorts.png) · [Invitation](docs/previews/Ride.png) · [Help](docs/previews/Help.png)
+[Home](docs/previews/Home.png) · [Forecast](docs/previews/Forecast.png) · [Week](docs/previews/Week.png) · [Two-hour detail](docs/previews/Details.png) · [Terrain](docs/previews/Map.png) · [Satellite](docs/previews/MapSatellite.png) · [Resorts](docs/previews/Resorts.png) · [Invitation](docs/previews/Ride.png) · [Help](docs/previews/Help.png)
 
-Illustrative capture from 30 December 2026 IST. Hourly [Open-Meteo](https://open-meteo.com/) model data aggregated for display under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Map © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL.
+Illustrative capture from 30 December 2026 IST. Hourly [Open-Meteo](https://open-meteo.com/) model data aggregated for display under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Map previews include [modified Copernicus terrain and Sentinel-2 imagery](cartography/README.md#data-credits). Map © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL.
 
 ## Native development and release
 

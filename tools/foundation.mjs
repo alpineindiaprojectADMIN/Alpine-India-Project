@@ -145,6 +145,11 @@ const transparency =
         "analytics",
       ]] : []),
       [
+        "Resort maps and location",
+        "The mobile app includes offline terrain and dated satellite views. Use My location to request a single position from your device. AIP shows the fix on the resort map for up to a minute. AIP does not save it, send it to a server or use it for weather or analytics. Location is optional. Your device or browser may use its own location services. External maps open separately.",
+        "mobile-maps",
+      ],
+      [
         "Weather and phone alerts",
         "The mobile app saves forecasts and alert choices on this device. Forecasts expire within 30 minutes. You can view an older copy for up to a day. A refresh sends two fixed resort points and your IP address to Open-Meteo. Auto-refresh is optional. Phone notifications are a separate choice. Cloudflare stores a private browser subscription, selected resort and alert settings for 90 days from your last save. Your browser’s push service delivers the messages. Use Weather alerts &amp; refresh to remove phone alerts before clearing browser data. Delivery can fail. These model estimates cannot replace official warnings.",
         "mobile-weather",
