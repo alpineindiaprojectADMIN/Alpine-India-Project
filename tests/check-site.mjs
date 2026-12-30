@@ -10,7 +10,10 @@ const domain = "alpineindiaproject.com";
 assert.equal(readFileSync("CNAME", "utf8").trim(), domain, "Unexpected Pages domain");
 const tracked = new Set(execFileSync("git", ["ls-files", "-z"], { encoding: "utf8" }).split("\0"));
 const origin = "https://" + domain;
-const pages = [...tracked].filter((path) => path.endsWith(".html"));
+// The app is installed under a separate scope. It stays out of search and analytics.
+const beta = "app/index.html";
+assert(tracked.has(beta));
+const pages = [...tracked].filter((path) => path.endsWith(".html") && path !== beta);
 assert(pages.includes("index.html"), "Missing home page");
 
 function* attributes(node) {
@@ -18,6 +21,28 @@ function* attributes(node) {
   for (const child of node.childNodes ?? []) yield* attributes(child);
 }
 
+const shell = [...attributes(parse(readFileSync(beta, "utf8")))];
+assert(shell.some(a => a.name === "robots" && a.content === "noindex"));
+assert(shell.some(a => a.rel === "manifest" && a.href === "/app/manifest.webmanifest"));
+assert(shell.some(a => a["http-equiv"] === "Content-Security-Policy" && a.content.includes("script-src 'self'")));
+assert(!shell.some(a => a["data-cf-beacon"] || a.name === "google-site-verification"));
+const manifest = JSON.parse(readFileSync("app/manifest.webmanifest", "utf8"));
+for (const key of ["id", "scope", "start_url"]) assert.equal(manifest[key], "/app/");
+assert.equal(manifest.display, "standalone");
+for (const size of [192, 512]) {
+  const icon = manifest.icons.find(a => a.sizes === size + "x" + size);
+  assert.equal(icon.src, "/app/icon-" + size + ".png");
+  const png = readFileSync(icon.src.slice(1));
+  assert.equal(png.readUInt32BE(16), size);
+  assert.equal(png.readUInt32BE(20), size);
+}
+for (const item of [...shell, ...manifest.icons]) {
+  const ref = item.href || item.src;
+  if (!ref) continue;
+  const url = new URL(ref, origin);
+  assert(url.origin === origin && url.pathname.startsWith("/app/") && tracked.has(url.pathname.slice(1)), "Unexpected app resource");
+}
+assert(tracked.has("app/worker.js"));
 const titles = new Set();
 const descriptions = new Set();
 const brand = "Alpine India Project";

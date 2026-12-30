@@ -10,6 +10,7 @@
     "typecheck": "tsc --noEmit",
     "test": "node --experimental-strip-types --test tests/*.test.mjs",
     "build:web": "expo export --platform web && node scripts/offline.mjs",
+    "build:pages": "npm run build:web && node scripts/pages.mjs",
     "preview": "node scripts/preview.mjs",
     "test:web": "playwright test --config playwright.config.mjs",
     "build:native": "expo export --platform ios --platform android --output-dir build/native"
@@ -31,6 +32,7 @@
     "react-native-web": "0.21.4"
   },
   "devDependencies": {
+    "@expo/image-utils": "0.12.7",
     "@types/react": "~19.3.0",
     "typescript": "~6.0.3"
   }

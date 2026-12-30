@@ -4,6 +4,12 @@
 
 [Development stages](docs/roadmap.md) · [Data sources](src/data/README.md) · [Device tests](tests/README.md) · [Prototype issue #49](https://github.com/alpineindiaprojectADMIN/Alpine-India-Project/issues/49)
 
+## Install the web beta
+
+Open [AIP Mobile](https://alpineindiaproject.com/app/) on a phone. In Safari on iPhone, tap Share and choose **Add to Home Screen**. In Chrome on Android, open the browser menu and choose **Add to Home screen** or **Install app**. Open the installed app online first. Go to Resorts and wait for **Preview ready offline** before disconnecting.
+
+The browser stores favourites on the device and caches the app, maps and fonts. Clearing site data or device storage pressure can remove them. Weather needs an internet connection. Help is simulated. See [the release process](../docs/deployment.md#mobile-web-beta) for browser checks and rollback.
+
 ## Try the local preview
 
 Use Node 22.22.2 or later in the 22.x series and npm. From the repository root run the following commands in one terminal.
@@ -57,6 +63,6 @@ Run `npm start` inside `mobile/` for the Expo development server, or `npm run we
 
 ## Website boundary
 
-GitHub Pages excludes `mobile/`. Everything committed here remains visible on GitHub, and a local web server started at the repository root may serve it. Use no credentials or private submissions.
+GitHub Pages excludes `mobile/`. Only the reviewed static export under [app](../app/) is served to visitors. Its worker and installed app scope are limited to `/app/`. Everything committed here remains visible on GitHub, and a local web server started at the repository root may serve it. Use no credentials or private submissions.
 
 Keep the website's root package, lockfile, generator and public files in place. Mobile dependencies have a separate lockfile. The web tests reuse the repository's Playwright and axe installation. The mobile copy of the AIP mark and ridge still follows the [existing media guidelines](../CONTRIBUTING.md#content-and-media). Inter comes from the installed font package. The offline preview includes its licence at `/inter-license.txt`.

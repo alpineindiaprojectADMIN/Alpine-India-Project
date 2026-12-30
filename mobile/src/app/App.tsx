@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { AppState, BackHandler, Image, Pressable, ScrollView, StatusBar, View } from "react-native";
+import { AppState, BackHandler, Image, Platform, Pressable, ScrollView, StatusBar, View } from "react-native";
 import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 import { Compass, Map as MapIcon, MountainSnow, Phone } from "lucide-react-native";
 import { useFonts } from "expo-font";
@@ -148,6 +148,17 @@ function Companion() {
               <T size={13} tone={c.muted}>
                 {cache}
               </T>
+              {Platform.OS === "web" && (
+                <View style={{ gap: 6 }}>
+                  <T heading size={19}>Add AIP to your home screen</T>
+                  <T size={14}>iPhone · In Safari, tap Share, then Add to Home Screen.</T>
+                  <T size={14}>Android · In Chrome, open the menu and choose Add to Home screen or Install app.</T>
+                  <T size={13} tone={c.muted}>
+                    Open the app once while connected and wait for offline readiness. Maps and favourites
+                    work offline. Forecasts need a connection. Help is a simulation.
+                  </T>
+                </View>
+              )}
               {clear && (
                 <T>Remove favourites, the selected resort and any local notes from the older demo?</T>
               )}
