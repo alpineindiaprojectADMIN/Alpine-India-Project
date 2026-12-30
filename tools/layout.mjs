@@ -56,6 +56,7 @@ const other = {
   "respect-the-mountains": "Respect the mountains",
   conditions: "Weather and warnings",
   training: "Training institutes",
+  "iism-course": "IISM course guide",
   roadmap: "Roadmap",
   progress: "Progress",
   transparency: "Transparency",

@@ -42,6 +42,9 @@ export const sources = {
     "IISM registration instructions",
     "https://admission.iismgulmarg.in/Admission_instructions.aspx",
   ],
+  clothing: ["IISM clothing list", "https://iismgulmarg.in/gen_instruction.html"],
+  hostel: ["IISM hostel rules", "https://www.iismgulmarg.in/Hostel_rules.html"],
+  reach: ["IISM travel directions", "https://iismgulmarg.in/how_to_reach.html"],
   jispa: ["ABVIMAS Jispa centre", "https://www.abvimas.org/center/jispa/"],
   helmet: [
     "NSAA helmet guidance",
@@ -51,8 +54,8 @@ export const sources = {
 const jk = "Jammu and Kashmir",
   hp = "Himachal Pradesh",
   uk = "Uttarakhand";
-const gulmargFees =
-  "Gulmarg skiing and snowboarding, 2026–27 · ₹10,000 up to age 25 and ₹20,000 above 25. Instructor courses have separate terms.";
+export const gulmargFees =
+  "Gulmarg skiing and snowboarding, 2026–27 · ₹10,000 if you’re under 25, ₹20,000 if you’re 25 or over. Instructor courses have separate terms.";
 const solangFees =
   "Basic skiing · ₹16,000 for Indians and ₹54,300 for international participants on the course page. Confirm the session rate.";
 const training = "Training location",

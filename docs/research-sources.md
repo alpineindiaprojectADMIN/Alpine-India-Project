@@ -73,6 +73,23 @@ One visitor action sends one request for 11 variables and 14 days. [Open-Meteo�
 
 No same-day operator reports were verified for this release. Revisit the inventory in season and on any correction. Verify each new [operating notice](mountain-day.md) separately. The latest snowfall interval uses the model's hourly series and can include trace amounts. It cannot establish a measured surface layer or piste coverage.
 
+## Gulmarg course costs · 30 December 2026
+
+| Source | What it supports |
+| --- | --- |
+| [IISM programme](https://iismgulmarg.in/Course_Schedule.html) and [admission](https://iismgulmarg.in/admission.html) | The 2026–27 Gulmarg fee by age. Admission states that the fee includes boarding, lodging, training and ski equipment. |
+| [Registration instructions](https://admission.iismgulmarg.in/Admission_instructions.aspx) | Arrival and departure rules, staying on campus, the medical certificate and alternative activities without snow. |
+| [Clothing list](https://iismgulmarg.in/gen_instruction.html) and [directions](https://iismgulmarg.in/how_to_reach.html) | Items students bring. Winter vehicle changes at Tangmarg. |
+| [Hostel rules](https://www.iismgulmarg.in/Hostel_rules.html) | The ban on personal heaters and the advice to lock up valuables. |
+
+The admission page allows a refund if a course is cancelled. The registration instructions rule out refunds in all circumstances. The page therefore states neither. The suggestion to stay in Srinagar the night before is AIP's own. No seat availability is implied.
+
+The schedule says “age upto 25” and “age above 25” without saying which applies after a 25th birthday. A past student reported paying the higher fee at 25. The listing therefore reads “upto 25” as until the 25th birthday. This is an interpretation. Ask IISM to confirm it in writing.
+
+The [alumni guide](../iism-course.html) attributes travel, stay, shopping and lift prices to alumni experience. These are personal reports, not current tariffs. The same applies to the routine, heating times, phone service and equipment issued. Upload limits were read from the application form in November 2026. The registration instructions give 500 KB and image formats only, so the page recommends that size. Stay prices, dorm size and water supply at JKTDC are alumni experience. The [JKTDC listing](https://www.jktdc.co.in/CityHotels.aspx?Cid=3) confirms only that it offers huts and a dormitory in Gulmarg. IISM’s [course page](https://www.iismgulmarg.in/Courses_By_IISM.html) names the three levels but not their skills, so the skills, tests, climbing and lift use are alumni experience. The phone, camera and drone rules are alumni experience, so confirm them with IISM. Confirm the rights to the campus picture before publishing. The slalom race, cross-country event, awards, certificate ceremony and cultural night are alumni experience. The visits to the High Altitude Warfare School and the army museum are alumni experience and depend on time. [Greater Kashmir](https://greaterkashmir.com/kashmir/goc-northern-command-inaugurates-army-museum-in-gulmarg) reports the opening of the Gulmarg Army Museum, Gul-A-Seum. Press reports credit the Army’s Dagger Division and Himalayan Brigade with building it. Gulmarg also has the Kanchenjunga Museum, so confirm with alumni which one students visit. Several packing items, including the snowboarding protection, come from a list shared among students. A local practitioner should review the protection and boot-fit advice. A medical professional should review the medicines advice. The Phase 1 day pass price is the most recent one reported. Flight prices are omitted because students also arrive by train and bus. The [Railways announcement](https://www.newsonair.gov.in/vande-bharat-train-timetable-announced-for-jammu-srinagar-route-service-to-run-6-days-week/) lists Vande Bharat stops at Jammu Tawi, Katra, Banihal and Srinagar. [Kashmir Reader](https://kashmirreader.com/2026/12/18/jammu-srinagar-route-gets-third-vande-bharat-train/) reports a journey of 4 hours 40 minutes on the third service. IISM’s directions page predates this line. Name no student without written consent. A local practitioner still needs to review the helmet, first aid and slope wording.
+
+No official taxi or clothing hire prices for 2026–27 were found. The [approved Gulmarg rate list](https://www.jammukashmircablecar.com/pub/pdf/Gulmarg-Tourism-Ratelist.pdf) expired on 31 March 2026. No official 2026–27 lift tariff was found. Review this section with the IISM listing.
+
 ## Research queue
 
 - Confirm ski venues and dates directly in Sikkim, Tawang, Munsiyari and Lahaul. Check public notices for Ladakh projects, seasonal permits and closures.

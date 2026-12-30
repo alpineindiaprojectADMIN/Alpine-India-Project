@@ -43,7 +43,7 @@ export const lessons =
       [
         "Budget",
         "Ask for separate quotes for lessons, lift access, hire, deposit, accommodation, food and the last road transfer. Compare what a residential course includes against daily prices. " +
-          link("/training.html", "See course fee examples"),
+          link("/iism-course.html#costs", "See what a Gulmarg course costs"),
       ],
       [
         "On arrival",
