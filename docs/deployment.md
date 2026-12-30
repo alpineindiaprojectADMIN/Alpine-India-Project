@@ -11,7 +11,7 @@ The local static build is the production page output. GitHub’s separate Pages 
 
 ## Mobile web beta
 
-The [web beta](https://alpineindiaproject.com/app/) uses the same GitHub Pages deployment as the website. The mobile source and native builds stay excluded. Only `app/` is the public beta. The app has no analytics and stays out of the sitemap. Its worker handles only its own static files. Model forecasts are requested directly from Open-Meteo by the visitor and are never stored by the worker.
+The [web beta](https://alpineindiaproject.com/app/) uses the same GitHub Pages deployment as the website. The mobile source and native builds stay excluded. Only `app/` is the public beta. The app stays out of the sitemap. [Optional mobile counts](analytics.md#mobile-beta) use a separately deployed Worker. Its worker handles only its own static files. Model forecasts are requested directly from Open-Meteo by the visitor and are never stored by the worker.
 
 1. From `mobile/`, run `npm ci --ignore-scripts --no-audit`, `npm run typecheck`, `npm test`, `npm run build:pages` and `npm run test:web`. Review the generated files under `app/` and their licences. Rebuild for each beta release. The website generator does not change them.
 2. Check the original app source, generated bundle and any new external connections together. The privacy scan accepts only the three reviewed Inter files at their exact names and SHA-256 checksums. Verify the source package and licence before changing these. Stage only the intended changes, then run the root release checks above.

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { signal } from "../data/metrics";
 import { resorts, type ResortID } from "../data/resorts";
 import { forecastURL, parsePair, type ForecastPair } from "../data/weather";
 
@@ -19,6 +20,7 @@ export function useForecast(id: ResortID, now: number) {
   }, [id]);
 
   async function load() {
+    void signal("forecast");
     const point = resorts[id];
     active.current?.abort();
     const task = new AbortController();

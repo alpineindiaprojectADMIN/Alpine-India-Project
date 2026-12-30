@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { ImageBackground, View } from "react-native";
 import { LinearGradient } from "expo-linear-gradient";
 import { RefreshCw, Snowflake, Map as MapIcon, ChevronDown } from "lucide-react-native";
@@ -22,6 +22,7 @@ export function Today({
   loading,
   error,
   load,
+  counts,
   onMap,
   onSwitch,
   toggle,
@@ -35,6 +36,7 @@ export function Today({
   loading: boolean;
   error: string;
   load: () => void;
+  counts: ReactNode;
   onMap: () => void;
   onSwitch: () => void;
   toggle: () => void;
@@ -160,6 +162,7 @@ export function Today({
         />
       )}
       <Button icon={MapIcon} label="Pistes and lifts" onPress={onMap} />
+      {counts}
       <Ride id={id} now={now} />
       <T tone={c.muted} size={13}>
         Open-Meteo · Model estimates, aggregated in IST. Conditions can vary by slope and altitude. Lift

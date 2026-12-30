@@ -25,9 +25,11 @@ flowchart LR
     D["GoDaddy DNS"] -->|Site address| C
     C -->|Visitor requests area forecast| E["Open-Meteo"]
     E -->|Forecast data| C
+    C -->|Mobile beta opt-in| F["Cloudflare Worker"]
+    F -->|Daily totals| G["D1"]
 ```
 
-The browser resolves [alpineindiaproject.com](https://alpineindiaproject.com/) through DNS, then requests the page and media from GitHub Pages. The site loads the Inter typeface from Google Fonts. [Cloudflare Web Analytics](analytics.md) measures visits and page performance on every page except Share an idea and Respect the mountains. The homepage also contains a static Google Search Console verification tag. On the [weather page](../conditions.html#forecast), the browser contacts Open-Meteo when a visitor requests a forecast. The page validates the response before displaying it. Social, support, video and official warning links open external sites. The [Academy](mountain-day.md) can save watched video IDs in browser storage with permission. The repository contains no application server, checkout or database.
+The browser resolves [alpineindiaproject.com](https://alpineindiaproject.com/) through DNS, then requests the page and media from GitHub Pages. The site loads the Inter typeface from Google Fonts. [Cloudflare Web Analytics](analytics.md) measures visits and page performance on guide pages except Share an idea and Respect the mountains. The homepage also contains a static Google Search Console verification tag. On the [weather page](../conditions.html#forecast), the browser contacts Open-Meteo when a visitor requests a forecast. The page validates the response before displaying it. Social, support, video and official warning links open external sites. The [Academy](mountain-day.md) can save watched video IDs in browser storage with permission. The static guide has no checkout or application database. The [mobile counters](analytics.md#mobile-beta) run separately.
 
 | Component | Configuration |
 | --- | --- |

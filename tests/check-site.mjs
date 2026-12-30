@@ -10,7 +10,7 @@ const domain = "alpineindiaproject.com";
 assert.equal(readFileSync("CNAME", "utf8").trim(), domain, "Unexpected Pages domain");
 const tracked = new Set(execFileSync("git", ["ls-files", "-z"], { encoding: "utf8" }).split("\0"));
 const origin = "https://" + domain;
-// The app is installed under a separate scope. It stays out of search and analytics.
+// The app is installed under a separate scope. It stays out of search and the website analytics beacon.
 const beta = "app/index.html";
 assert(tracked.has(beta));
 const pages = [...tracked].filter((path) => path.endsWith(".html") && path !== beta);
@@ -25,6 +25,7 @@ const shell = [...attributes(parse(readFileSync(beta, "utf8")))];
 assert(shell.some(a => a.name === "robots" && a.content === "noindex"));
 assert(shell.some(a => a.rel === "manifest" && a.href === "/app/manifest.webmanifest"));
 assert(shell.some(a => a["http-equiv"] === "Content-Security-Policy" && a.content.includes("script-src 'self'")));
+assert(shell.some(a => a.content?.includes("connect-src 'self' https://api.open-meteo.com https://aip-mobile-metrics.alpine-india-project.workers.dev/event;")));
 assert(!shell.some(a => a["data-cf-beacon"] || a.name === "google-site-verification"));
 const manifest = JSON.parse(readFileSync("app/manifest.webmanifest", "utf8"));
 for (const key of ["id", "scope", "start_url"]) assert.equal(manifest[key], "/app/");

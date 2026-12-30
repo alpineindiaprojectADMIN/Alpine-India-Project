@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Platform, Share, Text, View } from "react-native";
+import { signal } from "../../data/metrics";
 import { Users } from "lucide-react-native";
 import { resorts, type ResortID } from "../../data/resorts";
 import { dateLabel, indiaTime } from "../../data/weather";
@@ -36,7 +37,7 @@ export function Ride({ id, now }: { id: ResortID; now: number }) {
       setFailed((e as Error).name !== "AbortError");
     }
   }
-  if (!open) return <Button label="Ride together" icon={Users} kind="plain" onPress={() => setOpen(true)} />;
+  if (!open) return <Button label="Ride together" icon={Users} kind="plain" onPress={() => { void signal("ride"); setOpen(true); }} />;
   return (
     <Card>
       <T heading size={20}>
