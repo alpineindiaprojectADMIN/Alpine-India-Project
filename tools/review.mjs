@@ -1,12 +1,12 @@
 import { readFileSync, readdirSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { parse } from "parse5";
-import { places, opportunities, institutes, sources } from "../content/guide.mjs";
+import { places, opportunities, institutes, sources, iismGuide } from "../content/guide.mjs";
 import { tracks } from "../content/mountain.mjs";
 import { verifyListings } from "./evidence.mjs";
 
 const today = new Intl.DateTimeFormat("sv-SE", { timeZone: "Asia/Kolkata" }).format(new Date());
-const count = verifyListings({ places, institutes, opportunities, sources, tracks }, today);
+const count = verifyListings({ places, institutes, opportunities, sources, tracks, iismGuide }, today);
 const reviews = JSON.parse(readFileSync("content/page-reviews.json", "utf8"));
 const pages = readdirSync(".").filter((file) => file.endsWith(".html"));
 const failures = [];

@@ -73,6 +73,20 @@ One visitor action sends one request for 11 variables and 14 days. [Open-Meteo�
 
 No same-day operator reports were verified for this release. Revisit the inventory in season and on any correction. Verify each new [operating notice](mountain-day.md) separately. The latest snowfall interval uses the model's hourly series and can include trace amounts. It cannot establish a measured surface layer or piste coverage.
 
+## Gulmarg ski course guide · 30 December 2026
+
+| Evidence | What the guide can say |
+| --- | --- |
+| [Winter schedule](https://iismgulmarg.in/Course_Schedule.html) and [admissions](https://iismgulmarg.in/admission.html) | The 2026–27 Gulmarg skiing and snowboarding tables list ₹10,000 up to age 25 and ₹20,000 above 25. Use these bands across the four pages. One reported payment cannot change the boundary. Refer individual discrepancies to IISM. Instructor courses have separate terms. |
+| [Registration instructions](https://admission.iismgulmarg.in/Admission_instructions.aspx) | Check the previous course certificate and grades, upload formats and 500 KB limit, payment process, reporting, campus rules, medical certificate, indemnity, included costs and alternative activities. The two admissions pages differ on cancellation refunds. Make no promise and ask for written terms. |
+| [Travel directions](https://iismgulmarg.in/how_to_reach.html) | A winter change at Tangmarg depends on conditions and the vehicle. No road status or guaranteed connection. |
+| [Winter hot water hours](https://www.iismgulmarg.in/hot_water_timing.html) and [hostel rules](https://www.iismgulmarg.in/Hostel_rules.html) | Bathing water is listed for 7–9 am and 8–10 pm. The heater ban is rule 10. The water schedule does not establish room heating hours. |
+| [Clothing list](https://iismgulmarg.in/gen_instruction.html) | The packing checklist selects examples. Confirm quantities and equipment with IISM. |
+
+The [alumni guide](../iism-course.html) labels the routine, activities and personal recollections as alumni experience. Attendance and travel dates were not supplied. The two planning estimates come from the submitted account. Their sum excludes the course and the journey to Srinagar. Obtain current quotes. Pass and rental prices, phone and payment tips, grading, Langlauf, overnight heating, helmets and JKTDC water conditions come from past students and appear under the alumni label or as warnings. IISM and JKTDC have not confirmed them. The guide omits medicine advice and does not say which slopes suit a skier. Require qualified local review before adding safety advice.
+
+The campus photograph was supplied by Sai Kumar and is credited on the page. It was straightened, cropped and brightened, and its location metadata was removed. It replaces the earlier proposed image. Keep any permission records private. Recheck the guide within 30 days and batch notices within seven days. Automated checks cover age bands, source hosts, required references and review dates. Human review still covers live source changes, attribution and consent.
+
 ## Research queue
 
 - Confirm ski venues and dates directly in Sikkim, Tawang, Munsiyari and Lahaul. Check public notices for Ladakh projects, seasonal permits and closures.

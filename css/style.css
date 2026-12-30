@@ -1250,3 +1250,304 @@ nav a[aria-current] {
     width: 100%;
   }
 }
+
+/* IISM alumni guide */
+.guide-hero {
+  position: relative;
+  padding-bottom: 0;
+}
+.guide-hero h1 {
+  max-width: 12ch;
+  font-size: clamp(2.5rem, 4.6vw, 4.2rem);
+}
+.guide-hero figure {
+  position: relative;
+  margin: 36px 0 0;
+}
+.guide-hero img {
+  display: block;
+  width: 100%;
+  height: clamp(220px, 48vw, 420px);
+  object-fit: cover;
+}
+.guide-hero figcaption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  padding: 4px 10px;
+  background: rgb(0 0 0 / 65%);
+  color: white;
+  font-size: 0.75rem;
+}
+.guide-hero .jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 24px;
+  margin-top: 28px;
+}
+.guide-hero .jump a {
+  border: 0;
+  padding: 10px 0;
+}
+.guide .band {
+  padding-block: clamp(36px, 4.5vw, 68px);
+}
+.guide .band:not(.dark) + .band:not(.dark) .page-width {
+  position: relative;
+}
+.guide .band:not(.dark) + .band:not(.dark) .page-width::before {
+  content: "";
+  position: absolute;
+  inset: calc(-1 * clamp(36px, 4.5vw, 68px)) 0 auto;
+  border-top: 1px solid var(--line);
+}
+.guide h2 {
+  font-size: clamp(1.7rem, 2.3vw, 2.1rem);
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  margin-bottom: 20px;
+}
+.guide h3 {
+  font-size: 1.15rem;
+  letter-spacing: -0.012em;
+  line-height: 1.35;
+}
+.guide .guide-body > h3 {
+  margin: 36px 0 8px;
+}
+.guide .guide-body,
+.guide .guide-body p:where(:not(.eyebrow)) {
+  font-size: 1.0625rem;
+  line-height: 1.65;
+}
+.guide .guide-body .meta {
+  font-size: 0.95rem;
+}
+.guide .fees {
+  margin-top: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 56px;
+  margin-bottom: 20px;
+}
+.guide .fees p {
+  margin: 0;
+}
+.guide .fees strong {
+  display: block;
+  font-size: clamp(2.2rem, 4vw, 3.1rem);
+  letter-spacing: -0.045em;
+  line-height: 1.1;
+}
+.guide .points,
+.guide .steps {
+  display: grid;
+  gap: 8px;
+  max-width: 65ch;
+  margin: 18px 0;
+  padding-left: 1.4em;
+}
+.guide .steps {
+  gap: 12px;
+}
+.guide ::marker {
+  color: var(--link);
+  font-weight: 700;
+}
+.guide .skills {
+  gap: 8px 32px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr));
+}
+.guide .pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
+  gap: 28px 48px;
+  margin-top: 28px;
+}
+.guide :is(.warning, .pair, .timeline) h3 {
+  margin-bottom: 4px;
+}
+.guide .pair + p {
+  margin-top: 20px;
+}
+.guide .options {
+  gap: 24px;
+}
+.guide .options > div {
+  background: white;
+  padding: 22px 24px 26px;
+}
+.guide .guide-body .price {
+  color: var(--link);
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.4;
+}
+.guide .alumni-note {
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+.guide .warning {
+  margin-top: 32px;
+  padding: 20px 24px;
+  background: #ffdcab;
+}
+.guide .guide-body > .warning + h3 {
+  margin-top: 36px;
+}
+.guide .cost-table {
+  margin-top: 20px;
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 24px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.guide .cost-table tbody th {
+  font-weight: 400;
+}
+.guide .cost-table caption,
+.guide .cost-table th:first-child {
+  text-align: left;
+}
+.guide .cost-table caption {
+  color: var(--muted);
+  padding-bottom: 10px;
+}
+.guide .cost-table :is(th, td) {
+  padding: 11px 0 11px 12px;
+}
+.guide .cost-table th:first-child {
+  padding-left: 0;
+}
+.guide .cost-table td {
+  white-space: nowrap;
+}
+.guide .cost-table tbody tr {
+  border-top: 1px solid var(--line);
+}
+.guide .guide-body .day-lead {
+  font-size: clamp(1.25rem, 2vw, 1.55rem);
+  line-height: 1.4;
+  max-width: 32ch;
+}
+
+/* One column per half hour from 6 am to 10 pm */
+.guide .day-bar {
+  display: grid;
+  grid-template-columns: repeat(32, 1fr);
+  height: 16px;
+  margin: 26px 0 14px;
+  background: #ffffff2b;
+}
+.guide .snow {
+  background: var(--orange);
+}
+.guide .snow-morning {
+  grid-column: 8 / 14;
+}
+.guide .snow-afternoon {
+  grid-column: 17 / 21;
+}
+.guide .timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.guide .timeline li {
+  display: grid;
+  grid-template-columns: 4.6rem 1fr;
+  gap: 12px;
+  padding: 13px 16px;
+}
+.guide .timeline .on-snow {
+  background: var(--orange);
+  color: var(--ink);
+}
+.guide .time {
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.35;
+  font-variant-numeric: tabular-nums;
+}
+.guide .levels > div {
+  display: grid;
+  grid-template-columns: 8rem minmax(0, 1fr);
+  gap: 4px 16px;
+  border: 0;
+  border-left: 10px solid;
+  padding: 4px 0 4px 18px;
+  margin-bottom: 18px;
+}
+.guide .levels .skills {
+  margin: 0 0 12px;
+}
+.guide .levels .basic {
+  border-color: #2c8a4b;
+}
+.guide .levels .intermediate {
+  border-color: #ee7d1a;
+}
+.guide .levels .advanced {
+  border-color: #c4302b;
+}
+.guide .day-list {
+  margin: 0;
+}
+.guide .day-list legend {
+  font-size: 1.15rem;
+  margin: 0;
+  padding: 0 0 10px;
+}
+.guide .item {
+  font-weight: 400;
+}
+@media (min-width: 961px) {
+  .guide-hero {
+    padding-block: clamp(64px, 7vw, 104px);
+  }
+  .guide-hero :is(.lead, .jump) {
+    max-width: min(44%, 30rem);
+  }
+  .guide-hero figure {
+    position: absolute;
+    inset: 0 0 0 52%;
+    margin: 0;
+  }
+  .guide-hero img {
+    height: 100%;
+  }
+  .guide .page-width {
+    display: grid;
+    grid-template-columns: 15rem minmax(0, 1fr);
+    gap: 64px;
+    align-items: start;
+  }
+  .guide h2 {
+    position: sticky;
+    top: calc(var(--header) + 28px);
+    margin: 0;
+  }
+}
+@media (max-width: 480px) {
+  .guide .cost-table {
+    font-size: 0.875rem;
+    overflow-wrap: normal;
+  }
+  .guide .cost-table :is(th, td) {
+    padding-left: 8px;
+  }
+  .guide .cost-table th:first-child {
+    padding-left: 0;
+  }
+  .guide .levels > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .guide .timeline li {
+    grid-template-columns: 3.6rem 1fr;
+    margin-inline: -12px;
+    padding-inline: 12px;
+  }
+}

@@ -42,6 +42,10 @@ export const sources = {
     "IISM registration instructions",
     "https://admission.iismgulmarg.in/Admission_instructions.aspx",
   ],
+  clothing: ["IISM clothing list", "https://iismgulmarg.in/gen_instruction.html"],
+  water: ["IISM winter hot water hours", "https://www.iismgulmarg.in/hot_water_timing.html"],
+  hostel: ["IISM hostel rules", "https://www.iismgulmarg.in/Hostel_rules.html"],
+  reach: ["IISM travel directions", "https://iismgulmarg.in/how_to_reach.html"],
   jispa: ["ABVIMAS Jispa centre", "https://www.abvimas.org/center/jispa/"],
   helmet: [
     "NSAA helmet guidance",
@@ -51,8 +55,19 @@ export const sources = {
 const jk = "Jammu and Kashmir",
   hp = "Himachal Pradesh",
   uk = "Uttarakhand";
-const gulmargFees =
-  "Gulmarg skiing and snowboarding, 2026–27 · ₹10,000 up to age 25 and ₹20,000 above 25. Instructor courses have separate terms.";
+// Keep the same published age boundary in the guide, directory and batch notices.
+export const gulmargFeeBands = [
+  { age: "up to age 25", amount: "₹10,000" },
+  { age: "above 25", amount: "₹20,000" },
+];
+export const gulmargFees = "Gulmarg skiing and snowboarding, 2026–27 · " +
+  gulmargFeeBands.map(({ amount, age }) => amount + " " + age).join(" and ") +
+  ". Instructor courses have separate terms.";
+export const iismGuide = {
+  name: "IISM alumni guide",
+  checked: "2026-12-30",
+  sources: ["schedule", "admission", "register", "clothing", "hostel", "water", "reach"],
+};
 const solangFees =
   "Basic skiing · ₹16,000 for Indians and ₹54,300 for international participants on the course page. Confirm the session rate.";
 const training = "Training location",
@@ -62,7 +77,7 @@ export const places = [
   {
     id: "gulmarg",
     name: "Gulmarg",
-    checked: "2026-12-29",
+    checked: "2026-12-30",
     ski: true,
     state: jk,
     region: "Baramulla",
@@ -196,7 +211,7 @@ export const institutes = [
   {
     name: "Indian Institute of Skiing and Mountaineering",
     short: "IISM",
-    checked: "2026-12-29",
+    checked: "2026-12-30",
     identity: "ministry",
     location: "Gulmarg, Jammu and Kashmir",
     courses: "Snow skiing, snowboarding and method of instruction. Additional skiing batches in Kargil.",
@@ -260,10 +275,10 @@ const batch = {
   sources: ["schedule", "admission"],
 };
 export const opportunities = [
-  { ...batch, checked: "2026-12-29", title: "Gulmarg snow skiing", start: "2027-01-03", end: "2027-01-16" },
+  { ...batch, checked: "2026-12-30", title: "Gulmarg snow skiing", start: "2027-01-03", end: "2027-01-16" },
   {
     ...batch,
-    checked: "2026-12-29",
+    checked: "2026-12-30",
     title: "Gulmarg snowboarding",
     discipline: "Snowboarding",
     start: "2027-01-31",
@@ -279,5 +294,5 @@ export const opportunities = [
     fees: null,
     eligibility: "The Kargil schedule lists ages 10–40. Confirm prerequisites with IISM.",
   },
-  { ...batch, checked: "2026-12-29", title: "Gulmarg snow skiing · December intake", start: "2026-12-20", end: "2027-01-02" },
+  { ...batch, checked: "2026-12-30", title: "Gulmarg snow skiing · December intake", start: "2026-12-20", end: "2027-01-02" },
 ];
