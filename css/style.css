@@ -1354,22 +1354,48 @@ nav a[aria-current] {
   color: var(--link);
   font-weight: 700;
 }
+.guide .skills {
+  gap: 8px 32px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr));
+}
 .guide .pair {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
   gap: 28px 48px;
   margin-top: 28px;
 }
-.guide .timeline h3 {
+.guide :is(.warning, .pair, .timeline) h3 {
   margin-bottom: 4px;
 }
 .guide .pair + p {
   margin-top: 20px;
 }
+.guide .options {
+  gap: 24px;
+}
+.guide .options > div {
+  background: white;
+  padding: 22px 24px 26px;
+}
+.guide .guide-body .price {
+  color: var(--link);
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.4;
+}
 .guide .alumni-note {
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+.guide .warning {
   margin-top: 32px;
   padding: 20px 24px;
   background: #ffdcab;
+}
+.guide .guide-body > .warning + h3 {
+  margin-top: 36px;
 }
 .guide .cost-table {
   margin-top: 20px;
@@ -1454,6 +1480,9 @@ nav a[aria-current] {
   border-left: 10px solid;
   padding: 4px 0 4px 18px;
   margin-bottom: 18px;
+}
+.guide .levels .skills {
+  margin: 0 0 12px;
 }
 .guide .levels .basic {
   border-color: #2c8a4b;
