@@ -145,6 +145,11 @@ const transparency =
         "analytics",
       ]] : []),
       [
+        "Mobile beta counts",
+        "In the mobile web app, counting is off until you allow it. Cloudflare receives your connection, including your IP address. AIP stores daily totals for 90 days for app opens, first standalone launches, browser install signals, platform, version, resort selections, feature use and feedback buttons. No device ID, GPS, Help activity or invitation details are collected by these counters. Your browser stores your choice, the last active day and install markers. Turn counts off in Resorts to stop sharing and remove the markers. Earlier totals cannot be linked back to you.",
+        "mobile-counts",
+      ],
+      [
         "Future possibilities",
         "Professional coaching, organised events, workshops, technology services, merchandise, sponsorships and commercial partnerships are options. None is announced here as an income stream. Travel, equipment and skilled work cost money. Coaches, guides, designers and developers deserve fair pay.",
       ],

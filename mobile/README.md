@@ -10,6 +10,8 @@ Open [AIP Mobile](https://alpineindiaproject.com/app/) on a phone. In Safari on 
 
 The browser stores favourites on the device and caches the app, maps and fonts. Clearing site data or device storage pressure can remove them. Weather needs an internet connection. Help is simulated. See [the release process](../docs/deployment.md#mobile-web-beta) for browser checks and rollback.
 
+The published web beta offers [optional counts](../docs/analytics.md#mobile-beta). Change your choice or tap a feedback button in **Resorts**. The local preview and native builds do not send counts.
+
 ## Try the local preview
 
 Use Node 22.22.2 or later in the 22.x series and npm. From the repository root run the following commands in one terminal.

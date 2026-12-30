@@ -4,6 +4,8 @@ import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 import { Compass, Map as MapIcon, MountainSnow, Phone } from "lucide-react-native";
 import { useFonts } from "expo-font";
 import { useNetworkState } from "expo-network";
+import { BetaCounts } from "./BetaCounts";
+import { choice, setChoice, signal, watchMetrics } from "../data/metrics";
 import { Today } from "../features/today/Today";
 import { AreaMap } from "../features/map/AreaMap";
 import { Explore } from "../features/explore/Explore";
@@ -28,6 +30,11 @@ function restore() {
   }
 }
 function Companion() {
+  const [counts, setCounts] = useState(choice);
+  useEffect(() => watchMetrics(setCounts), []);
+  const settings = counts !== "unavailable" && (
+    <BetaCounts key={counts} mode={counts} change={value => setCounts(setChoice(value))} />
+  );
   const [initial] = useState(restore);
   const [prefs, setPrefs] = useState<Preferences>(initial.prefs);
   const [error, setError] = useState(initial.message);
@@ -70,8 +77,10 @@ function Companion() {
 
   function update(next: Preferences, reset = false) {
     try {
-      if (reset) storage.clear();
-      else storage.save(JSON.stringify(next));
+      if (reset) {
+        storage.clear();
+        if (Platform.OS === "web") setCounts(setChoice("ask"));
+      } else storage.save(JSON.stringify(next));
       setError("");
     } catch {
       setError(
@@ -84,6 +93,7 @@ function Companion() {
     setPrefs(next);
   }
   function choose(selected: ResortID) {
+    void signal(selected);
     update({ ...prefs, selected });
     setTab("Forecast");
   }
@@ -135,7 +145,11 @@ function Companion() {
               now={now}
               {...forecast}
               offline={offline}
-              onMap={() => setTab("Map")}
+              counts={counts === "ask" ? settings : null}
+              onMap={() => {
+                void signal("map");
+                setTab("Map");
+              }}
               onSwitch={() => setTab("Resorts")}
               toggle={() => toggle(id)}
               favourite={prefs.favourites.includes(id)}
@@ -159,8 +173,9 @@ function Companion() {
                   </T>
                 </View>
               )}
+              {settings}
               {clear && (
-                <T>Remove favourites, the selected resort and any local notes from the older demo?</T>
+                <T>Remove favourites, the selected resort, beta count settings and any local notes from the older demo?</T>
               )}
               <Button
                 label={clear ? "Confirm clear" : "Clear local data"}
@@ -202,7 +217,10 @@ function Companion() {
                   aria-selected={active}
                   accessibilityState={{ selected: active }}
                   accessibilityLabel={name}
-                  onPress={() => setTab(name)}
+                  onPress={() => {
+                    if (!active && name === "Map") void signal("map");
+                    setTab(name);
+                  }}
                   style={{
                     flex: 1,
                     paddingVertical: 8,
