@@ -1,0 +1,12 @@
+{
+  "name": "aip-weather-alerts",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-05-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "observability": { "enabled": false },
+  "triggers": { "crons": ["*/2 * * * *"] },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "aip-weather-alerts", "database_id": "SET_IN_PRIVATE_DEPLOY_COPY" }
+  ]
+}

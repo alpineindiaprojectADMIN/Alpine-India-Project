@@ -73,7 +73,7 @@ async function launch() {
     (navigator as Navigator & { standalone?: boolean }).standalone === true;
   const platform = /android/i.test(navigator.userAgent) ? "android" :
     /iPhone|iPad|iPod/.test(navigator.userAgent) ? "ios" : "other";
-  const codes = ["open", platform, "v0.1.0"];
+  const codes = ["open", platform, "v0.3.0"];
   if (day !== state.day) {
     codes.push("daily");
     if (state.day) codes.push("returning");

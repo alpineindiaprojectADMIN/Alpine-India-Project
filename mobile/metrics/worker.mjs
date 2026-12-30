@@ -17,7 +17,7 @@ const empty = (status, extra = {}) => new Response(null, { status, headers: { ..
 
 // Only accept fixed codes. No caller-supplied dimensions, dates, counts or free text.
 const action = /^(installed|map|forecast|ride|gulmarg|auli|solang|useful|improve|bug)$/;
-const launch = /^open,(ios|android|other),v0\.1\.0(,daily(,returning)?(,monthly)?)?(,standalone(,first)?)?$/;
+const launch = /^open,(ios|android|other),v0\.[13]\.0(,daily(,returning)?(,monthly)?)?(,standalone(,first)?)?$/;
 async function record(request, db) {
   if (request.headers.get("Origin") !== site) return empty(403);
   if (request.headers.get("Sec-GPC") === "1" || request.headers.get("DNT") === "1") return empty(403, cors);

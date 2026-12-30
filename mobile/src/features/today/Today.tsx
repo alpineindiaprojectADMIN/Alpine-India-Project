@@ -3,12 +3,13 @@ import { ImageBackground, View } from "react-native";
 import { LinearGradient } from "expo-linear-gradient";
 import { RefreshCw, Snowflake, Map as MapIcon, ChevronDown } from "lucide-react-native";
 import { resorts, type ResortID } from "../../data/resorts";
-import { cm, indiaTime, speed, duration, type Report } from "../../data/weather";
+import { cm, indiaTime, speed, duration, type ForecastPair, type Report } from "../../data/weather";
 import { Button, Card, Stat, T, c, s } from "../../ui/kit";
 import { External } from "../../ui/External";
 import { Favourite } from "../explore/Explore";
 import { Outlook } from "./Outlook";
 import { Levels, type LevelsProps } from "./Levels";
+import { Alerts, type AlertProps } from "./Alerts";
 import { Ride } from "./Ride";
 
 export function Today({
@@ -19,6 +20,9 @@ export function Today({
   upper,
   selectUpper,
   expired,
+  saved,
+  current,
+  configure,
   loading,
   error,
   load,
@@ -28,7 +32,8 @@ export function Today({
   toggle,
   favourite,
   offline,
-}: LevelsProps & {
+}: LevelsProps & AlertProps & {
+  saved?: ForecastPair;
   id: ResortID;
   now: number;
   report?: Report;
@@ -54,6 +59,8 @@ export function Today({
         ),
       )
     : null;
+  const [archive, setArchive] = useState(false);
+  const minutes = report ? Math.max(0, Math.floor((now - report.received) / 60000)) : 0;
   const [history, setHistory] = useState(false);
   return (
     <>
@@ -86,6 +93,16 @@ export function Today({
           </View>
         </LinearGradient>
       </ImageBackground>
+      {report && (
+        <View style={{gap: 6}}>
+          <T bold size={13} tone={c.green}>
+            {minutes ? "Updated " + minutes + " min ago" : "Updated just now"} · {offline ? "Offline copy" : "Pull down to refresh"}
+          </T>
+          <Button label={loading ? "Refreshing…" : "Refresh forecast"} icon={RefreshCw} kind="plain"
+            disabled={offline || loading} onPress={load} />
+        </View>
+      )}
+      <Alerts id={id} pair={pair} now={now} current={current} configure={configure} offline={offline} />
       <Levels pair={pair} upper={upper} selectUpper={selectUpper} />
       {report && <Outlook report={report} />}
       {report && (
@@ -140,6 +157,25 @@ export function Today({
               Forecast expired. Refresh for current estimates.
             </T>
           )}
+          {saved && (
+            <>
+              <Button kind="plain" label={archive ? "Hide old forecast" : "View old forecast"}
+                onPress={() => setArchive(!archive)} />
+              {archive && (
+                <View style={{gap: 6, padding: 12, backgroundColor: "#FFF1D9", borderRadius: 12}}>
+                  <T bold tone={c.amber}>Outdated · Saved {indiaTime(saved.resort.received).replace("T"," ")} IST</T>
+                  <T size={13}>Historical estimates only. Do not use for current decisions.</T>
+                  {[saved.resort, saved.upper].map((r,i) => r && (
+                    <View key={i}>
+                      <T bold>{i ? "Upper lift" : "Resort"} · {r.elevation} m</T>
+                      <T size={14}>Depth {cm(r.depth)} · Previous 24 h {cm(r.past[0])}</T>
+                      <T size={14}>Next 24 h at that time · {cm(r.next)} snow · Gusts {speed(r.gust)} km/h</T>
+                    </View>
+                  ))}
+                </View>
+              )}
+            </>
+          )}
           <T size={13} tone={c.muted}>
             On request, Open-Meteo receives your IP address and two fixed resort points. No GPS.
           </T>
@@ -152,15 +188,6 @@ export function Today({
         </Card>
       )}
       {!!error && <T tone={c.red}>{error}</T>}
-      {report && (
-        <Button
-          label={loading ? "Refreshing…" : "Refresh forecast"}
-          icon={RefreshCw}
-          kind="plain"
-          disabled={offline || loading}
-          onPress={load}
-        />
-      )}
       <Button icon={MapIcon} label="Pistes and lifts" onPress={onMap} />
       {counts}
       <Ride id={id} now={now} />

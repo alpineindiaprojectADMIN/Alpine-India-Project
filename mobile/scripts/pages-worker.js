@@ -39,3 +39,22 @@ self.addEventListener("fetch", event => {
     return (await cache.match(key)) || fetch(request);
   })());
 });
+
+// Only the published /app/ service worker can receive weather notifications.
+self.addEventListener("push", event => {
+  let data;
+  try { data = event.data?.json(); } catch { /* Ignore malformed messages. */ }
+  if (!["gulmarg", "auli", "solang"].includes(data?.id) || typeof data.title !== "string" ||
+      typeof data.body !== "string" || !Number.isFinite(data.expires)) return;
+  const fresh = data.expires > Date.now();
+  event.waitUntil(self.registration.showNotification(fresh ? data.title.slice(0, 80) : "AIP weather", {
+    body: fresh ? data.body.slice(0, 260) : "Forecast expired. Open AIP for an update.",
+    icon: "/app/icon-192.png", tag: "aip-weather", data: data.id,
+  }));
+});
+self.addEventListener("notificationclick", event => {
+  event.notification.close();
+  const id = event.notification.data;
+  if (["gulmarg", "auli", "solang"].includes(id))
+    event.waitUntil(self.clients.openWindow("/app/#weather=" + id));
+});

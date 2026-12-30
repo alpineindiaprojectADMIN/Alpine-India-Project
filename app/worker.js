@@ -1,7 +1,7 @@
 // Served only from /app/worker.js. Never take control of the website.
 const base = new URL("/app/", self.location.origin);
 const prefix = "aip-resort-beta-";
-const version = prefix + "ac82e8ad717c771e2330";
+const version = prefix + "f3ffb1a52ac4c11dada7";
 const assets = [
   "Inter_400Regular.ttf",
   "Inter_700Bold.ttf",
@@ -13,7 +13,7 @@ const assets = [
   "inter-license.txt",
   "logo.png",
   "manifest.webmanifest",
-  "mobile.js?v=fbc4023f43a9e1d3",
+  "mobile.js?v=f19e39264e6976a8",
   "notices.txt",
   "ridge.jpg"
 ].map(name => new URL(name, base).href);
@@ -52,4 +52,23 @@ self.addEventListener("fetch", event => {
     }
     return (await cache.match(key)) || fetch(request);
   })());
+});
+
+// Only the published /app/ service worker can receive weather notifications.
+self.addEventListener("push", event => {
+  let data;
+  try { data = event.data?.json(); } catch { /* Ignore malformed messages. */ }
+  if (!["gulmarg", "auli", "solang"].includes(data?.id) || typeof data.title !== "string" ||
+      typeof data.body !== "string" || !Number.isFinite(data.expires)) return;
+  const fresh = data.expires > Date.now();
+  event.waitUntil(self.registration.showNotification(fresh ? data.title.slice(0, 80) : "AIP weather", {
+    body: fresh ? data.body.slice(0, 260) : "Forecast expired. Open AIP for an update.",
+    icon: "/app/icon-192.png", tag: "aip-weather", data: data.id,
+  }));
+});
+self.addEventListener("notificationclick", event => {
+  event.notification.close();
+  const id = event.notification.data;
+  if (["gulmarg", "auli", "solang"].includes(id))
+    event.waitUntil(self.clients.openWindow("/app/#weather=" + id));
 });

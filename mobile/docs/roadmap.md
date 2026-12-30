@@ -2,7 +2,7 @@
 
 [Folder guide](../README.md) · [Device checks](../tests/README.md) · [Mountain information](../../docs/mountain-day.md)
 
-**v0.1 · Stage 1 web beta.** Try the [three-resort preview](https://alpineindiaproject.com/app/) or [build locally](../README.md). Interviews, operator review, physical device comparisons and native distribution remain open.
+**v0.3 · Web beta.** v0.2 adds refresh, offline summaries and personal thresholds. v0.3 includes [optional phone alerts](../alerts/README.md) and India-time morning reports. Both stages ship together. Official alerts and public route sharing remain separate proposals. Try the [three-resort preview](https://alpineindiaproject.com/app/) or [build locally](../README.md). Interviews, operator review, physical device comparisons and native distribution remain open.
 
 ```mermaid
 flowchart LR

@@ -1,6 +1,6 @@
 # AIP Mobile · Android and iPhone
 
-**v0.1 · Resort prototype.** Try Gulmarg, Auli and Solang Valley in a shared Expo and React Native app. The [website](../README.md) runs independently. Weather is modelled, community maps are incomplete and Help is simulated. Never use this prototype for navigation, safety decisions or emergency calls.
+**v0.3 · Weather beta.** Try Gulmarg, Auli and Solang Valley in a shared Expo and React Native app. The [website](../README.md) runs independently. Weather is modelled, community maps are incomplete and Help is simulated. Never use this prototype for navigation, safety decisions or emergency calls.
 
 [Development stages](docs/roadmap.md) · [Data sources](src/data/README.md) · [Device tests](tests/README.md) · [Prototype issue #49](https://github.com/alpineindiaprojectADMIN/Alpine-India-Project/issues/49)
 
@@ -11,6 +11,13 @@ Open [AIP Mobile](https://alpineindiaproject.com/app/) on a phone. In Safari on 
 The browser stores favourites on the device and caches the app, maps and fonts. Clearing site data or device storage pressure can remove them. Weather needs an internet connection. Help is simulated. See [the release process](../docs/deployment.md#mobile-web-beta) for browser checks and rollback.
 
 The published web beta offers [optional counts](../docs/analytics.md#mobile-beta). Change your choice or tap a feedback button in **Resorts**. The local preview and native builds do not send counts.
+
+## Refresh and alerts
+
+1. Open Forecast. Pull down at the top or use the refresh button. **Weather alerts & refresh** lets you enable automatic updates for that resort. The app remembers the last selection.
+2. Choose the alert height, fresh or forecast snow, gusts and a minimum temperature. Settings are per resort. The app checks only current model estimates. Use **View old forecast** to see a dated summary for up to 24 hours after retrieval.
+3. For [phone notifications](alerts/README.md), select a threshold or morning hour, then choose **Set up phone alerts** and **Confirm phone alerts**. Allow notifications in the browser. This works separately from optional analytics. Changes to phone settings require another confirmation.
+4. Use **Remove phone alerts** while connected before clearing browser data. AIP’s **Clear local data** also removes the subscription, weather copies, choices and favourites.
 
 ## Try the local preview
 
