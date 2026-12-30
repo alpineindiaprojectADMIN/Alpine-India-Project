@@ -15,13 +15,19 @@ let code = read(entry[1]).toString();
 for (const file of readdirSync("dist/assets", { recursive: true, withFileTypes: true })) {
   if (!file.isFile()) continue;
   const path = (file.parentPath + "/" + file.name).replaceAll("\\", "/").slice(5);
-  assert(/^(logo|ridge|Inter_(400Regular|700Bold|800ExtraBold))\.[a-f0-9]+\.(png|jpg|ttf)$/.test(file.name), "Review new mobile asset");
+  assert(/^(logo|ridge|(gulmarg|auli|solang)-(terrain|satellite)|Inter_(400Regular|700Bold|800ExtraBold))\.[a-f0-9]+\.(png|jpg|ttf)$/.test(file.name), "Review new mobile asset");
   const name = file.name.replace(/\.[a-f0-9]{32}\./, ".");
   assert(!files.has(name) && code.includes('"/' + path + '"'), "Unexpected asset reference");
   files.set(name, read(path));
   code = code.replaceAll('"/' + path + '"', '"/app/' + name + '"');
 }
-assert.equal(files.size, 5);
+for (const area of ["gulmarg", "auli", "solang"]) {
+  for (const layer of ["terrain", "satellite"]) {
+    const name = area + "-" + layer + ".jpg";
+    assert(files.has(name) && files.get(name).equals(readFileSync("assets/maps/" + name)), "Check " + name);
+  }
+}
+assert.equal(files.size, 11);
 files.set("mobile.js", code);
 files.set("inter-license.txt", read("inter-license.txt").toString().replace(/[ \t]+$/gm, ""));
 const libraries = ["expo", "expo-font", "expo-network", "expo-linear-gradient", "@expo/metro-runtime",

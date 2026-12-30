@@ -12,7 +12,7 @@
 
 Read elevation from each [forecast response](https://open-meteo.com/en/docs). It represents model terrain above sea level. Lift station elevations may differ. Grid centres can be kilometres away and both points can use the same cell, as seen at Solang Valley. The UI flags this and never interpolates across pistes. Hide an invalid or missing upper series and preserve a valid resort forecast.
 
-Manual loading, pull-to-refresh and optional foreground auto-refresh use the same fixed points. The separate [alert service](../../alerts/README.md) fetches shared forecasts for subscribers. [Open-Meteo](https://open-meteo.com/en/docs) receives both sets of coordinates and the network address of the request. The app never requests device location. Review the [non-commercial API terms](https://open-meteo.com/en/terms) before distribution or commercial use. Forecast data © Open-Meteo, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+Manual loading, pull-to-refresh and optional foreground auto-refresh use the same fixed points. The separate [alert service](../../alerts/README.md) fetches shared forecasts for subscribers. [Open-Meteo](https://open-meteo.com/en/docs) receives both sets of coordinates and the network address of the request. Forecasts never request device location. Only the optional map button can request a one-time fix. Review the [non-commercial API terms](https://open-meteo.com/en/terms) before distribution or commercial use. Forecast data © Open-Meteo, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 [Weather processing](weather.ts) checks the returned grid point, elevation, India time offset, dates, hourly continuity, units and value ranges. The request includes seven past days and eight forecast dates so the midnight reading after the seventh displayed date closes its last interval.
 
@@ -35,7 +35,7 @@ Snapshot taken 29 December 2026 at 22:44:32 UTC via Overpass. Query ways tagged 
 | Auli | 30.50, 79.51, 30.566, 79.62 | Selected downhill features and lifts |
 | Solang Valley | 32.3, 77.115, 32.345, 77.18 | Ropeway only |
 
-The community extract omits backcountry routes, abandoned facilities and unconfirmed downhill connections. It is incomplete and has no operator approval or opening status. Never use it for route finding. The area links in [resorts.ts](resorts.ts) provide context. The [satellite link](https://developers.google.com/maps/documentation/urls/get-started) opens Google Maps at the area centre on demand. AIP bundles no satellite tiles.
+The community extract omits backcountry routes, abandoned facilities and unconfirmed downhill connections. It is incomplete and has no operator approval or opening status. Never use it for route finding. The area links in [resorts.ts](resorts.ts) provide context. The [satellite link](https://developers.google.com/maps/documentation/urls/get-started) opens Google Maps at the area centre on demand. The separate offline [satellite and relief layers](../../cartography/README.md) come from Copernicus. GPS is optional and processed locally.
 
 ## Local storage and sharing
 

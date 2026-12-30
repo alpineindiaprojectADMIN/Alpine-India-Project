@@ -28,6 +28,7 @@ Use a clean installation for each run. Keep the device in another time zone for 
 | Prepare on Wi-Fi | Favourite a resort, load both heights and expand the last day. Check the daily bars against the two-hour totals, then confirm the same altitude on Map. Preview a dated invitation and cancel. |
 | Cold start in airplane mode | Force-close and reopen. Check favourites, maps and the list. Confirm a forecast requires connectivity. |
 | Expiry | Advance the clock while open and suspended. Expired reports disappear and missing values stay unknown. |
+| Mountain maps | Check both layers offline. Pinch, drag and select features in portrait and landscape. Try location denied, outside coverage and one-time marker removal. Do not collect tester locations. Confirm no GPS or location data in requests, storage or analytics. |
 | Accessibility | Check large text, screen reader labels, one-handed use, strong sunlight, gloves and Hindi and English labels. Test list alternatives for every map action. |
 | Storage and battery | Compare launch time, storage and battery change over the same session. Simulate storage eviction and recover without a crash. |
 | Delete | Clear local data and restart. Confirm no favourites or earlier trip notes remain. |

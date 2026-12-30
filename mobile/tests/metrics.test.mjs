@@ -30,7 +30,7 @@ function fixture() {
 
 test("aggregate only fixed counters and prune expired days", async () => {
   const { db, post, env } = fixture();
-  for (const code of ["open,ios,v0.1.0,daily,returning,monthly,standalone,first","open,other,v0.1.0",
+  for (const code of ["open,ios,v0.1.0,daily,returning,monthly,standalone,first","open,other,v0.4.0",
     "open,android,v0.3.0,daily,monthly","map","map","forecast","ride","installed","useful","improve","bug","auli","solang","gulmarg"]) {
     assert.equal((await post(code)).status, 204);
   }
@@ -39,7 +39,8 @@ test("aggregate only fixed counters and prune expired days", async () => {
   const totals = Object.fromEntries(db.prepare("SELECT metric,SUM(hits) AS hits FROM totals GROUP BY metric").all().map(r => [r.metric,r.hits]));
   assert.equal(totals.open,3);
   assert.equal(totals["v0.3.0"],1);
-  assert.equal(totals["v0.1.0"],2);
+  assert.equal(totals["v0.1.0"],1);
+  assert.equal(totals["v0.4.0"],1);
   assert.equal(totals.daily,2);
   assert.equal(totals.first,1);
   assert.equal(totals.map,2);
