@@ -5,6 +5,7 @@ const history = 7 * 24;
 const days = 7;
 const length = history + (days + 1) * 24; // the midnight after day seven closes its last interval
 type Point = { lat: number; lon: number };
+type Pair = Point & { upper: Point };
 type Value = number | null;
 const measures = {
   temperature_2m: ["°C", -100, 100],
@@ -18,6 +19,7 @@ const measures = {
 type Field = keyof typeof measures;
 const fields = Object.keys(measures) as Field[];
 type ResponseData = {
+  location_id?: number;
   latitude: number;
   longitude: number;
   elevation: number;
@@ -25,18 +27,18 @@ type ResponseData = {
   hourly_units: Record<string, string>;
   hourly: Record<Field, Value[]> & { time: string[] };
   daily_units: Record<string, string>;
-  daily: { time: string[]; sunrise: string[]; sunset: string[] };
+  daily: { weather_code?: Value[]; time: string[]; sunrise: string[]; sunset: string[] };
 };
 
-export function forecastURL(p: Point) {
+export function forecastURL(p: Pair) {
   return (
     "https://api.open-meteo.com/v1/forecast?latitude=" +
-    p.lat +
+    [p.lat, p.upper.lat].join(",") +
     "&longitude=" +
-    p.lon +
+    [p.lon, p.upper.lon].join(",") +
     "&timezone=Asia%2FKolkata&past_days=7&forecast_days=8&hourly=" +
     fields.join(",") +
-    "&daily=sunrise,sunset"
+    "&daily=sunrise,sunset,weather_code"
   );
 }
 const iso = (ms: number) => new Date(ms).toISOString().slice(0, 16);
@@ -58,6 +60,8 @@ export function cm(n: Value) {
   if (n === null) return "—";
   return (n > 0 && n < 0.1 ? "<0.1" : Number(n.toFixed(1))) + " cm";
 }
+export const altitude = (metres: number) => metres.toLocaleString("en-GB") + " m";
+export const degrees = (n: Value) => (n === null ? "—" : Math.round(n) + "°");
 export const speed = (n: Value) => (n === null ? "—" : String(Math.round(n)));
 export const bearing = (n: Value) =>
   n === null ? "" : ["N", "NE", "E", "SE", "S", "SW", "W", "NW"][Math.round(n / 45) % 8];
@@ -157,7 +161,17 @@ export function parseWeather(input: unknown, p: Point, now: number) {
         direction: h.wind_direction_10m[peak],
       };
     });
+    const temps = h.temperature_2m.slice(start, start + 24);
+    const complete = temps.every((temp): temp is number => temp !== null);
+    const codes = d.daily.weather_code;
+    const code =
+      d.daily_units?.weather_code === "wmo code" && Array.isArray(codes) && codes.length === length / 24
+        ? codes[index]
+        : null;
     return {
+      high: complete ? Math.max(...temps) : null,
+      low: complete ? Math.min(...temps) : null,
+      code: Number.isInteger(code) ? code : null,
       date: d.daily.time[index],
       rise: rise.slice(11),
       set: set.slice(11),
@@ -183,14 +197,34 @@ export function parseWeather(input: unknown, p: Point, now: number) {
     forecast,
     received: now,
     expires: Math.min(now + HOUR / 2, begin + through * HOUR - offset),
+    grid: [d.latitude, d.longitude].join(","),
     elevation: Math.round(d.elevation),
     temperature: h.temperature_2m[hour],
     wind: h.wind_speed_10m[hour],
     depth: depth === null ? null : depth * 100,
     last,
+    accumulation: [6, 12, 24, 48].map((hours) => ({ hours, snow: window(hour, hours).snow })),
     next: window(hour, 24).snow,
     past: [24, 48, 72, 168].map((n) => combine(snow.slice(through - n, through))),
     asOf: h.time[hour].slice(11),
   };
 }
 export type Report = ReturnType<typeof parseWeather>;
+export type ForecastPair = { resort: Report; upper?: Report };
+
+export function parsePair(input: unknown, area: Pair, now: number): ForecastPair {
+  // A single response is usable only for the original resort query.
+  const [first, second] = Array.isArray(input) ? input : [input];
+  if ((first?.location_id ?? 0) !== 0 || (Array.isArray(input) && input.length > 2))
+    throw Error("Unexpected forecast order");
+  const resort = parseWeather(first, area, now);
+  if (second?.location_id === 1) {
+    try {
+      const upper = parseWeather(second, area.upper, now);
+      if (upper.elevation > resort.elevation) return { resort, upper };
+    } catch {
+      // A missing or invalid upper series must not erase the verified resort series.
+    }
+  }
+  return { resort };
+}

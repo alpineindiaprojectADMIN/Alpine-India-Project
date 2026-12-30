@@ -16,7 +16,7 @@ npm run build:native
 
 [Mobile prototype CI](../../.github/workflows/mobile-prototype.yml) runs these checks on pull requests that touch the mobile workspace or its workflow. This job has read access only. It does not sign, upload or distribute builds.
 
-Unit tests cover time windows, missing values and data validation. Browser tests cover offline restart, simulated Help, switching resorts, sharing, storage failures, narrow screens and accessibility. They use a loopback server on port 4176. A successful native export verifies bundling only.
+Unit tests cover time windows, missing values and data validation. Browser tests cover an upgrade with an older cached tab, altitude switching, offline restart, simulated Help, switching resorts, sharing, storage failures, narrow screens and accessibility. They use a loopback server on port 4176. A successful native export verifies bundling only.
 
 ## Device work still open
 
@@ -25,7 +25,7 @@ Use a clean installation for each run. Keep the device in another time zone for 
 | Check | Expected result |
 | --- | --- |
 | First launch | Choose an area and reach Help from each tab with location denied and no account. |
-| Prepare on Wi-Fi | Favourite a resort, load its forecast and expand the last day. Preview a dated invitation and cancel. |
+| Prepare on Wi-Fi | Favourite a resort, load both heights and expand the last day. Check the daily bars against the two-hour totals, then confirm the same altitude on Map. Preview a dated invitation and cancel. |
 | Cold start in airplane mode | Force-close and reopen. Check favourites, maps and the list. Confirm a forecast requires connectivity. |
 | Expiry | Advance the clock while open and suspended. Expired reports disappear and missing values stay unknown. |
 | Accessibility | Check large text, screen reader labels, one-handed use, strong sunlight, gloves and Hindi and English labels. Test list alternatives for every map action. |

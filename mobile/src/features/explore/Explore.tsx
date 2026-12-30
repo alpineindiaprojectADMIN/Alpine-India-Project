@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Pressable, View } from "react-native";
 import { BookOpen, ChevronRight, Heart } from "lucide-react-native";
 import { ids, resorts, type Preferences, type ResortID } from "../../data/resorts";
+import { altitude, cm, duration, type ForecastPair } from "../../data/weather";
 import { Button, Card, T, c, s } from "../../ui/kit";
 
 export function Favourite({ active, toggle, id }: { active: boolean; toggle: () => void; id: ResortID }) {
@@ -28,10 +29,12 @@ export function Favourite({ active, toggle, id }: { active: boolean; toggle: () 
 
 export function Explore({
   prefs,
+  available,
   choose,
   toggle,
 }: {
   prefs: Preferences;
+  available: (id: ResortID) => ForecastPair | undefined;
   choose: (id: ResortID) => void;
   toggle: (id: ResortID) => void;
 }) {
@@ -69,6 +72,7 @@ export function Explore({
             </Pressable>
             <Favourite id={id} active={prefs.favourites.includes(id)} toggle={() => toggle(id)} />
           </View>
+          <Summary pair={available(id)} />
         </Card>
       ))}
       <Card>
@@ -93,5 +97,32 @@ export function Explore({
         )}
       </Card>
     </>
+  );
+}
+
+function Summary({ pair }: { pair?: ForecastPair }) {
+  if (!pair) return null;
+  return (
+    <View style={{ gap: 6 }}>
+      <T bold tone={c.muted} size={12}>
+        TODAY · MODEL ESTIMATES
+      </T>
+      {[pair.resort, pair.upper].map(
+        (r, i) =>
+          r && (
+            <View key={i} style={[s.wrap, { alignItems: "center", justifyContent: "space-between" }]}>
+              <T size={13} bold>
+                {i ? "Upper" : "Resort"} · {altitude(r.elevation)}
+              </T>
+              <T size={13} tone={c.amber}>
+                {duration(r.forecast[0].sun)} sun
+              </T>
+              <T size={13} tone="#145A92">
+                {cm(r.depth)} depth
+              </T>
+            </View>
+          ),
+      )}
+    </View>
   );
 }

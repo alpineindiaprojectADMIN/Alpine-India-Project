@@ -2,6 +2,7 @@ import { useState } from "react";
 import { View, Pressable } from "react-native";
 import Svg, { G, Circle, Path, Text as Label } from "react-native-svg";
 import { CableCar, MountainSnow } from "lucide-react-native";
+import { altitude, cm, type Report } from "../../data/weather";
 import data from "../../data/osm.json";
 import { resorts, satelliteURL, type ResortID } from "../../data/resorts";
 import { Button, Card, T, c, s } from "../../ui/kit";
@@ -124,7 +125,8 @@ function Plot({
   );
 }
 
-export function AreaMap({ id }: { id: ResortID }) {
+export function AreaMap({ id, report, upper }: { id: ResortID; report?: Report; upper: boolean }) {
+  const [hours, setHours] = useState(24);
   const area = resorts[id];
   const [filter, setFilter] = useState("All");
   const [focus, setFocus] = useState<number | null>(null);
@@ -165,6 +167,35 @@ export function AreaMap({ id }: { id: ResortID }) {
           />
         ))}
       </View>
+      {report && (
+        <Card style={{ padding: 12, gap: 8 }}>
+          <View style={s.spread}>
+            <View style={{ flex: 1 }}>
+              <T bold>New snow · Next {hours} h</T>
+              <T size={12} tone={c.muted}>
+                {upper ? "Upper lift" : "Resort"} · {altitude(report.elevation)} · From {report.asOf} IST
+              </T>
+            </View>
+            <T bold size={20} tone="#145A92">
+              {cm(report.accumulation.find((w) => w.hours === hours)?.snow ?? null)}
+            </T>
+          </View>
+          <View style={[s.wrap, { gap: 4 }]}>
+            {report.accumulation.map((w) => (
+              <Button
+                key={w.hours}
+                label={w.hours + " h"}
+                selected={hours === w.hours}
+                kind={hours === w.hours ? "solid" : "plain"}
+                onPress={() => setHours(w.hours)}
+              />
+            ))}
+          </View>
+          <T size={12} tone={c.muted}>
+            Open-Meteo estimate for one point. Change altitude in Forecast.
+          </T>
+        </Card>
+      )}
       {show && <Plot features={visible} numbers={numbers} select={select} />}
       <View style={s.wrap}>
         <Button label={show ? "List only" : "Show map"} kind="plain" onPress={() => setShow(!show)} />

@@ -1,7 +1,15 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { readFileSync } from "node:fs";
-import { parseWeather, forecastURL, duration, cm, indiaTime, bearing } from "../src/data/weather.ts";
+import {
+  parsePair,
+  parseWeather,
+  forecastURL,
+  duration,
+  cm,
+  indiaTime,
+  bearing,
+} from "../src/data/weather.ts";
 import { decode, ids, resorts, satelliteURL } from "../src/data/resorts.ts";
 import { instant, sample } from "./fixtures/forecast.mjs";
 const parse = (d) => parseWeather(d, resorts.gulmarg, instant);
@@ -91,12 +99,16 @@ test("Each resort uses a fixed forecast point and a satellite link", () => {
     const point = resorts[id];
     const u = new URL(forecastURL(point));
     assert.equal(u.origin, "https://api.open-meteo.com");
-    assert.equal(u.searchParams.get("latitude"), String(point.lat));
-    assert.equal(u.searchParams.get("longitude"), String(point.lon));
+    assert.equal(u.searchParams.get("latitude"), [point.lat, point.upper.lat].join(","));
+    assert.equal(u.searchParams.get("longitude"), [point.lon, point.upper.lon].join(","));
     assert.equal(u.searchParams.get("forecast_days"), "8");
     assert.equal(new URL(satelliteURL(id)).searchParams.get("basemap"), "satellite");
     const items = geo.areas[id];
     assert(items.length);
+    assert.deepEqual(items.find((x) => x.way === point.upper.way).points.at(-1), [
+      point.upper.lon,
+      point.upper.lat,
+    ]);
     for (const item of items) {
       assert(item.way > 0 && item.points.length >= 2);
       for (const [x, y] of item.points) assert(Math.hypot(x - point.lon, y - point.lat) < 0.1);
@@ -113,4 +125,46 @@ test("Preferences restore only known resorts without duplicates", () => {
   ]);
   assert.throws(() => decode("bad"));
   assert.throws(() => decode('{"selected":"x","favourites":[]}'));
+});
+
+test("Validate each altitude, shared grid cells, daily extremes and snow windows", () => {
+  const lower = sample();
+  const upper = sample();
+  upper.location_id = 1;
+  upper.elevation = 3953;
+  upper.hourly.temperature_2m[168] = -14;
+  upper.hourly.temperature_2m[191] = 2;
+  upper.hourly.temperature_2m[192] = 9;
+  upper.hourly.snowfall[190] = 50;
+  for (const i of [196, 202, 214, 238]) upper.hourly.snowfall[i] = 1;
+  const parseBoth = () => parsePair([lower, upper], resorts.gulmarg, instant);
+  const pair = parseBoth();
+  assert.equal(pair.upper.elevation, 3953);
+  assert.equal(pair.upper.grid, pair.resort.grid);
+  assert.equal(pair.upper.forecast[0].low, -14);
+  assert.equal(pair.upper.forecast[0].high, 2);
+  assert.equal(pair.upper.forecast[0].code, 2);
+  assert.equal(pair.resort.forecast[0].high, -4);
+  assert.deepEqual(
+    pair.upper.accumulation.map((w) => w.snow),
+    [1, 2, 3, 4],
+  );
+  upper.hourly.temperature_2m[177] = null;
+  upper.hourly.snowfall[201] = null;
+  upper.daily_units.weather_code = "wrong";
+  const missing = parseBoth().upper;
+  assert.equal(missing.forecast[0].low, null);
+  assert.equal(missing.forecast[0].high, null);
+  assert.equal(missing.forecast[0].code, null);
+  assert.deepEqual(
+    missing.accumulation.map((w) => w.snow),
+    [1, null, null, null],
+  );
+  assert.throws(() => parsePair([upper, lower], resorts.gulmarg, instant));
+  upper.elevation = lower.elevation;
+  assert.equal(parseBoth().upper, undefined);
+  upper.elevation = 3953;
+  upper.latitude = 20;
+  assert.equal(parseBoth().upper, undefined);
+  assert.equal(parseBoth().resort.depth, 82);
 });

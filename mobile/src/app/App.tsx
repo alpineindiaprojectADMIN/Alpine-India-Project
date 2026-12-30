@@ -141,10 +141,10 @@ function Companion() {
               favourite={prefs.favourites.includes(id)}
             />
           )}
-          {tab === "Map" && <AreaMap key={id} id={id} />}
+          {tab === "Map" && <AreaMap key={id} id={id} report={forecast.report} upper={forecast.upper} />}
           {tab === "Resorts" && (
             <>
-              <Explore prefs={prefs} choose={choose} toggle={toggle} />
+              <Explore available={forecast.available} prefs={prefs} choose={choose} toggle={toggle} />
               <T size={13} tone={c.muted}>
                 {cache}
               </T>

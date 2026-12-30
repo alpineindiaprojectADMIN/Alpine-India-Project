@@ -75,7 +75,7 @@ test("Cancelled requests cannot overwrite the next resort, failures can retry", 
   await expect(page.getByText(/Could not verify the Auli/)).toBeVisible();
   await page.route(api, (route) => route.fulfill({ json: sample(30.536, 79.572) }));
   await button(page, "Load Auli forecast").click();
-  await expect(page.getByText("82 cm")).toBeVisible();
+  await expect(page.getByText("82 cm", { exact: true })).toBeVisible();
   await tab(page, "Resorts");
   await button(page, /Solang Valley Himachal/).click();
   await expect(page.getByText("82 cm")).toHaveCount(0);
@@ -166,4 +166,56 @@ test("Blocked storage gives no false confirmation", async ({ page }) => {
   await expect(page.getByText(/session only/)).toBeVisible();
   await tab(page, "Map");
   await expect(page.getByText("Groomer Run")).toBeVisible();
+});
+
+test("Switch heights, compare sunshine and carry the right forecast into the map", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 700 });
+  let requests = 0;
+  await page.route(api, (route) => {
+    requests++;
+    const upper = sample();
+    upper.location_id = 1;
+    upper.elevation = 3953;
+    upper.hourly.snow_depth.fill(1.5);
+    upper.hourly.sunshine_duration.fill(0);
+    upper.hourly.temperature_2m.fill(-12);
+    upper.hourly.snowfall[196] = 3;
+    upper.hourly.snowfall[202] = 4;
+    upper.daily.weather_code.fill(71);
+    return route.fulfill({ json: [sample(), upper] });
+  });
+  await button(page, "Load Gulmarg forecast").click();
+  await expect(page.getByText("2,650 m · IST")).toBeVisible();
+  await expect(page.getByText(/Both heights share/)).toBeVisible();
+  await page.locator("[aria-expanded]").first().click();
+  await expect(page.getByText(/Sunshine 6h 00m · Daylight 10h/)).toBeVisible();
+  await expect(page.locator("[aria-expanded]").first()).toHaveAccessibleDescription(
+    /Partly cloudy.*Sunshine 6h 00m/,
+  );
+  await button(page, /Upper lift/).click();
+  await expect(page.getByText("3,953 m · IST")).toBeVisible();
+  await expect(page.getByText(/Sunshine 0m · Daylight 10h/)).toBeVisible();
+  await expect(page.getByText("150 cm", { exact: true })).toBeVisible();
+  await expect(page.getByText(/29 Dec · Snow/)).toBeVisible();
+  await button(page, "Later days").click();
+  await expect(page.locator("[aria-expanded]").last()).toBeInViewport();
+  await button(page, "Earlier days").click();
+  await expect(page.locator("[aria-expanded]").first()).toBeInViewport();
+  await axe(page);
+  await tab(page, "Map");
+  await expect(page.getByText(/Upper lift · 3,953 m/)).toBeVisible();
+  await button(page, /^6 h$/).click();
+  await expect(page.getByText("3 cm", { exact: true })).toBeVisible();
+  await button(page, /^12 h$/).click();
+  await expect(page.getByText("7 cm", { exact: true })).toBeVisible();
+  await tab(page, "Resorts");
+  await expect(page.getByText("150 cm depth")).toBeVisible();
+  await tab(page, "Forecast");
+  await expect(page.getByText("3,953 m · IST")).toBeVisible();
+  await button(page, /^Resort 2,650/).click();
+  await expect(page.getByText("2,650 m · IST")).toBeVisible();
+  expect(requests).toBe(1);
+  await page.clock.fastForward(21 * 60 * 1000);
+  await tab(page, "Resorts");
+  await expect(page.getByText(/cm depth/)).toHaveCount(0);
 });

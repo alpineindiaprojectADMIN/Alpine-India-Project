@@ -2,12 +2,24 @@
 
 ## Area forecasts
 
-[Resort points](resorts.ts) follow the [website forecast points](../../../content/forecast.mjs). Only a visitor's load or refresh action requests data. [Open-Meteo](https://open-meteo.com/en/docs) receives the resort coordinates and the network address of the request. The app never requests device location. Review the [non-commercial API terms](https://open-meteo.com/en/terms) before distribution or commercial use. Forecast data © Open-Meteo, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+[Resort points](resorts.ts) follow the [website forecast points](../../../content/forecast.mjs). For each area a single request combines the resort coordinates with the upper endpoint of a mapped lift. Checked against the bundled extract and live responses on 30 December 2026 UTC.
+
+| Area | Upper point from OpenStreetMap | Example model elevations, resort / upper |
+| --- | --- | --- |
+| Gulmarg | [Gondola](https://www.openstreetmap.org/way/41747295) | 2,672 / 3,953 m |
+| Auli | [Ropeway](https://www.openstreetmap.org/way/509166700) | 2,525 / 3,016 m |
+| Solang Valley | [Ropeway](https://www.openstreetmap.org/way/202011453) | 2,432 / 2,884 m |
+
+Read elevation from each [forecast response](https://open-meteo.com/en/docs). It represents model terrain above sea level. Lift station elevations may differ. Grid centres can be kilometres away and both points can use the same cell, as seen at Solang Valley. The UI flags this and never interpolates across pistes. Hide an invalid or missing upper series and preserve a valid resort forecast.
+
+Only a visitor's load or refresh action requests data. [Open-Meteo](https://open-meteo.com/en/docs) receives both sets of coordinates and the network address of the request. The app never requests device location. Review the [non-commercial API terms](https://open-meteo.com/en/terms) before distribution or commercial use. Forecast data © Open-Meteo, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 [Weather processing](weather.ts) checks the returned grid point, elevation, India time offset, dates, hourly continuity, units and value ranges. The request includes seven past days and eight forecast dates so the midnight reading after the seventh displayed date closes its last interval.
 
 - Depth is modelled snow on the ground, converted from metres to centimetres. New snow is accumulated snowfall. Missing hours leave the corresponding total unknown.
 - Each day has twelve two-hour intervals in India time. Sum the two preceding-hour snowfall and sunshine values ending inside each interval, including its closing hour. Show temperature at the start, the strongest sampled wind with its direction and the peak gust separately.
+- Each daily high and low requires all 24 hourly temperatures. Icons use the daily WMO weather code for the strongest condition. The gold bar shows the share of daylight with estimated sunshine. Blue bars fill at 10 cm of new snow and the numeric totals remain uncapped. These scales carry no safety rating.
+- The Map tab displays 6, 12, 24 and 48 hour snowfall totals forward from the model hour for the selected altitude. Resorts compares current depth and daily sunshine at both heights for unexpired reports.
 - Sunrise to sunset gives daylight. Sunshine is the model's estimate of time with direct sun. The daily summary includes earlier hours of today.
 - [In-memory reports](../app/useForecast.ts) expire after 30 minutes or at the next India hour, whichever comes first. Reloading starts without forecasts. A model grid point cannot establish local piste conditions or avalanche danger.
 

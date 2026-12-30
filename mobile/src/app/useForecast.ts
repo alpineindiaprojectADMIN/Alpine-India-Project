@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import { resorts, type ResortID } from "../data/resorts";
-import { forecastURL, parseWeather, type Report } from "../data/weather";
+import { forecastURL, parsePair, type ForecastPair } from "../data/weather";
 
 export function useForecast(id: ResortID, now: number) {
-  const [reports, setReports] = useState<Partial<Record<ResortID, Report>>>({});
+  const [reports, setReports] = useState<Partial<Record<ResortID, ForecastPair>>>({});
+  const [levels, setLevels] = useState<Partial<Record<ResortID, boolean>>>({});
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const active = useRef<AbortController | null>(null);
@@ -28,7 +29,7 @@ export function useForecast(id: ResortID, now: number) {
     try {
       const result = await fetch(forecastURL(point), { signal: task.signal, credentials: "omit" });
       if (!result.ok) throw Error("Unavailable");
-      const report = parseWeather(await result.json(), point, Date.now());
+      const report = parsePair(await result.json(), point, Date.now());
       if (active.current === task && !task.signal.aborted) setReports((prev) => ({ ...prev, [id]: report }));
     } catch {
       if (active.current === task)
@@ -41,7 +42,14 @@ export function useForecast(id: ResortID, now: number) {
       }
     }
   }
-  const current = reports[id];
-  const expired = !!current && now >= current.expires;
-  return { report: expired ? undefined : current, expired, load, loading, error };
+  function available(area: ResortID) {
+    const pair = reports[area];
+    return pair && now < pair.resort.expires ? pair : undefined;
+  }
+  const pair = available(id);
+  const expired = !!reports[id] && !pair;
+  const upper = !!levels[id] && !!pair?.upper;
+  const report = upper ? pair?.upper : pair?.resort;
+  const selectUpper = (value: boolean) => setLevels((prev) => ({ ...prev, [id]: value }));
+  return { pair, report, upper, selectUpper, available, expired, load, loading, error };
 }

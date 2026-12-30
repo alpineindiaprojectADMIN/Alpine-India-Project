@@ -8,12 +8,16 @@ import { Button, Card, Stat, T, c, s } from "../../ui/kit";
 import { External } from "../../ui/External";
 import { Favourite } from "../explore/Explore";
 import { Outlook } from "./Outlook";
+import { Levels, type LevelsProps } from "./Levels";
 import { Ride } from "./Ride";
 
 export function Today({
   id,
   now,
   report,
+  pair,
+  upper,
+  selectUpper,
   expired,
   loading,
   error,
@@ -23,7 +27,7 @@ export function Today({
   toggle,
   favourite,
   offline,
-}: {
+}: LevelsProps & {
   id: ResortID;
   now: number;
   report?: Report;
@@ -74,12 +78,14 @@ export function Today({
             {report && (
               <T tone="white" bold>
                 {report.temperature === null ? "—" : Math.round(report.temperature) + "°C"} · Wind{" "}
-                {speed(report.wind)} km/h · {report.elevation} m model
+                {speed(report.wind)} km/h · {upper ? "Upper lift" : "Resort"} · {report.elevation} m
               </T>
             )}
           </View>
         </LinearGradient>
       </ImageBackground>
+      <Levels pair={pair} upper={upper} selectUpper={selectUpper} />
+      {report && <Outlook report={report} />}
       {report && (
         <Card>
           <View style={s.row}>
@@ -123,14 +129,17 @@ export function Today({
           <T heading size={22}>
             Snow, sun and wind
           </T>
-          <T>See seven days of resort weather. Expand any date for a two-hour breakdown.</T>
+          <T>
+            Compare the resort and upper lift by altitude. Tap any of the next seven days for two-hour
+            sunshine, snow and wind.
+          </T>
           {expired && (
             <T tone={c.amber} bold>
               Forecast expired. Refresh for current estimates.
             </T>
           )}
           <T size={13} tone={c.muted}>
-            On request, Open-Meteo receives your IP address and the resort’s area coordinates. No GPS.
+            On request, Open-Meteo receives your IP address and two fixed resort points. No GPS.
           </T>
           <Button
             label={loading ? "Loading forecast…" : "Load " + area.name + " forecast"}
@@ -141,7 +150,6 @@ export function Today({
         </Card>
       )}
       {!!error && <T tone={c.red}>{error}</T>}
-      {report && <Outlook days={report.forecast} />}
       {report && (
         <Button
           label={loading ? "Refreshing…" : "Refresh forecast"}

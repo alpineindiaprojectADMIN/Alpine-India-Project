@@ -17,9 +17,11 @@ npm run preview
 
 Open [the local preview](http://127.0.0.1:4175/) on the same computer. The server binds to the loopback address and serves only the mobile export. Use a dedicated origin for this demo because the service worker caches the full app at the origin root. Stop with Ctrl+C.
 
+If an older preview still shows the trip checklist, open [the resort preview](http://127.0.0.1:4175/resorts.html) once while the server is running. Refresh any older tabs. This keeps favourites in place. Subsequent page loads check the server for updated HTML and use the last complete export offline.
+
 1. Open **Resorts**, choose an area and mark a favourite. Use **Change resort** to switch.
-2. Load a forecast on demand. Compare depth with fresh snow, then tap a date to see sunshine, wind, gusts, temperature and snowfall every two hours in India time.
-3. On **Map**, filter lifts and pistes or select a feature from the list. Solang Valley has only a ropeway in this extract. Satellite imagery opens externally.
+2. Load a forecast and switch between **Resort** and **Upper lift**. Each card shows its model altitude, temperature and snow depth. Swipe the week or use the arrows. Compare gold sunshine bars, blue snowfall bars and hourly temperature extremes. Tap a day for its sunshine chart and two-hour details in India time.
+3. On **Map**, compare the next 6, 12, 24 or 48 hours of snowfall at the selected altitude. Filter lifts and pistes or select a feature from the list. Solang Valley has only a ropeway in this extract. Satellite imagery opens externally.
 4. Choose **Ride together** on Forecast, pick a date and preview an invitation. People can reply in your own chat. Cancel the share sheet when testing.
 5. Wait for offline readiness in **Resorts**. Reopen the app offline to check maps and favourites. Forecasts need connectivity after restart. **Clear local data** also removes earlier demo trip notes.
 

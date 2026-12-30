@@ -9,7 +9,7 @@
 
 ## Mobile planning
 
-[AIP Mobile v0.1](../mobile/README.md) is a local prototype for Gulmarg, Auli and Solang Valley. It offers on-demand model forecasts, offline community maps, favourites, private ride invitations and simulated Help. Physical device testing and distribution remain pending.
+[AIP Mobile v0.1](../mobile/README.md) is a local prototype for Gulmarg, Auli and Solang Valley. It offers on-demand forecasts at two model elevations, daily sunshine and snow comparisons, offline community maps, favourites, private ride invitations and simulated Help. Physical device testing and distribution remain pending.
 
 ## Follow-up checks
 

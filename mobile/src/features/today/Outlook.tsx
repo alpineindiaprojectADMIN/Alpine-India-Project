@@ -1,17 +1,47 @@
 import { useState } from "react";
-import { View, Pressable } from "react-native";
-import { ChevronDown, ChevronUp, Sun, Snowflake, Wind } from "lucide-react-native";
-import { bearing, cm, dateLabel, duration, speed, type Report } from "../../data/weather";
+import { View } from "react-native";
+import { Week, DayHeading } from "./Week";
+import { bearing, cm, duration, speed, type Report } from "../../data/weather";
 import { T, c, s, Card } from "../../ui/kit";
 
 type Day = Report["forecast"][number];
 function Details({ day }: { day: Day }) {
   return (
     <View style={{ gap: 10 }}>
+      <DayHeading day={day} />
       <View style={{ backgroundColor: "#FFF2DC", padding: 12, borderRadius: 13, gap: 5 }}>
         <T bold tone={c.amber}>
           Sunshine {duration(day.sun)} · Daylight {duration(day.daylight)}
         </T>
+        <View
+          style={{ flexDirection: "row", gap: 3, height: 36, marginTop: 9, marginBottom: 3 }}
+          accessibilityRole="image"
+          accessibilityLabel="Sunshine by two-hour interval. Exact totals are in the table below."
+        >
+          {day.slots.map((slot) => (
+            <View
+              key={slot.from}
+              style={{
+                flex: 1,
+                borderRadius: 4,
+                overflow: "hidden",
+                justifyContent: "flex-end",
+                backgroundColor: slot.sun === null ? "#BFC5C6" : "#F2DFB7",
+              }}
+            >
+              {slot.sun !== null && (
+                <View style={{ backgroundColor: "#E18A05", height: (slot.sun / 72 + "%") as `${number}%` }} />
+              )}
+            </View>
+          ))}
+        </View>
+        <View style={[s.spread, { marginBottom: 8 }]}>
+          {["00", "06", "12", "18", "24"].map((time) => (
+            <T key={time} size={11} tone={c.amber}>
+              {time}
+            </T>
+          ))}
+        </View>
         <T size={14}>
           Sunrise {day.rise} · Sunset {day.set} IST
         </T>
@@ -81,87 +111,20 @@ function Details({ day }: { day: Day }) {
     </View>
   );
 }
-export function Outlook({ days }: { days: Report["forecast"] }) {
+export function Outlook({ report }: { report: Report }) {
   const [expanded, setExpanded] = useState<string | null>(null);
+  const selected = report.forecast.find((day) => day.date === expanded);
   return (
-    <Card style={{ padding: 13, gap: 6 }}>
-      <T heading size={20}>
-        7-day forecast
-      </T>
-      <T size={13} tone={c.muted}>
-        Tap a date for two-hour intervals · IST · Wind in km/h
-      </T>
-      <View style={[s.row, { paddingVertical: 7, gap: 4 }]}>
-        <View style={{ flex: 1.05 }}>
-          <T bold size={12}>
-            Date
-          </T>
-        </View>
-        <View style={{ flex: 1, alignItems: "center" }}>
-          <Sun color={c.amber} size={18} />
-          <T bold size={12}>
-            Sun
-          </T>
-        </View>
-        <View style={{ flex: 1, alignItems: "center" }}>
-          <Wind color={c.green} size={18} />
-          <T bold size={12}>
-            Wind
-          </T>
-        </View>
-        <View style={{ flex: 1, alignItems: "center" }}>
-          <Snowflake color="#165BA5" size={18} />
-          <T bold size={12}>
-            Snow
-          </T>
-        </View>
-        <View style={{ width: 16 }} />
-      </View>
-      {days.map((day, i) => {
-        const open = expanded === day.date;
-        const Arrow = open ? ChevronUp : ChevronDown;
-        const name = dateLabel(day.date);
-        const title = i === 0 ? "Today" : name.slice(0, 3),
-          short = name.replace(/^[^ ]+ /, "");
-        return (
-          <View
-            key={day.date}
-            style={{ borderTopWidth: 1, borderColor: c.line, paddingBottom: open ? 10 : 0 }}
-          >
-            <Pressable
-              accessibilityRole="button"
-              accessibilityState={{ expanded: open }}
-              aria-expanded={open}
-              accessibilityHint="Sunshine, peak wind in km/h, snow. Toggle two-hour details."
-              onPress={() => setExpanded(open ? null : day.date)}
-              style={[s.row, { gap: 4, minHeight: 56, paddingVertical: 6 }]}
-            >
-              <View style={{ flex: 1.05 }}>
-                <T size={14} bold>
-                  {title}
-                </T>
-                <T size={12} tone={c.muted}>
-                  {short}
-                </T>
-              </View>
-              <T size={13} style={{ flex: 1, textAlign: "center" }} bold tone={c.amber}>
-                {duration(day.sun)}
-              </T>
-              <T size={14} style={{ flex: 1, textAlign: "center" }} bold>
-                {speed(day.wind)}
-              </T>
-              <T size={13} style={{ flex: 1, textAlign: "center" }} bold>
-                {cm(day.snow)}
-              </T>
-              <Arrow size={16} color={c.green} />
-            </Pressable>
-            {open && <Details day={day} />}
-          </View>
-        );
-      })}
+    <Card style={{ padding: 13, gap: 9 }}>
+      <Week
+        report={report}
+        expanded={expanded}
+        toggle={(date) => setExpanded(expanded === date ? null : date)}
+      />
+      {selected && <Details day={selected} />}
       <T size={12} tone={c.muted}>
-        Whole calendar days, including hours already past. Forecast sunshine can differ from daylight and from
-        sun on a shaded slope.
+        Full days include earlier hours. Icons show the day's strongest weather. Gold shows sunshine as a
+        share of daylight. Blue fills at 10 cm of new snow. A dash means unknown.
       </T>
     </Card>
   );

@@ -33,6 +33,9 @@ output(
   ),
 );
 
+// Older workers serve cached / and /index.html even with a query string.
+// This entry point reaches the new export during the first upgrade.
+copyFileSync("dist/index.html", "dist/resorts.html");
 const urls = readdirSync("dist", { recursive: true, withFileTypes: true })
   .filter((entry) => entry.isFile() && entry.name !== "worker.js")
   .map((entry) => (entry.parentPath + "/" + entry.name).replaceAll("\\", "/").slice(4))
@@ -46,7 +49,7 @@ output(
 const version = ${JSON.stringify(version)};
 const urls = ${JSON.stringify(urls)};
 self.addEventListener("install", event => {
-  event.waitUntil(caches.open(version).then(cache => cache.addAll(urls)));
+  event.waitUntil(caches.open(version).then(cache => cache.addAll(urls)).then(() => self.skipWaiting()));
 });
 self.addEventListener("activate", event => {
   event.waitUntil((async () => {
@@ -60,6 +63,18 @@ self.addEventListener("fetch", event => {
   const url = new URL(event.request.url);
   if (event.request.method !== "GET" || url.origin !== self.location.origin) return;
   const path = url.pathname === "/" ? "/index.html" : url.pathname;
+  if (event.request.mode === "navigate" && urls.includes(path) && path.endsWith(".html")) {
+    event.respondWith((async () => {
+      try {
+        const response = await fetch(event.request, { cache: "no-store" });
+        if (response.ok) return response;
+      } catch {
+        // The local server may be stopped. Keep the last complete export usable.
+      }
+      return (await caches.open(version)).match(path).then(hit => hit || Response.error());
+    })());
+    return;
+  }
   if (urls.includes(path)) {
     event.respondWith(caches.open(version).then(cache => cache.match(path)).then(hit => hit || fetch(event.request)));
   }

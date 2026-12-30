@@ -24,7 +24,7 @@ flowchart LR
 
 - [ ] Compare the web and native Expo builds using the [same forecast scenario](../tests/fixtures/README.md). Test the on-demand model feed separately for all three resorts.
 - [ ] Test Forecast, Map and Resorts. Check how easily riders find Help, favourites and the Learn question. Compare the layout with the guest tasks in [#49](https://github.com/alpineindiaprojectADMIN/Alpine-India-Project/issues/49).
-- [ ] Check two-hour details, offline maps, storage loss, large text, private invitation previews and clearing favourites without an account.
+- [ ] Check both model elevations, daily sunshine and snow bars, two-hour details, offline maps, storage loss, large text, private invitation previews and clearing favourites without an account.
 
 **Ready when** testers on a budget Android phone and an iPhone complete the [device checks](../tests/README.md). Record the platform choice, trade-offs and any unresolved accessibility issues.
 

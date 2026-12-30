@@ -31,7 +31,12 @@ export function sample(lat = 34.054, lon = 74.382) {
       snowfall: "cm",
       sunshine_duration: "s",
     },
-    daily_units: { time: "iso8601", sunrise: "iso8601", sunset: "iso8601" },
-    daily: { time: days, sunrise: days.map((x) => x + "T07:30"), sunset: days.map((x) => x + "T17:30") },
+    daily_units: { weather_code: "wmo code", time: "iso8601", sunrise: "iso8601", sunset: "iso8601" },
+    daily: {
+      weather_code: days.map(() => 2),
+      time: days,
+      sunrise: days.map((x) => x + "T07:30"),
+      sunset: days.map((x) => x + "T17:30"),
+    },
   };
 }
