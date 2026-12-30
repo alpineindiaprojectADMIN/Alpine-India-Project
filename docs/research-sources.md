@@ -85,7 +85,7 @@ No same-day operator reports were verified for this release. Revisit the invento
 
 The [alumni guide](../iism-course.html) labels the routine, activities and personal recollections as alumni experience. Attendance and travel dates were not supplied. The two planning estimates come from the submitted account. Their sum excludes the course and the journey to Srinagar. Obtain current quotes. The guide omits unverified pass prices, medicine advice, equipment recommendations, grade outcomes and slope suitability claims. Require qualified local review before adding safety advice.
 
-The decorative ridge image is an existing AIP asset. The proposed campus photograph was removed pending evidence of permission, attribution and licence. Keep any permission records private. Recheck the guide within 30 days and batch notices within seven days. Automated checks cover age bands, source hosts, required references and review dates. Human review still covers live source changes, attribution and consent.
+The campus photograph was supplied by Sai Kumar and is credited on the page. It was straightened, cropped and brightened, and its location metadata was removed. It replaces the earlier proposed image. Keep any permission records private. Recheck the guide within 30 days and batch notices within seven days. Automated checks cover age bands, source hosts, required references and review dates. Human review still covers live source changes, attribution and consent.
 
 ## Research queue
 

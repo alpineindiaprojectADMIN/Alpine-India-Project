@@ -1270,6 +1270,15 @@ nav a[aria-current] {
   height: clamp(220px, 48vw, 420px);
   object-fit: cover;
 }
+.guide-hero figcaption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  padding: 4px 10px;
+  background: rgb(0 0 0 / 65%);
+  color: white;
+  font-size: 0.75rem;
+}
 .guide-hero .jump {
   display: flex;
   flex-wrap: wrap;
