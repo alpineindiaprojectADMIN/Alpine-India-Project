@@ -2,6 +2,9 @@ import { key } from "./resorts";
 
 export const load = () => localStorage.getItem(key);
 export const save = (value: string) => localStorage.setItem(key, value);
+export const read = (name: string) => localStorage.getItem(name);
+export const write = (name: string, value: string) => localStorage.setItem(name, value);
+export const forget = (name: string) => localStorage.removeItem(name);
 export const clear = () => {
   localStorage.removeItem("aip.demo.trip.v1");
   localStorage.removeItem(key);

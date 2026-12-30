@@ -64,6 +64,7 @@ export function Card({ children, style }: { children: ReactNode; style?: StylePr
 
 export function Button({
   label,
+  accessibilityLabel,
   icon: Icon,
   onPress,
   kind = "solid",
@@ -71,6 +72,7 @@ export function Button({
   disabled,
 }: {
   label: string;
+  accessibilityLabel?: string;
   icon?: LucideIcon;
   onPress: () => void;
   kind?: "solid" | "plain" | "danger" | "accent";
@@ -82,7 +84,7 @@ export function Button({
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={label}
+      accessibilityLabel={accessibilityLabel ?? label}
       aria-pressed={selected}
       accessibilityState={{ selected, disabled }}
       disabled={disabled}

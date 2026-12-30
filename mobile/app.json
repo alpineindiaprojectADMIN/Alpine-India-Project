@@ -2,7 +2,7 @@
   "expo": {
     "name": "AIP Mobile",
     "slug": "aip-mobile",
-    "version": "0.1.0",
+    "version": "0.3.0",
     "icon": "./assets/logo.png",
     "userInterfaceStyle": "light",
     "web": { "bundler": "metro", "output": "single" },

@@ -71,8 +71,8 @@
   },
   "transparency.html": {
     "checked": "2026-12-30",
-    "basis": "Owner-supplied funding disclosures and support URL, confirmed by owner. Public access limitations in docs/transparency.md. Cloudflare’s published collection practices, actual page exclusions and the opt-in mobile counters verified against the app and Worker. See docs/analytics.md.",
-    "digest": "da0523617e2b8a2c9dde66273f37dcddd9ee3d17031fd03d102439411936e5f3"
+    "basis": "Owner-supplied funding disclosures and support URL, confirmed by owner. Public access limitations in docs/transparency.md. Cloudflare’s published collection practices, actual page exclusions and the opt-in mobile counters verified against the app and Worker. See docs/analytics.md. Alert settings, retention and destinations verified against the mobile client and mobile/alerts/worker.mjs.",
+    "digest": "bfd827b957a1e66f8a7c3886bc13dcc4c943e2d456787d10fa968dd20881409f"
   },
   "vision.html": {
     "checked": "2026-12-30",

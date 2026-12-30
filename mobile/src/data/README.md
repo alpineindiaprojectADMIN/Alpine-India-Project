@@ -12,7 +12,7 @@
 
 Read elevation from each [forecast response](https://open-meteo.com/en/docs). It represents model terrain above sea level. Lift station elevations may differ. Grid centres can be kilometres away and both points can use the same cell, as seen at Solang Valley. The UI flags this and never interpolates across pistes. Hide an invalid or missing upper series and preserve a valid resort forecast.
 
-Only a visitor's load or refresh action requests data. [Open-Meteo](https://open-meteo.com/en/docs) receives both sets of coordinates and the network address of the request. The app never requests device location. Review the [non-commercial API terms](https://open-meteo.com/en/terms) before distribution or commercial use. Forecast data © Open-Meteo, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+Manual loading, pull-to-refresh and optional foreground auto-refresh use the same fixed points. The separate [alert service](../../alerts/README.md) fetches shared forecasts for subscribers. [Open-Meteo](https://open-meteo.com/en/docs) receives both sets of coordinates and the network address of the request. The app never requests device location. Review the [non-commercial API terms](https://open-meteo.com/en/terms) before distribution or commercial use. Forecast data © Open-Meteo, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 [Weather processing](weather.ts) checks the returned grid point, elevation, India time offset, dates, hourly continuity, units and value ranges. The request includes seven past days and eight forecast dates so the midnight reading after the seventh displayed date closes its last interval.
 
@@ -21,7 +21,7 @@ Only a visitor's load or refresh action requests data. [Open-Meteo](https://open
 - Each daily high and low requires all 24 hourly temperatures. Icons use the daily WMO weather code for the strongest condition. The gold bar shows the share of daylight with estimated sunshine. Blue bars fill at 10 cm of new snow and the numeric totals remain uncapped. These scales carry no safety rating.
 - The Map tab displays 6, 12, 24 and 48 hour snowfall totals forward from the model hour for the selected altitude. Resorts compares current depth and daily sunshine at both heights for unexpired reports.
 - Sunrise to sunset gives daylight. Sunshine is the model's estimate of time with direct sun. The daily summary includes earlier hours of today.
-- [In-memory reports](../app/useForecast.ts) expire after 30 minutes or at the next India hour, whichever comes first. Reloading starts without forecasts. A model grid point cannot establish local piste conditions or avalanche danger.
+- [Reports](../app/useForecast.ts) expire after 30 minutes or at the next India hour, whichever comes first. A saved response is validated against its original retrieval time. Older summaries are available separately for up to a day and excluded from alerts and maps. The app discards copies older than a day on startup. A model grid point cannot establish local piste conditions or avalanche danger.
 
 ## Community map extract
 

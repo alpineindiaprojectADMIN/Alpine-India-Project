@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { AppState, BackHandler, Image, Platform, Pressable, ScrollView, StatusBar, View } from "react-native";
+import { AppState, BackHandler, Image, Platform, Pressable, RefreshControl, ScrollView, StatusBar, View } from "react-native";
 import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 import { Compass, Map as MapIcon, MountainSnow, Phone } from "lucide-react-native";
 import { useFonts } from "expo-font";
@@ -9,10 +9,12 @@ import { choice, setChoice, signal, watchMetrics } from "../data/metrics";
 import { Today } from "../features/today/Today";
 import { AreaMap } from "../features/map/AreaMap";
 import { Explore } from "../features/explore/Explore";
+import { device, unsubscribe } from "../data/push";
+import { usePull } from "./usePull";
 import { useForecast } from "./useForecast";
 import { Help } from "../features/help/Help";
 import { Button, T, c, s } from "../ui/kit";
-import { decode, type Preferences, type ResortID } from "../data/resorts";
+import { ids, decode, type Preferences, type ResortID } from "../data/resorts";
 import * as storage from "../data/storage";
 
 const tabs = [
@@ -24,7 +26,15 @@ type Tab = (typeof tabs)[number][0];
 
 function restore() {
   try {
-    return { prefs: decode(storage.load()), message: "" };
+    const prefs = decode(storage.load());
+    if (Platform.OS === "web" && typeof location !== "undefined") {
+      const linked = ids.find(id => location.hash === "#weather=" + id);
+      if (linked) {
+        prefs.selected = linked;
+        window.history.replaceState(null, "", location.pathname);
+      }
+    }
+    return { prefs, message: "" };
   } catch {
     return { prefs: decode(null), message: "Saved resorts unavailable. You can still explore." };
   }
@@ -48,13 +58,17 @@ function Companion() {
   const [help, setHelp] = useState(false);
   const id = prefs.selected;
   const [now, setNow] = useState(Date.now);
-  const forecast = useForecast(id, now);
   const network = useNetworkState();
+  const offline = network.isConnected === false || network.isInternetReachable === false;
+  const [active, setActive] = useState(AppState.currentState === "active");
+  const viewing = tab === "Forecast" && !help;
+  const forecast = useForecast(id, now, active && !help, offline);
+  const pull = usePull(viewing && !offline && !forecast.loading, forecast.load);
 
   useEffect(() => {
     const tick = () => setNow(Date.now());
     const timer = setInterval(tick, 5000);
-    const sub = AppState.addEventListener("change", tick);
+    const sub = AppState.addEventListener("change", state => { setActive(state === "active"); tick(); });
     return () => {
       clearInterval(timer);
       sub.remove();
@@ -78,6 +92,7 @@ function Companion() {
   function update(next: Preferences, reset = false) {
     try {
       if (reset) {
+        forecast.resetWeather();
         storage.clear();
         if (Platform.OS === "web") setCounts(setChoice("ask"));
       } else storage.save(JSON.stringify(next));
@@ -103,7 +118,7 @@ function Companion() {
       : [...prefs.favourites, area];
     update({ ...prefs, favourites });
   }
-  const offline = network.isConnected === false || network.isInternetReachable === false;
+
   return (
     <SafeAreaView style={{ flex: 1, alignItems: "center", backgroundColor: "#DEE7E0" }}>
       <StatusBar barStyle="dark-content" />
@@ -134,10 +149,19 @@ function Companion() {
         )}
         <ScrollView
           key={tab}
+          nativeID={tab === "Forecast" ? "forecast-scroll" : undefined}
+          refreshControl={Platform.OS !== "web" && viewing && !offline
+            ? <RefreshControl refreshing={forecast.loading} onRefresh={forecast.load} tintColor={c.green} />
+            : undefined}
           style={{ flex: 1, display: help ? "none" : "flex" }}
           keyboardShouldPersistTaps="handled"
           contentContainerStyle={{ paddingHorizontal: 16, paddingTop: 6, paddingBottom: 28, gap: 14 }}
         >
+          {viewing && !!(pull || forecast.loading) && (
+            <View accessibilityLiveRegion="polite" style={{ alignItems: "center" }}>
+              <T bold tone={c.green}>{forecast.loading ? "Updating weather…" : pull}</T>
+            </View>
+          )}
           {tab === "Forecast" && (
             <Today
               key={id}
@@ -169,21 +193,28 @@ function Companion() {
                   <T size={14}>Android · In Chrome, open the menu and choose Add to Home screen or Install app.</T>
                   <T size={13} tone={c.muted}>
                     Open the app once while connected and wait for offline readiness. Maps and favourites
-                    work offline. Forecasts need a connection. Help is a simulation.
+                    work offline. New forecasts need a connection. Help is a simulation.
                   </T>
                 </View>
               )}
               {settings}
               {clear && (
-                <T>Remove favourites, the selected resort, beta count settings and any local notes from the older demo?</T>
+                <T>Remove favourites, weather settings, saved forecasts, the selected resort, phone alerts, beta count settings and any local notes from the older demo?</T>
               )}
               <Button
                 label={clear ? "Confirm clear" : "Clear local data"}
                 kind="danger"
-                onPress={() => {
+                onPress={async () => {
                   if (!clear) {
                     setClear(true);
                     return;
+                  }
+                  if (device()) {
+                    try { await unsubscribe(); }
+                    catch {
+                      setError("Reconnect to remove phone alerts before clearing device data.");
+                      return;
+                    }
                   }
                   update(decode(null), true);
                   setClear(false);

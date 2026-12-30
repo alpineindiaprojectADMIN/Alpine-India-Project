@@ -193,6 +193,7 @@ export function parseWeather(input: unknown, p: Point, now: number) {
     }
   }
   const depth = h.snow_depth[hour];
+  const temps = h.temperature_2m.slice(hour, hour + 24);
   return {
     forecast,
     received: now,
@@ -205,6 +206,8 @@ export function parseWeather(input: unknown, p: Point, now: number) {
     last,
     accumulation: [6, 12, 24, 48].map((hours) => ({ hours, snow: window(hour, hours).snow })),
     next: window(hour, 24).snow,
+    gust: window(hour, 24).gust,
+    low: temps.every((t): t is number => t !== null) ? Math.min(...temps) : null,
     past: [24, 48, 72, 168].map((n) => combine(snow.slice(through - n, through))),
     asOf: h.time[hour].slice(11),
   };
