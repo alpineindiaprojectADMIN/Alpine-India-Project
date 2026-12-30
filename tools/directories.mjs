@@ -1,5 +1,5 @@
 import { forecastPoints } from "../content/forecast.mjs";
-import { sources, places, institutes, opportunities } from "../content/guide.mjs";
+import { sources, places, institutes, opportunities, gulmargFees } from "../content/guide.mjs";
 import { escape, section, intro, rows, link, mail } from "./layout.mjs";
 import { filters } from "./filters.mjs";
 import { lessons } from "./lessons.mjs";
@@ -12,7 +12,7 @@ const date = (iso) =>
     day: "numeric",
   });
 const sourceLink = (key) => link(sources[key][1], sources[key][0]);
-function evidence(item) {
+export function evidence(item) {
   return `<div class="evidence"><p>Sources reviewed · ${date(item.checked)}</p>
 ${item.identity ? `<p>Institute identity · ${sourceLink(item.identity)}</p>` : ""}
 <p>${item.identity ? "Published programme · " : ""}${item.sources.map(sourceLink).join(" · ")}</p>
@@ -63,6 +63,7 @@ const directory = filters(
       fields: { Region: p.state, Type: p.type, tags },
       html: `<article id="${p.id}"><p class="eyebrow">${escape(p.state)} · ${escape(p.region)}</p><h3>${escape(p.name)}</h3>
 <p class="meta">${escape(p.type)} · Sources reviewed ${date(p.checked)}</p><p>${escape(p.summary)}</p>${forecastPoints[p.id] ? link("/conditions.html?place=" + p.id + "#forecast", p.name + " forecast") : ""}
+${p.id === "gulmarg" ? `<p>${link("/iism-course.html", "IISM ski course alumni guide")}</p>` : ""}
 <p>${link("/conditions.html#facilities-" + p.id, p.name + " facilities and status")}</p>
 <details><summary>Travel, facilities and sources</summary>${facts(p, detail)}
 <p>${sourceLink("emergency")} · ${link("/learn.html#risk", "Terrain and risk")}</p>${evidence(p)}</details></article>`,
@@ -86,7 +87,7 @@ const training =
     "Learn and train",
     "Training institutes",
     "Compare published programmes. We check the institute’s identity and course sources. Accreditation, individual qualifications and current availability require separate checks.",
-    link("#standards", "How we check listings") + link("#credentials", "Check a guide’s credentials"),
+    link("/iism-course.html", "Inside the Gulmarg course", "btn") + link("#standards", "How we check listings") + link("#credentials", "Check a guide’s credentials"),
   ) +
   section(
     "Published programmes",
@@ -101,6 +102,14 @@ const training =
     ),
   ) +
   section(
+    "Inside the Gulmarg course",
+    `<p>${escape(gulmargFees)} IISM says the course fee includes your bed, meals, training and ski equipment.</p>
+<p>Check the application steps and packing list, then see how past students spent a day in training.</p>
+${link("/iism-course.html", "Read the alumni guide", "btn")}`,
+    "gulmarg-course",
+    "paper",
+  ) +
+  section(
     "How we check listings",
     rows([
       ["Institute identity", "We cross-check the name and location against a government source and link to the institute’s own materials. AIP has no affiliation with the listed institutes."],
@@ -109,7 +118,6 @@ const training =
       ["Corrections", `Use the correction link on the listing. Include the public source and date, and keep personal records and certificate images private. ${link(mail("Training listing review"), "Request a review")}`],
     ]),
     "standards",
-    "paper",
   ) +
   section(
     "Choosing a course",
@@ -128,7 +136,7 @@ export function calendar(compact = false) {
     html: `<article data-start="${o.start}" data-end="${o.end}" data-checked="${o.checked}" data-deadline="${o.deadline || ""}">
 <p class="eyebrow"><span class="timing">Published dates</span> · ${escape(o.organiser)} · ${escape(o.kind)}</p>
 <h3>${escape(o.title)}</h3><p>${date(o.start)} – ${date(o.end)}</p>
-${compact ? `<p class="meta">Notice reviewed ${date(o.checked)}</p>` : facts({ ...o, deadline: o.deadline ? date(o.deadline) : null }, { location: "Location", discipline: "Discipline", eligibility: "Eligibility", deadline: "Apply by", fees: "Fees" }) + sourceLink(o.registration) + evidence(o)}
+${compact ? `<p class="meta">Notice reviewed ${date(o.checked)}</p>` : facts({ ...o, deadline: o.deadline ? date(o.deadline) : null }, { location: "Location", discipline: "Discipline", eligibility: "Eligibility", deadline: "Apply by", fees: "Fees" }) + (o.organiser === "IISM" && o.location === "Gulmarg" && o.discipline === "Skiing" ? `<p>${link("/iism-course.html", "Read the alumni guide")}</p>` : "") + sourceLink(o.registration) + evidence(o)}
 </article>`,
   }));
   const body = compact
