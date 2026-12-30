@@ -1,0 +1,22 @@
+{
+  "name": "Alpine India Project · Resort preview",
+  "short_name": "AIP Mobile",
+  "id": "/app/",
+  "start_url": "/app/",
+  "scope": "/app/",
+  "display": "standalone",
+  "theme_color": "#105343",
+  "background_color": "#F6F6F0",
+  "icons": [
+    {
+      "src": "/app/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/app/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

@@ -2,7 +2,7 @@
 
 [Folder guide](../README.md) · [Device checks](../tests/README.md) · [Mountain information](../../docs/mountain-day.md)
 
-**v0.1 · Stage 1 prototype in review.** The [three-resort preview](../README.md) is available locally. Interviews, operator review and physical device comparisons remain open. No mobile feature has shipped.
+**v0.1 · Stage 1 web beta.** Try the [three-resort preview](https://alpineindiaproject.com/app/) or [build locally](../README.md). Interviews, operator review, physical device comparisons and native distribution remain open.
 
 ```mermaid
 flowchart LR

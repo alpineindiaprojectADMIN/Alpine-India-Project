@@ -13,13 +13,20 @@ export function watchCache(update: (message: string) => void) {
     update("Offline launch unavailable in this browser or development mode.");
     return;
   }
+  // Only the isolated local preview may register at the origin root.
+  const local = ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname);
+  const scope = new URL("./", location.href).pathname;
+  if (scope !== "/app/" && !(local && scope === "/")) {
+    update("Offline launch unavailable at this address.");
+    return;
+  }
   let active = true;
   const fail = () => {
     if (active) update("Offline launch unavailable. Keep this tab open.");
   };
   const timer = setTimeout(fail, 15000);
   navigator.serviceWorker
-    .register("/worker.js")
+    .register(scope + "worker.js", { scope, updateViaCache: "none" })
     .then(() => navigator.serviceWorker.ready)
     .then(() => {
       clearTimeout(timer);

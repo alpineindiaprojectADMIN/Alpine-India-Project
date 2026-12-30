@@ -1,5 +1,12 @@
+import { readFileSync } from "node:fs";
 import assert from "node:assert/strict";
-import { checkCommitMessage, checkName, checkText, isNoReply, checkIdentity } from "./privacy.mjs";
+import { reviewedFont, checkCommitMessage, checkName, checkText, isNoReply, checkIdentity } from "./privacy.mjs";
+
+const font = "app/Inter_400Regular.ttf";
+const bytes = readFileSync(font);
+assert(reviewedFont(font, bytes));
+assert(!reviewedFont("app/unknown.ttf", bytes));
+assert(!reviewedFont(font, bytes.subarray(1)));
 
 for (const path of ["config/.env.local", ".aws/credentials", "keys/id_ed25519", "cert.p12", "dump.sql"]) {
   assert.equal(checkName(path), "private filename");

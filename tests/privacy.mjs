@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
 import { lstatSync, readFileSync } from "node:fs";
 import exiftool from "exiftool-vendored.pl";
@@ -15,6 +16,16 @@ const privatePatterns = [
   ["private key", /-----BEGIN (?:[A-Z0-9 ]+ )?PRIVATE KEY-----/],
   ["possible international phone number", /(?:^|\s)\+[1-9]\d{0,2}(?:[ .()-]*\d){8,12}\b/],
 ];
+// Exactly the reviewed Inter 0.4.3 package files, including their metadata.
+// All other unknown binaries still fail, including renamed or modified fonts.
+const inter = new Map([
+  ["app/Inter_400Regular.ttf", "a414b48aa577ef2c62ebb135341ddeef33ee26a4f5dc9f787f93c1aab08ebb50"],
+  ["app/Inter_700Bold.ttf", "fbe825cbfc749317f57a1433d3905aa9d3f388732fd29b8e8a36f34845e3bc3e"],
+  ["app/Inter_800ExtraBold.ttf", "1b9fab96ffc7bca31a9d4cd4d660cce80b94695908ec7613afdece2b8cf803c2"],
+]);
+export function reviewedFont(path, bytes) {
+  return inter.has(path) && createHash("sha256").update(bytes).digest("hex") === inter.get(path);
+}
 const media = /\.(?:png|webp|heic|avif|jpe?g|gif|tiff?|mp4|mov|webm|m4v|pdf)$/i;
 const privateTag = /^(?:GPS.*|Location.*|Author|Artist|Creator|OwnerName|CameraOwnerName|.*SerialNumber|Ads.*|Email|Contact|Error)$/i;
 
@@ -86,7 +97,9 @@ export function scan() {
     if (reason) issues.add(reason);
   }
   function inspect(path, bytes) {
-    if (media.test(path)) record(checkMedia(bytes));
+    if (inter.has(path)) {
+      if (!reviewedFont(path, bytes)) record("unreviewed font");
+    } else if (media.test(path)) record(checkMedia(bytes));
     else if (bytes.includes(0)) record("unreviewed binary");
     else record(checkText(bytes.toString()));
   }
@@ -129,7 +142,7 @@ export function scan() {
       record("symlink or unsupported file");
       continue;
     }
-    const key = id + ":" + media.test(path);
+    const key = id + ":" + (inter.has(path) ? path : media.test(path));
     if (seen.has(key)) continue;
     seen.add(key);
     inspect(path, execFileSync("git", ["cat-file", "blob", id], {
