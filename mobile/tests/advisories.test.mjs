@@ -89,5 +89,31 @@ test("Official notices require effective dates, current coverage, ETag checks an
     now + 5,
     async () => new Response("unavailable", { status: 503 }),
   );
-  assert.equal((await advisories(DB, now + 6)).partial, true);
+  assert.deepEqual(await advisories(DB, now + 6), {
+    checked: null,
+    partial: true,
+    notices: [],
+  });
+});
+
+test("Workers request the fixed source without following a redirect", async () => {
+  const {
+    env: { DB },
+  } = await fixture();
+  const calls = [];
+  await refreshAdvisories(DB, now, async (source, options) => {
+    calls.push([source, options.redirect]);
+    return new Response(link(id), {
+      status: 302,
+      headers: { location: "https://example.org/" },
+    });
+  });
+  assert.deepEqual(calls, [
+    [
+      "https://sachet.ndma.gov.in/cap_public_website/rss/rss_india.xml",
+      "manual",
+    ],
+  ]);
+  assert.equal((await advisories(DB, now)).partial, true);
+  assert.deepEqual((await advisories(DB, now)).notices, []);
 });

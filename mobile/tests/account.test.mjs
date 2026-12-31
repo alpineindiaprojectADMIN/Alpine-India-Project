@@ -236,3 +236,28 @@ test("Email Worker sets a private session only after verification and deletes bo
     assert.equal(db.prepare("SELECT * FROM " + table).all().length, 0);
   }
 });
+
+test("Pilot email login rejects redirects without forwarding credentials", async (t) => {
+  const { env, db, record } = await provider();
+  const redirects = [];
+  t.mock.method(globalThis, "fetch", async (_, options) => {
+    redirects.push(options.redirect);
+    return new Response(null, {
+      status: 307,
+      headers: { location: "https://example.invalid/" },
+    });
+  });
+  const result = await emailAction(
+    env,
+    new URLSearchParams({
+      action: "login",
+      email: record.email,
+      password: random(),
+    }),
+    null,
+    now,
+  );
+  assert.deepEqual(redirects, ["manual"]);
+  assert.match(result.message, /Could not sign in/);
+  assert.equal(db.prepare("SELECT count(*) n FROM sessions").get().n, 0);
+});

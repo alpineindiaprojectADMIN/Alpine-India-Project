@@ -109,7 +109,9 @@ export function readCap(xml, id) {
 async function load(url, etag, fetcher, limit) {
   const r = await fetcher(url, {
     headers: etag ? { "If-None-Match": etag } : {},
-    redirect: "error",
+    // workerd only supports manual or follow at our compatibility date.
+    // Reject redirects as non-200 responses without contacting the target.
+    redirect: "manual",
     signal: AbortSignal.timeout(10000),
   });
   if (r.status === 304 && etag) return null;
@@ -192,6 +194,9 @@ export async function advisories(db, now) {
   if (!snapshot || now < snapshot.checked || now - snapshot.checked >= maxAge)
     return { notices: [], partial: true, checked: null };
   const { notices, partial } = JSON.parse(snapshot.body);
+  // A failed download is not a successful check with no current notices.
+  if (partial && !notices.length)
+    return { notices: [], partial: true, checked: null };
   return {
     checked: snapshot.checked,
     partial,
