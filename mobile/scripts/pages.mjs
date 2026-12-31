@@ -56,7 +56,7 @@ files.set("manifest.webmanifest", JSON.stringify({
 
 const bundle = "mobile.js?v=" + digest(code);
 files.set("index.html", html
-  .replace(/<meta httpEquiv="X-UA-Compatible"[^>]*>/, `<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://api.open-meteo.com https://aip-mobile-metrics.alpine-india-project.workers.dev/event https://aip-weather-alerts.alpine-india-project.workers.dev https://aip-snowpack.alpine-india-project.workers.dev/device; form-action https://aip-snowpack.alpine-india-project.workers.dev; object-src 'none'; base-uri 'none'">
+  .replace(/<meta httpEquiv="X-UA-Compatible"[^>]*>/, `<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://api.open-meteo.com https://aip-mobile-metrics.alpine-india-project.workers.dev/event https://aip-weather-alerts.alpine-india-project.workers.dev https://aip-snowpack.alpine-india-project.workers.dev/device https://aip-snowpack.alpine-india-project.workers.dev/advisories; form-action https://aip-snowpack.alpine-india-project.workers.dev; object-src 'none'; base-uri 'none'">
     <meta name="referrer" content="strict-origin">
     <meta name="description" content="Try the AIP resort preview for Gulmarg, Auli and Solang Valley. Compare forecasts, save favourites and explore offline community maps. Help is simulated.">`)
   .replace('href="/manifest.webmanifest"', 'href="/app/manifest.webmanifest"')

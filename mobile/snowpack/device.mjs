@@ -1,3 +1,4 @@
+import { locate } from "./location.mjs";
 import {
   calculateJwkThumbprint,
   decodeProtectedHeader,
@@ -55,7 +56,7 @@ export async function deviceRequest(req, db, form, now, cookie, response) {
   const { op } = payload;
   const sql = (q, ...params) => db.prepare(q).bind(...params);
   const me = await sql(
-    `SELECT r.id,r.nickname,r.home,r.sport,s.expires FROM devices d
+    `SELECT r.id,r.nickname,r.home,r.sport,s.expires,s.digest AS session FROM devices d
      JOIN sessions s ON s.digest=d.session JOIN riders r ON r.id=s.rider
      WHERE d.device=? AND s.expires>?`,
     key,
@@ -90,6 +91,10 @@ export async function deviceRequest(req, db, form, now, cookie, response) {
     ]);
   }
   if (path !== "/device") return failed(400);
+  if (typeof op === "string" && op.startsWith("gps-") && me.nickname) {
+    const result = await locate(db, me, payload, now);
+    return result ? json(result) : failed(400);
+  }
   if (op === "logout") {
     await action(db, me, new URLSearchParams({ action: "logout" }), now);
     return json({ signedOut: true });

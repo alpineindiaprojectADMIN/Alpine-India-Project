@@ -1,3 +1,11 @@
+import {
+  entryTable,
+  groupTables,
+  groupCleanup,
+  locationTables,
+  locationCleanup,
+  advisoryTable,
+} from "./schema.mjs";
 // The only record of a check-in is the current, directed share for one accepted connection.
 export const schema = [
   `CREATE TABLE IF NOT EXISTS riders (
@@ -37,6 +45,10 @@ export const schema = [
     area TEXT CHECK(area IN ('gulmarg','auli','solang')), expires INTEGER,
     wave INTEGER, PRIMARY KEY(link,rider)
   )`,
+  ...groupTables,
+  entryTable,
+  ...locationTables,
+  advisoryTable,
 ];
 export const minute = 60000;
 export const day = 1440 * minute;
@@ -68,6 +80,8 @@ export async function digest(text) {
 export function cleanup(db, now) {
   return db.batch(
     [
+      ...groupCleanup,
+      ...locationCleanup,
       "DELETE FROM sessions WHERE expires<=?",
       "DELETE FROM used WHERE expires<=?",
       "UPDATE riders SET invite=NULL, until_ms=NULL WHERE until_ms<=?",
@@ -111,15 +125,16 @@ export async function action(db, me, form, now) {
     await db.batch([
       sql("DELETE FROM sessions WHERE rider=?", id),
       sql("DELETE FROM signals WHERE rider=?", id),
+      sql("UPDATE packs SET invite=NULL,deadline=NULL WHERE owner=?", id),
       sql("UPDATE riders SET invite=NULL,until_ms=NULL WHERE id=?", id),
     ]);
     return "signed-out";
   }
   if (op === "hide") {
-    await sql(
-      "UPDATE signals SET area=NULL,expires=NULL WHERE rider=?",
-      id,
-    ).run();
+    await db.batch([
+      sql("DELETE FROM fixes WHERE rider=?", id),
+      sql("UPDATE signals SET area=NULL,expires=NULL WHERE rider=?", id),
+    ]);
     return true;
   }
   if (op === "profile") {

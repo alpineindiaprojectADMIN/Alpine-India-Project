@@ -1,3 +1,4 @@
+import type {Pin} from "./PackMap";
 import { useEffect, useRef, useState } from "react";
 import { AppState, Image, Pressable, StyleSheet, View } from "react-native";
 import { Crosshair, LocateFixed, Minus, Plus, type LucideIcon } from "lucide-react-native";
@@ -54,6 +55,7 @@ function Tool({
 }
 
 type Props = {
+  friends: Pin[];
   id: ResortID;
   layer: Layer;
   names: boolean;
@@ -67,6 +69,7 @@ type Props = {
   clear: () => void;
 };
 export function Mountain({
+  friends,
   id,
   layer,
   names,
@@ -297,6 +300,13 @@ export function Mountain({
                     </Label>
                   </G>
                 ))}
+                {friends.map((friend,index)=>{
+                  const [x,y]=screen([friend.lon,friend.lat]);
+                  return <G key={index}>
+                    <Circle cx={x} cy={y} r={13} fill="#793896" stroke="white" strokeWidth={2}/>
+                    <Label x={x} y={y+4} fontSize={12} fontFamily="InterBold" textAnchor="middle" fill="white">{index+1}</Label>
+                  </G>;
+                })}
                 {pin && (
                   <Circle cx={pin[0]} cy={pin[1]} r={6} fill={c.orange} stroke={c.ink} strokeWidth={2} />
                 )}

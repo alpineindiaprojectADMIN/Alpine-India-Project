@@ -45,7 +45,7 @@ export const guest = (
   mail = false,
 ) => `<section><h2>Your riding circle</h2>
 <p>One AIP account for your profile, favourites and Snowpack. New riders start hidden. Sign in or create an account with Google${mail ? " or a verified email and password" : ""}.</p>
-<p>Your chosen provider verifies your identity. AIP keeps a coded account ID and your chosen profile, favourites, device key identifier, connections and temporary check-ins on Cloudflare. AIP discards your Google email and photo. Sessions last seven days. Share your resort only with friends you choose until 6 pm IST. You can delete your account here.</p>
+<p>Your chosen provider verifies your identity. AIP keeps a coded account ID and your chosen profile, favourites, device key identifier, connections, temporary check-ins, packs, trips and any GPS fix you explicitly share on Cloudflare. AIP discards your Google email and photo. Sessions last seven days. Share your resort only with friends you choose until 6 pm IST. You can delete your account here.</p>
 <form method="post" action="/">
 ${pilot ? '<label>Private test code<input name="pilot" type="password" required autocomplete="off"></label>' : ""}
 <label><input required type="checkbox" name="consent" value="yes"> I want an AIP account and agree to the data use described above.</label>
@@ -90,6 +90,11 @@ if(button){
  };
  document.head.appendChild(sdk);
 }
+const filter=document.getElementById("pack-filter");
+if(filter)filter.addEventListener("input",()=>{
+ const query=filter.value.trim().toLowerCase();
+ for(const node of document.querySelectorAll("[data-discovery]"))node.hidden=!node.querySelector("strong").textContent.toLowerCase().includes(query);
+});
 const privateView=document.querySelector("[data-private]");
 if(privateView){
  const hide=()=>{privateView.hidden=true};
@@ -110,7 +115,15 @@ const options = (entries, selected) =>
   ).join("");
 const areaOptions = (id) => options(areas, id);
 
-export function dashboard(me, links, now, csrf, mail = false, linked = false) {
+export function dashboard(
+  me,
+  links,
+  now,
+  csrf,
+  mail = false,
+  linked = false,
+  groups = "",
+) {
   const form = (
     contents,
     id = "",
@@ -178,10 +191,12 @@ export function dashboard(me, links, now, csrf, mail = false, linked = false) {
       ? `
     <section><h2>${name}</h2><p>${me.sport === "Both" ? "Ski & snowboard" : me.sport} · Home · ${areas.get(me.home)}</p>
     <details><summary>Edit account profile</summary>${profile}</details></section>
-    <section><h2>My Snowpack</h2><p>Only the friend you choose sees your resort. No GPS or exact distance. Check-ins expire at 6 pm IST. Waves last 30 minutes.</p>
+    ${groups}
+    <section><h2>My Snowpack</h2><p>Check-ins show only the resort name. GPS is a separate choice in Map. Check-ins expire at 6 pm IST. Waves last 30 minutes.</p>
     <p>Last checked ${new Date(now + 330 * minute).toISOString().slice(11, 16)} IST · Self-reported</p>
     <a href="/">Refresh Snowpack</a>
-    ${links.some((r) => r.sharing) ? form(button("hide", "Stop all sharing", "stop")) : ""}
+    <p>Stop all sharing ends your resort check-ins and GPS sharing on all devices. Others may still see old points until they refresh.</p>
+    ${form(button("hide", "Stop all sharing", "stop"))}
     ${cards || "<p>Invite someone you know to ride together.</p>"}</section>
     <details><summary>Add a friend</summary><p>Create a code and send it privately. Only the latest code works. Requests expire in 24 hours.</p>
     ${form(button("invite", "Create invite code") + (me.until_ms > now ? button("cancel", "Cancel code", "soft") : ""))}

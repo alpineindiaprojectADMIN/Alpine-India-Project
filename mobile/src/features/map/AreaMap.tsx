@@ -1,3 +1,4 @@
+import {PackMap,type Pin} from "./PackMap";
 import { useState } from "react";
 import { Modal, View, Pressable, ScrollView, useWindowDimensions } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -12,7 +13,8 @@ import { Mountain } from "./Mountain";
 import { colour, typeLabel, type Feature, type Layer } from "./layers";
 import { heightAt, project, type Point, type Camera } from "./geometry";
 
-export function AreaMap({ id, report, upper }: { id: ResortID; report?: Report; upper: boolean }) {
+export function AreaMap({ id, report, upper, connected }: { connected:boolean; id: ResortID; report?: Report; upper: boolean }) {
+  const [pins,setPins]=useState<Pin[]>([]);
   const [hours, setHours] = useState(24);
   const area = resorts[id];
   const [filter, setFilter] = useState("All");
@@ -95,6 +97,7 @@ export function AreaMap({ id, report, upper }: { id: ResortID; report?: Report; 
       : "Shaded relief · 100 m contours · Heights approximate";
   const plot = (
     <Mountain
+      friends={connected?pins:[]}
       key={String(focus) + filter}
       manual={manual}
       setManual={setManual}
@@ -242,9 +245,9 @@ export function AreaMap({ id, report, upper }: { id: ResortID; report?: Report; 
       {legend}
       {filters}
       <T size={13} tone={c.muted}>
-        Drag or pinch to explore. The location button shows one fix for a minute. AIP never saves or sends
-        your position.
+        Drag or pinch to explore. My location shows one private fix on your device for a minute.
       </T>
+      {connected&&<PackMap area={id} setPins={setPins}/>}
       {weather || (
         <T size={13} tone={c.muted}>
           Load weather in Forecast to add a snow estimate here.

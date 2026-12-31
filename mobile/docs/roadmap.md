@@ -2,7 +2,7 @@
 
 [Folder guide](../README.md) · [Device checks](../tests/README.md) · [Mountain information](../../docs/mountain-day.md)
 
-**v0.4 · Mountain maps.** The [offline terrain and satellite pilot](../cartography/README.md) uses partial community coverage. Local and operator review remain open. v0.2 adds refresh, offline summaries and personal thresholds. v0.3 includes [optional phone alerts](../alerts/README.md) and India-time morning reports. Both stages ship together. Official alerts and public route sharing remain separate proposals. Try the [three-resort preview](https://alpineindiaproject.com/app/) or [build locally](../README.md). Interviews, operator review, physical device comparisons and native distribution remain open.
+**v0.4 · Mountain maps.** The [offline terrain and satellite pilot](../cartography/README.md) uses partial community coverage. Local and operator review remain open. v0.2 adds refresh, offline summaries and personal thresholds. v0.3 includes [optional phone alerts](../alerts/README.md) and India-time morning reports. Both stages ship together. Personal weather notifications are separate from the district notices below. Public route sharing remains a proposal. Try the [three-resort preview](https://alpineindiaproject.com/app/) or [build locally](../README.md). Interviews, operator review, physical device comparisons and native distribution remain open.
 
 ```mermaid
 flowchart LR
@@ -12,6 +12,15 @@ flowchart LR
     D --> E[More areas and alerts]
     E --> F[Community and touring]
 ```
+
+## v0.5–v0.8 · In development
+
+- **v0.5** · Check district notices in Forecast. [NDMA Sachet](https://sachet.ndma.gov.in/CapFeed) records are time-bound, partial and separate from personal weather reminders. Verify the scheduled feed, cancellations, coverage, expiry and failure states before release.
+- **v0.6** · Private packs and packs discoverable within the account pilot. Check approval rules, membership removal and blocking.
+- **v0.7** · Separate opt-in GPS sharing on Map for selected recipients. Review consent, withdrawal, stale markers, deletion, quota limits and physical phone behaviour with synthetic data before wider access.
+- **v0.8** · Member-only trips with a public meeting place, India time and capacity. Review trip visibility, leaving and cancellation.
+
+Keep the pilot restricted. Review disclosure text, hosting limits and device behaviour before publishing. The advisory service cannot verify a particular slope or dispatch help.
 
 ## 0 · Understand offline needs
 
@@ -58,7 +67,7 @@ Evaluate licensed offline maps, dated webcam images [#46](https://github.com/alp
 
 The [private Snowpack pilot](../snowpack/README.md) connects a web profile and favourites to one Google or verified email login. It supports mutual connections, waves and optional check-ins per friend. Guest invitations remain available. Check email delivery, recovery, device sign-in, blocking and deletion with consenting testers before public access. Group chats, distance estimates, automatic presence and background GPS remain outside this pilot.
 
-Before adding in-app ride groups, evaluate identity, participant consent, joining and leaving, moderation, reporting and deletion. Keep the private chat option available without an account.
+Before expanding in-app ride groups beyond the pilot, evaluate identity, participant consent, joining and leaving, moderation, reporting and deletion. Keep the private chat option available without an account.
 
 Start with private, user-controlled tracks, GPX import and export, distance and elevation profiles. Keep marked pistes separate from ski touring, splitboarding and backcountry routes. Support filters for activity, local grade, terrain, length, ascent, source and offline availability. Coordinate boundary education with [#48](https://github.com/alpineindiaprojectADMIN/Alpine-India-Project/issues/48).
 

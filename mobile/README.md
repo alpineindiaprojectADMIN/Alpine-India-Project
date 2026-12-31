@@ -1,8 +1,10 @@
 # AIP Mobile · Android and iPhone
 
-**v0.4 · Mountain maps.** Try Gulmarg, Auli and Solang Valley in a shared Expo and React Native app. The [website](../README.md) runs independently. Weather is modelled, community maps are incomplete and Help is simulated. Never use this prototype for navigation, safety decisions or emergency calls.
+**v0.8 · District advisories and Snowpack.** Try Gulmarg, Auli and Solang Valley in a shared Expo and React Native app. The [website](../README.md) runs independently. Weather is modelled, community maps are incomplete and Help is simulated. Never use this prototype for navigation, safety decisions or emergency calls.
 
 [Development stages](docs/roadmap.md) · [Data sources](src/data/README.md) · [Device tests](tests/README.md) · [Prototype issue #49](https://github.com/alpineindiaprojectADMIN/Alpine-India-Project/issues/49)
+
+Open **Forecast → Avalanche & area advisories** for district notices with the issuing source and India time. Check the original and follow local instructions. Missing or expired records leave conditions unknown. [Coverage and limitations](src/data/README.md#district-advisories)
 
 ## Profile and Snowpack
 
@@ -10,9 +12,15 @@ As a guest, open **Profile** to save a nickname, sport and home resort on this d
 
 The [private account pilot](snowpack/README.md) connects Profile, favourites and Snowpack with one Google or verified email sign-in. Use **Continue in AIP** to stay signed in on the web app for up to seven days. Guest imports are optional. Native development previews open the account service in a browser. Keep the pilot restricted pending review.
 
+In the web pilot, open **Profile → Open Snowpack → Packs & trips**. Start a private pack, request to join one or plan a ride with a public meeting point. A public pack is discoverable only inside the pilot.
+
+Open **Map → Snowpack map** to see positions shared with you. To share yours, choose individual riders, review the duration and confirm. A one-time point lasts up to 15 minutes even after leaving Map. Live updates end when you leave Map. Use **Stop GPS sharing** online to withdraw a point. [Privacy and expiry](snowpack/README.md#sharing-your-position)
+
 Under **Private invitations**, choose a resort and preview a wave for today or an invitation for another date. Only share or copy if you want to send the displayed text in your own chat. Neither action includes profile details or device coordinates. Guest invitations use your chat and keep no guest list.
 
 **How to read the app** works offline. **AIP Academy** opens the website. In **Resorts**, expand **Resort info & tickets** for a Google Maps search and [official sources and fare limits](src/data/README.md#resort-links-and-ticket-evidence).
+
+Preview with sample data · [Unavailable notices](docs/previews/DistrictNotices.png) · [Pack controls](docs/previews/Packs.png) · [GPS consent](docs/previews/ShareReview.png)
 
 [Profile preview](docs/previews/Profile.png) · [Resort details](docs/previews/ResortInfo.png)
 

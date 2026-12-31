@@ -139,7 +139,7 @@ export function Profile({ prefs: { rider, selected, favourites }, now, choose, s
             <Users color={c.green} size={22} />
             <T heading size={21}>My Snowpack</T>
           </View>
-          <T size={14} tone={c.muted}>Your AIP profile and favourites sync across devices. Only friends you choose can see a check-in.</T>
+          <T size={14} tone={c.muted}>Manage packs, organise trips and check in with friends. Choose individual GPS recipients in Map.</T>
           <Button label="Open Snowpack" disabled={auth.busy} onPress={()=>void auth.run("open")} />
           {!rider && guest.rider && <Button label="Review guest profile to import" kind="plain" onPress={()=>{setCopying(true);setEditing(true);}} />}
           {!!missing.length && <Button label={"Add guest favourites ("+missing.length+")"} kind="plain" disabled={auth.busy} onPress={()=>void auth.run({op:"import", favourites:missing})} />}

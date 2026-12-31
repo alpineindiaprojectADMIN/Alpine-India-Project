@@ -12,7 +12,8 @@ async function firebase(env, method, body) {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(body),
-      redirect: "error",
+      // Never forward credentials. Treat 3xx as a failed sign-in below.
+      redirect: "manual",
       signal: AbortSignal.timeout(10000),
     },
   );

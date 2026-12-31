@@ -59,10 +59,29 @@ const encode = (bytes: Uint8Array) =>
 const utf8 = (value: unknown) =>
   new TextEncoder().encode(JSON.stringify(value));
 
+export type Fix = {
+  area: ResortID;
+  lat: number;
+  lon: number;
+  accuracy: number;
+  measured: number;
+};
+type GPS =
+  | { op: "gps-list" | "gps-stop" }
+  | (Fix &
+      (
+        | {
+            op: "gps-start";
+            duration: string;
+            targets: string[];
+            consent: true;
+          }
+        | { op: "gps-update"; ticket: string }
+      ));
 async function sign(
   pair: CryptoKeyPair,
   path: string,
-  action: Operation | { op: "connect" | "snowpack" },
+  action: Operation | GPS | { op: "connect" | "snowpack" },
 ) {
   const jwk = await crypto.subtle.exportKey("jwk", pair.publicKey);
   const header = encode(utf8({ alg: "ES256", typ: "aip-device+jwt", jwk }));
@@ -120,13 +139,11 @@ export async function navigate(connected: boolean) {
 export async function forgetAccount() {
   if (supported) await keys(null);
 }
-export async function accountRequest(
-  action: Operation,
-): Promise<Account | null> {
+async function request(action: Operation | GPS) {
   if (!supported) return null;
   const pair = await keys();
   if (!pair) return null;
-  const result = await fetch(endpoint + "/device", {
+  return fetch(endpoint + "/device", {
     method: "POST",
     credentials: "omit",
     mode: "cors",
@@ -136,6 +153,17 @@ export async function accountRequest(
     body: new URLSearchParams({ proof: await sign(pair, "/device", action) }),
     signal: AbortSignal.timeout(12000),
   });
+}
+export async function gpsRequest<T>(action: GPS): Promise<T> {
+  const result = await request(action);
+  if (!result?.ok) throw Error("Unavailable");
+  return result.json();
+}
+export async function accountRequest(
+  action: Operation,
+): Promise<Account | null> {
+  const result = await request(action);
+  if (!result) return null;
   if (result.status === 401 || (action.op === "logout" && result.ok)) {
     await forgetAccount();
     return null;

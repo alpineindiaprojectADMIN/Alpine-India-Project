@@ -1,3 +1,5 @@
+import { advisories, refreshAdvisories } from "./advisories.mjs";
+import { groupView, groupAction } from "./groups.mjs";
 import { deviceRequest, confirmDevice, appOrigin, pairing } from "./device.mjs";
 import { emailAction } from "./email.mjs";
 import { connectPage, goBack } from "./views.mjs";
@@ -140,6 +142,15 @@ export async function handle(req, env, now = Date.now(), keys = googleKeys) {
   if (url.protocol !== "https:" || url.search) return denied();
   if (req.method === "GET" && url.pathname === "/account.js")
     return response(appScript, 200, [], false, true);
+  if (req.method === "GET" && url.pathname === "/advisories" && env.DB) {
+    return Response.json(await advisories(env.DB, now), {
+      headers: {
+        "Cache-Control": "no-store",
+        "Access-Control-Allow-Origin": appOrigin,
+        "X-Content-Type-Options": "nosniff",
+      },
+    });
+  }
   const devicePath = ["/connect", "/open", "/device"].includes(url.pathname);
   if (
     devicePath
@@ -183,6 +194,7 @@ export async function handle(req, env, now = Date.now(), keys = googleKeys) {
               csrf,
               mail,
               !!linked,
+              me.nickname ? await groupView(env.DB, me.id, now, csrf) : "",
             )
           : guest(pilot, mail),
       ),
@@ -291,13 +303,22 @@ export async function handle(req, env, now = Date.now(), keys = googleKeys) {
         "Confirm the linked email and password to delete your account.",
       );
   }
-  const outcome = await action(env.DB, me, form, now);
+  const outcome =
+    me.nickname && /^(pack|trip)-/.test(op)
+      ? await groupAction(env.DB, me.id, form, now)
+      : await action(env.DB, me, form, now);
   if (!outcome)
     return error(
       400,
       "No change made. Check the details or refresh to see the current options.",
     );
   if (outcome === "signed-out") return response("", 303, clear());
+  if (outcome.packCode)
+    return response(
+      page(
+        `<section><h2>One-time pack code</h2><p>Share privately. Expires in 15 minutes. Approve the request in Members and requests.</p><code>${outcome.packCode}</code></section><a href="/">Done</a>`,
+      ),
+    );
   if (outcome.code)
     return response(
       page(`<section><h2>One-time invitation</h2>
@@ -319,5 +340,6 @@ export default {
   },
   async scheduled(_event, env) {
     await cleanup(env.DB, Date.now());
+    await refreshAdvisories(env.DB, Date.now());
   },
 };
