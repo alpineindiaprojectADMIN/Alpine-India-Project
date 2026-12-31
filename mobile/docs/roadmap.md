@@ -13,6 +13,15 @@ flowchart LR
     E --> F[Community and touring]
 ```
 
+## v0.5–v0.8 · In development
+
+- **v0.5** · Check district notices in Forecast. [NDMA Sachet](https://sachet.ndma.gov.in/CapFeed) records are time-bound, partial and separate from personal weather reminders. Verify the scheduled feed, cancellations, coverage, expiry and failure states before release.
+- **v0.6** · Private packs and packs discoverable within the account pilot. Check approval rules, membership removal and blocking.
+- **v0.7** · Separate opt-in GPS sharing on Map for selected recipients. Review consent, withdrawal, stale markers, deletion, quota limits and physical phone behaviour with synthetic data before wider access.
+- **v0.8** · Member-only trips with a public meeting place, India time and capacity. Review trip visibility, leaving and cancellation.
+
+Keep the pilot restricted. Review disclosure text, hosting limits and device behaviour before publishing. The advisory service cannot verify a particular slope or dispatch help.
+
 ## 0 · Understand offline needs
 
 - [ ] With consent, ask first-time visitors and local riders which information they need when reception drops. Record anonymous findings and limits. See [#28](https://github.com/alpineindiaprojectADMIN/Alpine-India-Project/issues/28).

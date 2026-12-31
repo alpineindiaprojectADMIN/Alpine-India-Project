@@ -101,6 +101,30 @@ test("Two separate browser accounts, mutual consent, wave, withdrawal and deleti
   expect(await a.evaluate(() => document.documentElement.scrollWidth)).toBe(
     320,
   );
+  await a.getByText("Start a pack").click();
+  await a.getByLabel("Pack name").fill("Glacier group");
+  await a.getByLabel(/Public in the pilot/).check();
+  await tap(a, "Create pack");
+  await b.reload();
+  await b.getByText("Find or join a pack").click();
+  await tap(b, "Request membership");
+  await a.reload();
+  await a.getByText(/Glacier group · Public/).click();
+  await a.getByText("Members and requests").click();
+  await tap(a, "Approve");
+  await b.reload();
+  await b.getByText(/Glacier group · Public/).click();
+  await b.getByText("Plan a trip").click();
+  await b.getByLabel(/Meet in the next/).fill("2027-01-01T09:15");
+  await b.getByLabel("Public meeting point").fill("Ticket desk");
+  await tap(b, "Create trip");
+  await a.reload();
+  await a.getByText(/Glacier group · Public/).click();
+  await expect(a.getByText(/Ticket desk/)).toBeVisible();
+  await tap(a, "Join trip");
+  await a.getByText(/Glacier group · Public/).click();
+  await expect(a.getByText(/2 spaces left/)).toBeVisible();
+  await tap(a, "Leave trip");
   await tap(a, "Stop all sharing");
   await expect(a.getByText("Share a resort")).toBeVisible();
   await b.reload();

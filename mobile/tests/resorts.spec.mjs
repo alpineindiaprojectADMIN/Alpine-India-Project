@@ -34,7 +34,7 @@ test("Forecast is on demand and all seven days expand into 12 windows", async ({
   expect(requests).toBe(1);
   await button(page, /Show 48 h/).click();
   await expect(page.getByText("Past 72 h")).toBeVisible();
-  const dates = page.locator("[aria-expanded]");
+  const dates = page.locator('[aria-expanded][aria-describedby^="weather-"]');
   await expect(dates).toHaveCount(7);
   for (let i = 0; i < 7; i++) {
     await dates.nth(i).click();
@@ -187,9 +187,9 @@ test("Switch heights, compare sunshine and carry the right forecast into the map
   await button(page, "Load Gulmarg forecast").click();
   await expect(page.getByText("2,650 m · IST")).toBeVisible();
   await expect(page.getByText(/Both heights share/)).toBeVisible();
-  await page.locator("[aria-expanded]").first().click();
+  await page.locator('[aria-expanded][aria-describedby^="weather-"]').first().click();
   await expect(page.getByText(/Sunshine 6h 00m · Daylight 10h/)).toBeVisible();
-  await expect(page.locator("[aria-expanded]").first()).toHaveAccessibleDescription(
+  await expect(page.locator('[aria-expanded][aria-describedby^="weather-"]').first()).toHaveAccessibleDescription(
     /Partly cloudy.*Sunshine 6h 00m/,
   );
   await button(page, /Upper lift/).click();
@@ -198,9 +198,9 @@ test("Switch heights, compare sunshine and carry the right forecast into the map
   await expect(page.getByText("150 cm", { exact: true })).toBeVisible();
   await expect(page.getByText(/29 Dec · Snow/)).toBeVisible();
   await button(page, "Later days").click();
-  await expect(page.locator("[aria-expanded]").last()).toBeInViewport();
+  await expect(page.locator('[aria-expanded][aria-describedby^="weather-"]').last()).toBeInViewport();
   await button(page, "Earlier days").click();
-  await expect(page.locator("[aria-expanded]").first()).toBeInViewport();
+  await expect(page.locator('[aria-expanded][aria-describedby^="weather-"]').first()).toBeInViewport();
   await axe(page);
   await tab(page, "Map");
   await expect(page.getByText(/Upper lift · 3,953 m/)).toBeVisible();

@@ -205,7 +205,7 @@ function Companion() {
               favourite={prefs.favourites.includes(id)}
             />
           )}
-          {tab === "Map" && <AreaMap key={id} id={id} report={forecast.report} upper={forecast.upper} />}
+          {tab === "Map" && <AreaMap connected={!!auth.account?.rider && !help} key={id} id={id} report={forecast.report} upper={forecast.upper} />}
           {tab === "Profile" && auth.restoring && <T>Checking account…</T>}
           {tab === "Profile" && !auth.restoring && (
             <Profile prefs={prefs} now={now} choose={choose} auth={auth} guest={guest}

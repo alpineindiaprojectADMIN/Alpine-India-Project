@@ -165,6 +165,37 @@ test("One device login restores Profile, favourites and Snowpack without exposin
     await expect(tab).toHaveAttribute("aria-selected", "true");
     await expect.poll(bottomGap).toBe(0);
   }
+  // Synthetic location, held only by the local fixture.
+  db.exec(
+    "INSERT INTO riders(subject,nickname) VALUES('second','Lake'); INSERT INTO links(sender,recipient,state) VALUES(1,2,'friends')",
+  );
+  await page.evaluate(() => {
+    window.requestsForPosition = 0;
+    Object.defineProperty(navigator, "geolocation", {
+      value: {
+        getCurrentPosition(done) {
+          window.requestsForPosition++;
+          done({
+            timestamp: Date.now(),
+            coords: { latitude: 34.035, longitude: 74.367, accuracy: 12 },
+          });
+        },
+      },
+    });
+  });
+  await menu.getByRole("tab", { name: "Map" }).click();
+  await button("Snowpack map").click();
+  await button("Lake · Friend · #2").click();
+  await button("Review sharing").click();
+  expect(await page.evaluate(() => window.requestsForPosition)).toBe(0);
+  await button("Confirm GPS sharing").click();
+  await expect(button("Stop GPS sharing")).toBeVisible();
+  expect(await page.evaluate(() => window.requestsForPosition)).toBe(1);
+  expect(db.prepare("SELECT COUNT(*) n FROM viewers").get().n).toBe(1);
+  await button("Stop GPS sharing").click();
+  await expect(button("Stop GPS sharing")).toHaveCount(0);
+  expect(db.prepare("SELECT COUNT(*) n FROM fixes").get().n).toBe(0);
+  await menu.getByRole("tab", { name: "Profile" }).click();
   await button("Sign out everywhere").click();
   await expect(button("Sign in or create account")).toBeVisible();
   expect(db.prepare("SELECT * FROM devices").all()).toHaveLength(0);

@@ -1,3 +1,4 @@
+import { Advisories } from "./Advisories";
 import { useState, type ReactNode } from "react";
 import { ImageBackground, View } from "react-native";
 import { LinearGradient } from "expo-linear-gradient";
@@ -102,6 +103,7 @@ export function Today({
             disabled={offline || loading} onPress={load} />
         </View>
       )}
+      <Advisories key={id} id={id} now={now} offline={offline} />
       <Alerts id={id} pair={pair} now={now} current={current} configure={configure} offline={offline} />
       <Levels pair={pair} upper={upper} selectUpper={selectUpper} />
       {report && <Outlook report={report} />}

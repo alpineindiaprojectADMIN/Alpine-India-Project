@@ -25,7 +25,7 @@ const shell = [...attributes(parse(readFileSync(beta, "utf8")))];
 assert(shell.some(a => a.name === "robots" && a.content === "noindex"));
 assert(shell.some(a => a.rel === "manifest" && a.href === "/app/manifest.webmanifest"));
 assert(shell.some(a => a["http-equiv"] === "Content-Security-Policy" && a.content.includes("script-src 'self'")));
-assert(shell.some(a => a.content?.includes("connect-src 'self' https://api.open-meteo.com https://aip-mobile-metrics.alpine-india-project.workers.dev/event https://aip-weather-alerts.alpine-india-project.workers.dev https://aip-snowpack.alpine-india-project.workers.dev/device; form-action https://aip-snowpack.alpine-india-project.workers.dev;")));
+assert(shell.some(a => a.content?.includes("connect-src 'self' https://api.open-meteo.com https://aip-mobile-metrics.alpine-india-project.workers.dev/event https://aip-weather-alerts.alpine-india-project.workers.dev https://aip-snowpack.alpine-india-project.workers.dev/device https://aip-snowpack.alpine-india-project.workers.dev/advisories; form-action https://aip-snowpack.alpine-india-project.workers.dev;")));
 assert.equal(shell.find(a => a["http-equiv"] === "Content-Security-Policy").content.match(/form-action/g)?.length, 1);
 assert(!shell.some(a => a["data-cf-beacon"] || a.name === "google-site-verification"));
 const manifest = JSON.parse(readFileSync("app/manifest.webmanifest", "utf8"));

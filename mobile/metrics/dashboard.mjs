@@ -27,7 +27,7 @@ ${group("Opens by platform", {ios:"iPhone / iPad",android:"Android",other:"Other
 ${group("Resort selections", {gulmarg:"Gulmarg",auli:"Auli",solang:"Solang Valley"})}
 ${group("Feature use", {forecast:"Forecast requests",map:"Map opens",ride:"Invitation previews"})}
 ${group("Feedback taps", {useful:"Useful",improve:"Needs work",bug:"Found a bug"})}
-${group("Opens by version", {"v0.4.0":"v0.4.0","v0.3.0":"v0.3.0","v0.1.0":"v0.1.0"})}</main>
+${group("Opens by version", {"v0.8.0":"v0.8.0","v0.4.0":"v0.4.0","v0.3.0":"v0.3.0","v0.1.0":"v0.1.0"})}</main>
 <section><h2>Daily active estimates · 14 days</h2>${days.map(day => {
     const n = count("daily",day,day);
     return `<div>${day}<meter aria-label="Active" min="0" max="${max}" value="${n}"></meter><strong>${fmt(n)}</strong></div>`;
