@@ -26,6 +26,12 @@
       }
     </style>
 
+    <style>
+      /* A browser handoff can scroll the outer page on an installed app.
+         Pin the shell and let only the app's scroll views move. */
+      html, body { overflow: hidden; overscroll-behavior-y: none; }
+      #root { position: fixed; inset: 0; height: auto; height: 100dvh; }
+    </style>
     <meta name="theme-color" content="#105343">
     <meta name="robots" content="noindex">
     <link rel="manifest" href="/app/manifest.webmanifest">
@@ -38,6 +44,6 @@
     <noscript> You need to enable JavaScript to run this app. </noscript>
     <!-- The root element for your Expo app. -->
     <div id="root"></div>
-  <script src="/app/mobile.js?v=a28806026223babe" defer></script>
+  <script src="/app/mobile.js?v=65752332e6609396" defer></script>
 </body>
 </html>

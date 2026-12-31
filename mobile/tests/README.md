@@ -42,3 +42,9 @@ Stop beta distribution if testers interpret an absent warning as an all-clear, m
 The browser suite covers profile editing, clearing, offline restart, keyboard use, layout from 320 to 1280 px and the exact share payload with a simulated share sheet. Verify the real keyboard and share sheet on both platforms with a fictional nickname. Cancel without sending. Check large text, private browsing, cold startup, scroll smoothness and the external district and operator links on a local connection. Physical device checks and in-person ticket confirmation remain open.
 
 The account tests use generated identities, simulated Firebase responses and a temporary local database. Check consent, verification, explicit linking, replay rejection, session expiry, guest imports, reopening Snowpack and sign-out across devices. Before widening the pilot, test real email delivery, reset links, deletion and device return on installed Safari and Chrome web apps. Make sure a cancelled or expired sign-in leaves guest data unchanged. Use consenting testers and keep credentials out of test output.
+
+### Returning from Snowpack on iPhone
+
+The installable app keeps its header and tabs in a fixed viewport. Each screen scrolls inside it. The account test simulates a 44 px outer page shift during a cancelled handoff, then opens Snowpack and checks the return in portrait and landscape. Run it in WebKit with `npm run test:web -- --browser=webkit account.spec.mjs` after installing the matching Playwright browser and running `npm run build:pages` in `mobile/`.
+
+On a physical iPhone, launch AIP from the Home Screen. Scroll Profile, open Snowpack, dismiss the browser and check all four tabs. Repeat using **Back to AIP**, then rotate and switch apps. Check that the menu stays above the home indicator with no new gap and that Profile and the map still respond to touch. Browser automation cannot reproduce the iOS browser sheet itself.

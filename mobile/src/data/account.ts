@@ -106,12 +106,16 @@ export async function navigate(connected: boolean) {
   input.value = await sign(pair, path, {
     op: connected ? "snowpack" : "connect",
   });
+  form.hidden = true;
   form.method = "post";
   form.action = endpoint + path;
   form.append(input);
   document.body.append(form);
-  form.submit();
-  form.remove();
+  try {
+    form.submit();
+  } finally {
+    form.remove();
+  }
 }
 export async function forgetAccount() {
   if (supported) await keys(null);

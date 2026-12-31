@@ -8,6 +8,7 @@ test.use({ serviceWorkers: "block", reducedMotion: "reduce" });
 test("One device login restores Profile, favourites and Snowpack without exposing guest preferences", async ({
   page,
   context,
+  browserName,
 }) => {
   const { env, db } = await fixture();
   const secret = random();
@@ -38,6 +39,18 @@ test("One device login restores Profile, favourites and Snowpack without exposin
     }
     expect(url.origin).toBe(accountOrigin);
     const headers = await req.allHeaders();
+    // WebKit omits Cookie in intercepted request headers. Forward its
+    // actual cookie jar only on the mock account page's own navigations.
+    if (
+      browserName === "webkit" &&
+      !headers.cookie &&
+      url.pathname === "/" &&
+      req.isNavigationRequest()
+    ) {
+      headers.cookie = (await context.cookies(req.url()))
+        .map(({ name, value }) => name + "=" + value)
+        .join("; ");
+    }
     if (url.pathname === "/device") expect(headers.cookie).toBeUndefined();
     const response = await handle(
       new Request(req.url(), {
@@ -93,12 +106,65 @@ test("One device login restores Profile, favourites and Snowpack without exposin
   await expect(page.getByText("Glacier", { exact: true })).toBeVisible();
   expect(db.prepare("SELECT area FROM favourites").get().area).toBe("auli");
   await context.clearCookies();
+  // Simulate the outer document scrolling during a standalone browser
+  // handoff. Only the inner Profile scroll view should move.
+  const menu = page.getByRole("tablist", { name: "Main navigation" });
+  const bottomGap = () =>
+    menu.evaluate((el) =>
+      Math.round(window.innerHeight - el.getBoundingClientRect().bottom),
+    );
+  await expect.poll(bottomGap).toBe(0);
+  await page.evaluate(() => {
+    const original = HTMLFormElement.prototype.submit;
+    HTMLFormElement.prototype.submit = function () {
+      HTMLFormElement.prototype.submit = original;
+      const space = document.createElement("div");
+      space.style.cssText = "position:absolute;top:100%;height:44px;width:1px";
+      document.body.append(space);
+      window.scrollTo(0, 44);
+      const nav = document.querySelector('[role="tablist"]');
+      window.handoff = {
+        gap: Math.round(innerHeight - nav.getBoundingClientRect().bottom),
+        formBoxes: this.getClientRects().length,
+      };
+      space.id = "handoff-space";
+      // Simulate dismissing the browser sheet without leaving the app.
+    };
+  });
+  await button("Open Snowpack").click();
+  await expect.poll(() => page.evaluate(() => window.handoff)).toBeTruthy();
+  expect(await page.evaluate(() => window.handoff)).toEqual({
+    gap: 0,
+    formBoxes: 0,
+  });
+  await page.evaluate(() =>
+    window.dispatchEvent(
+      new PageTransitionEvent("pageshow", { persisted: true }),
+    ),
+  );
+  await expect.poll(bottomGap).toBe(0);
+  await page.evaluate(() => document.getElementById("handoff-space").remove());
   await button("Open Snowpack").click();
   await expect(
     page.getByRole("heading", { name: "My Snowpack" }),
   ).toBeVisible();
   await expect(page.getByRole("heading", { name: "Glacier" })).toBeVisible();
   await page.getByText("Back to AIP", { exact: false }).click();
+  await expect(button("Open Snowpack")).toBeVisible();
+  for (const [width, height] of [
+    [390, 760],
+    [844, 390],
+    [390, 844],
+  ]) {
+    await page.setViewportSize({ width, height });
+    await expect.poll(bottomGap).toBe(0);
+  }
+  for (const name of ["Forecast", "Map", "Resorts", "Profile"]) {
+    const tab = menu.getByRole("tab", { name, exact: true });
+    await tab.click();
+    await expect(tab).toHaveAttribute("aria-selected", "true");
+    await expect.poll(bottomGap).toBe(0);
+  }
   await button("Sign out everywhere").click();
   await expect(button("Sign in or create account")).toBeVisible();
   expect(db.prepare("SELECT * FROM devices").all()).toHaveLength(0);
