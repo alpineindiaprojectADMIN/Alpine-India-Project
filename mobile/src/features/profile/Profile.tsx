@@ -4,6 +4,7 @@ import { ArrowRight, LockKeyhole, MountainSnow, Pencil, Users } from "lucide-rea
 import Svg, { Path } from "react-native-svg";
 import { ids, readRider, resorts, sports, type Preferences, type ResortID, type Rider } from "../../data/resorts";
 import { Button, Card, T, c, s } from "../../ui/kit";
+import { External } from "../../ui/External";
 import { Ride } from "../today/Ride";
 import { Guide } from "./Guide";
 
@@ -123,14 +124,22 @@ export function Profile({ prefs: { rider, selected }, now, choose, save }: {
     <>
       <T heading size={28}>Profile</T>
       <RiderCard rider={rider} edit={() => setEditing(true)} home={() => rider && choose(rider.home)} />
-      <Guide />
       <Card>
         <View style={s.row}>
           <Users color={c.green} size={22} />
           <T heading size={21}>Snowpack</T>
         </View>
         <T tone={c.muted} size={14}>
-          Wave to friends riding today or plan a day together. Preview a private chat message here. No location sharing or nearby search.
+          Private pilot · Add friends, wave and share a resort until 6 pm IST. Hidden by default. No GPS.
+        </T>
+        <External label="Google sign-in & Snowpack account" url="https://aip-snowpack.alpine-india-project.workers.dev/" />
+        <T size={13} tone={c.muted}>
+          Sign in or sign up in your browser with a test code. Your guest profile stays on this device.
+        </T>
+        <View style={s.divider} />
+        <T bold>Guest invitations</T>
+        <T tone={c.muted} size={14}>
+          Preview a wave or ride invitation for your own chat.
         </T>
         <View style={s.wrap}>
           {ids.map(id => (
@@ -140,6 +149,7 @@ export function Profile({ prefs: { rider, selected }, now, choose, save }: {
         </View>
         <Ride key={area} id={area} now={now} snowpack />
       </Card>
+      <Guide />
     </>
   );
 }

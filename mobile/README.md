@@ -8,7 +8,9 @@
 
 Open **Profile** to save a nickname, sport and home resort. The home shortcut selects a forecast. The app keeps this optional profile in device preferences. Other people using the same browser or device can read it. Use **Edit profile → Remove profile** to keep favourites and alerts, or **Resorts → Clear local data** for a full reset.
 
-In **Snowpack**, choose a resort and preview a wave for today or an invitation for another date. Only share or copy if you want to send the displayed text in your own chat. Neither action includes profile details or device coordinates. AIP has no guest list or nearby rider lookup.
+The optional [Snowpack account pilot](snowpack/README.md) opens in the browser from **Profile**. Sign in or register with Google, approve connections and share a manual resort check-in with a selected friend. Keep the pilot restricted pending review.
+
+Under **Guest invitations**, choose a resort and preview a wave for today or an invitation for another date. Only share or copy if you want to send the displayed text in your own chat. Neither action includes profile details or device coordinates. Guest invitations use your chat and keep no guest list.
 
 **How to read the app** works offline. **AIP Academy** opens the website. In **Resorts**, expand **Resort info & tickets** for a Google Maps search and [official sources and fare limits](src/data/README.md#resort-links-and-ticket-evidence).
 

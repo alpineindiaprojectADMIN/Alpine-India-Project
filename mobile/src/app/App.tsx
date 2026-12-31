@@ -51,7 +51,22 @@ function Companion() {
   const [prefs, setPrefs] = useState<Preferences>(initial.prefs);
   const [error, setError] = useState(initial.message);
   const [cache, setCache] = useState(storage.readyLabel);
-  const [tab, setTab] = useState<Tab>("Forecast");
+  const [tab, setTab] = useState<Tab>(() =>
+    Platform.OS === "web" && typeof location !== "undefined" && location.hash === "#profile"
+      ? "Profile" : "Forecast");
+  useEffect(() => {
+    if (Platform.OS !== "web") return;
+    const back = () => {
+      if (location.hash === "#profile") {
+        window.history.replaceState(null, "", location.pathname);
+        setTab("Profile");
+        setHelp(false);
+      }
+    };
+    back();
+    window.addEventListener("hashchange", back);
+    return () => window.removeEventListener("hashchange", back);
+  }, []);
   const [clear, setClear] = useState(false);
   useEffect(() => {
     setClear(false);
@@ -205,7 +220,7 @@ function Companion() {
               )}
               {settings}
               {clear && (
-                <T>Remove your rider profile, favourites, weather settings, saved forecasts, the selected resort, phone alerts, beta count settings and any local notes from the older demo?</T>
+                <T>Remove your rider profile, favourites, weather settings, saved forecasts, the selected resort, phone alerts, beta count settings and any local notes from the older demo? Manage your Snowpack account separately in Profile.</T>
               )}
               <Button
                 label={clear ? "Confirm clear" : "Clear local data"}
