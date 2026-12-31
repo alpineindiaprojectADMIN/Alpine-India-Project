@@ -56,6 +56,10 @@ Evaluate licensed offline maps, dated webcam images [#46](https://github.com/alp
 
 ## 5 · Explore touring and community reports
 
+The local profile supports a home resort and riding preference. Snowpack previews a wave or dated ride invitation for a private chat. Members, presence and delivery are future work.
+
+For a later pilot, start with mutual invitations and voluntary same-resort check-ins. Default to hidden, show who can see a check-in, allow immediate withdrawal and expire it at the end of the riding day. Offer a wave only within an accepted group, with mute, block and reporting. Keep precise coordinates out of group messages. Review identity, consent, abuse handling, retention and costs before enabling accounts or proximity features.
+
 Before adding in-app ride groups, evaluate identity, participant consent, joining and leaving, moderation, reporting and deletion. Keep the private chat option available without an account.
 
 Start with private, user-controlled tracks, GPX import and export, distance and elevation profiles. Keep marked pistes separate from ski touring, splitboarding and backcountry routes. Support filters for activity, local grade, terrain, length, ascent, source and offline availability. Coordinate boundary education with [#48](https://github.com/alpineindiaprojectADMIN/Alpine-India-Project/issues/48).

@@ -1,7 +1,7 @@
 // Served only from /app/worker.js. Never take control of the website.
 const base = new URL("/app/", self.location.origin);
 const prefix = "aip-resort-beta-";
-const version = prefix + "1c3eb30b3aaed59f13b5";
+const version = prefix + "0f74f22ade7369ace96f";
 const assets = [
   "Inter_400Regular.ttf",
   "Inter_700Bold.ttf",
@@ -17,7 +17,7 @@ const assets = [
   "inter-license.txt",
   "logo.png",
   "manifest.webmanifest",
-  "mobile.js?v=71c0c9fd39fffa7a",
+  "mobile.js?v=75b823ad253b42da",
   "notices.txt",
   "ridge.jpg",
   "solang-satellite.jpg",

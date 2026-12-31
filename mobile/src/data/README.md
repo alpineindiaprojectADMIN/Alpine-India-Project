@@ -42,3 +42,15 @@ The community extract omits backcountry routes, abandoned facilities and unconfi
 [Native SQLite](storage.ts) and [browser storage](storage.web.ts) keep the selection and favourites. **Clear local data** removes these and any earlier demo trip. The browser service worker caches the static export. Clear browser site data to remove cached app files.
 
 **Ride together** prepares text for a resort and date. Users choose where to send it. AIP has no account system, guest list or message archive. Help remains a simulation. Follow the [verification policy](../../../docs/content-verification.md) before introducing operator reports, hazard information or real contacts.
+
+## Resort links and ticket evidence
+
+Reviewed 31 December 2026. Open **Resorts → Resort info & tickets** for each area. Google Maps searches for the named resort and region. The app puts no device coordinates in these links. Opening a link takes the visitor to the destination service. The guide does not request third-party data in the background.
+
+| Area | Source and scope | Limits |
+| --- | --- | --- |
+| Gulmarg | The [operator’s project page](https://jammukashmircablecar.com/projects/gulmarg-gondola.html) describes two stages. Its [main page](https://www.jammukashmircablecar.com/) lists the official ticket links. | The ticket portal declined an automated request. Check ticket type, stage and date directly. |
+| Auli | [Chamoli district](https://chamoli.gov.in/tourist-place/auli/) describes the destination. [GMVN’s 2026 archive](https://www.gmvnonline.com/policies/terms) lists tourist return travel for access to Nanda Devi Eco Huts and Cloud End. The ropeway from Joshimath is ₹1,000 and the chairlift from Auli is ₹500 in that archive. | Historical accommodation access only. No confirmed current fare, ski pass or operating status. |
+| Solang Valley | [Kullu district](https://hpkullu.nic.in/places-of-interest/) places the valley near Manali. The [public works record](https://hppwd.hp.gov.in/sites/default/files/Newsolang%20ropeway%20inspection%20%281%29.pdf) identifies the ropeway. | No dated operator tariff verified. |
+
+Recheck the sources before publication. Only list a current ski pass with a dated operator tariff for the relevant season, lift, ticket type and rider category. Keep current prices and operating status unknown until independently verified.

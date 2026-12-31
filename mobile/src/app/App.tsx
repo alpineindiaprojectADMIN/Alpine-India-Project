@@ -1,13 +1,14 @@
 import { useEffect, useState } from "react";
 import { AppState, BackHandler, Image, Platform, Pressable, RefreshControl, ScrollView, StatusBar, View } from "react-native";
 import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
-import { Compass, Map as MapIcon, MountainSnow, Phone } from "lucide-react-native";
+import { CircleUserRound, Compass, Map as MapIcon, MountainSnow, Phone } from "lucide-react-native";
 import { useFonts } from "expo-font";
 import { useNetworkState } from "expo-network";
 import { BetaCounts } from "./BetaCounts";
 import { choice, setChoice, signal, watchMetrics } from "../data/metrics";
 import { Today } from "../features/today/Today";
 import { AreaMap } from "../features/map/AreaMap";
+import { Profile } from "../features/profile/Profile";
 import { Explore } from "../features/explore/Explore";
 import { device, unsubscribe } from "../data/push";
 import { usePull } from "./usePull";
@@ -21,6 +22,7 @@ const tabs = [
   ["Forecast", MountainSnow],
   ["Map", MapIcon],
   ["Resorts", Compass],
+  ["Profile", CircleUserRound],
 ] as const;
 type Tab = (typeof tabs)[number][0];
 
@@ -180,6 +182,10 @@ function Companion() {
             />
           )}
           {tab === "Map" && <AreaMap key={id} id={id} report={forecast.report} upper={forecast.upper} />}
+          {tab === "Profile" && (
+            <Profile prefs={prefs} now={now} choose={choose}
+              save={rider => update({ ...prefs, rider })} />
+          )}
           {tab === "Resorts" && (
             <>
               <Explore available={forecast.available} prefs={prefs} choose={choose} toggle={toggle} />
@@ -199,7 +205,7 @@ function Companion() {
               )}
               {settings}
               {clear && (
-                <T>Remove favourites, weather settings, saved forecasts, the selected resort, phone alerts, beta count settings and any local notes from the older demo?</T>
+                <T>Remove your rider profile, favourites, weather settings, saved forecasts, the selected resort, phone alerts, beta count settings and any local notes from the older demo?</T>
               )}
               <Button
                 label={clear ? "Confirm clear" : "Clear local data"}

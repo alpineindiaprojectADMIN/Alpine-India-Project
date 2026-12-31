@@ -1,28 +1,35 @@
 import { useState } from "react";
 import { Platform, Share, Text, View } from "react-native";
 import { signal } from "../../data/metrics";
-import { Users } from "lucide-react-native";
+import { Hand, Users } from "lucide-react-native";
 import { resorts, type ResortID } from "../../data/resorts";
 import { dateLabel, indiaTime } from "../../data/weather";
 import { Button, Card, T, c, s } from "../../ui/kit";
 
-export function Ride({ id, now }: { id: ResortID; now: number }) {
-  const [open, setOpen] = useState(false);
+export function Ride({ id, now, snowpack = false }: { id: ResortID; now: number; snowpack?: boolean }) {
+  const [mode, setMode] = useState<"wave" | "ride" | null>(null);
+  const wave = mode === "wave";
   const [date, setDate] = useState("");
   const [manual, setManual] = useState(false);
   const [failed, setFailed] = useState(false);
   const canShare = Platform.OS !== "web" || typeof navigator.share === "function";
   const canCopy = Platform.OS === "web" && typeof navigator.clipboard?.writeText === "function";
-  const dates = Array.from({ length: 7 }, (_, i) => indiaTime(now + i * 86400000).slice(0, 10));
+  if (!mode) return (
+    <View style={snowpack ? s.wrap : undefined}>
+      {snowpack && <Button label="Wave" icon={Hand} kind="plain" onPress={() => setMode("wave")} />}
+      <Button label="Ride together" icon={Users} kind="plain" onPress={() => {
+        if (!snowpack) void signal("ride");
+        setMode("ride");
+      }} />
+    </View>
+  );
+  const dates = Array.from({ length: wave ? 1 : 7 }, (_, i) => indiaTime(now + i * 86400000).slice(0, 10));
   const choice = dates.includes(date) ? date : dates[0];
-  const invite =
-    "Ride together at " +
-    resorts[id].name +
-    " on " +
-    dateLabel(choice) +
-    " " +
-    choice.slice(0, 4) +
-    "? Reply here if you’d like to join. We can agree on a time and meeting point privately.";
+  const area = resorts[id].name;
+  const invite = wave
+    ? `👋 Anyone riding at ${area} today (${dateLabel(choice)} IST)? Wave back here!`
+    : `Ride together at ${area} on ${dateLabel(choice)} ${choice.slice(0, 4)}? ` +
+      "Reply here if you’d like to join. We can agree on a time and meeting point privately.";
   async function share() {
     try {
       setFailed(false);
@@ -37,17 +44,16 @@ export function Ride({ id, now }: { id: ResortID; now: number }) {
       setFailed((e as Error).name !== "AbortError");
     }
   }
-  if (!open) return <Button label="Ride together" icon={Users} kind="plain" onPress={() => { void signal("ride"); setOpen(true); }} />;
   return (
     <Card>
       <T heading size={20}>
-        Ride together
+        {wave ? "Wave to your Snowpack" : "Ride together"}
       </T>
       <T size={14}>
-        Choose a date in India and send an invite in your own chat. Replies stay there. AIP keeps no guest
-        list.
+        {wave ? "Share this message in a private chat. Only the resort and date are included."
+          : "Choose a date in India and send an invite in your own chat. Replies stay there. AIP keeps no guest list."}
       </T>
-      <View style={s.wrap}>
+      {!wave && <View style={s.wrap}>
         {dates.map((day) => (
           <Button
             key={day}
@@ -60,16 +66,20 @@ export function Ride({ id, now }: { id: ResortID; now: number }) {
             }}
           />
         ))}
-      </View>
+      </View>}
       <Text selectable style={{ fontSize: 16, lineHeight: 23, color: c.ink }}>
         {invite}
       </Text>
       {(canShare || canCopy) && (
-        <Button label={!canShare ? "Copy invitation" : "Share invitation"} onPress={share} />
+        <Button label={(canShare ? "Share " : "Copy ") + (wave ? "wave" : "invitation")} onPress={share} />
       )}
-      {failed && <T>Copy the invitation text above to share it manually.</T>}
+      {failed && <T>Copy the message above to share it manually.</T>}
       {manual && <T bold>Copied. Paste into a private chat.</T>}
-      <Button label="Close invitation" kind="plain" onPress={() => setOpen(false)} />
+      <Button label={wave ? "Close wave" : "Close invitation"} kind="plain" onPress={() => {
+        setMode(null);
+        setManual(false);
+        setFailed(false);
+      }} />
     </Card>
   );
 }

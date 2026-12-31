@@ -1,3 +1,4 @@
+import { ResortInfo } from "./ResortInfo";
 import { useState } from "react";
 import { Pressable, View } from "react-native";
 import { BookOpen, ChevronRight, Heart } from "lucide-react-native";
@@ -73,6 +74,8 @@ export function Explore({
             <Favourite id={id} active={prefs.favourites.includes(id)} toggle={() => toggle(id)} />
           </View>
           <Summary pair={available(id)} />
+          <View style={s.divider} />
+          <ResortInfo id={id} />
         </Card>
       ))}
       <Card>

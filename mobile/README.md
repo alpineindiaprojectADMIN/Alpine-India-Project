@@ -4,6 +4,16 @@
 
 [Development stages](docs/roadmap.md) · [Data sources](src/data/README.md) · [Device tests](tests/README.md) · [Prototype issue #49](https://github.com/alpineindiaprojectADMIN/Alpine-India-Project/issues/49)
 
+## Profile and Snowpack
+
+Open **Profile** to save a nickname, sport and home resort. The home shortcut selects a forecast. The app keeps this optional profile in device preferences. Other people using the same browser or device can read it. Use **Edit profile → Remove profile** to keep favourites and alerts, or **Resorts → Clear local data** for a full reset.
+
+In **Snowpack**, choose a resort and preview a wave for today or an invitation for another date. Only share or copy if you want to send the displayed text in your own chat. Neither action includes profile details or device coordinates. AIP has no guest list or nearby rider lookup.
+
+**How to read the app** works offline. **AIP Academy** opens the website. In **Resorts**, expand **Resort info & tickets** for a Google Maps search and [official sources and fare limits](src/data/README.md#resort-links-and-ticket-evidence).
+
+[Profile preview](docs/previews/Profile.png) · [Resort details](docs/previews/ResortInfo.png)
+
 ## Install the web beta
 
 Open [AIP Mobile](https://alpineindiaproject.com/app/) on a phone. In Safari on iPhone, tap Share and choose **Add to Home Screen**. In Chrome on Android, open the browser menu and choose **Add to Home screen** or **Install app**. Open the installed app online first. Go to Resorts and wait for **Preview ready offline** before disconnecting.
@@ -63,6 +73,7 @@ Run `npm start` inside `mobile/` for the Expo development server, or `npm run we
 | Navigation | [src/app](src/app/) | Three tabs with persistent Help, local preferences and on-demand forecasts. |
 | Forecast | [src/features/today](src/features/today/) | Review snow, sunshine and wind by date and prepare an invitation. |
 | Map | [src/features/map](src/features/map/) | Switch between an area map and a list of facilities with the same filters. |
+| Profile | [src/features/profile](src/features/profile/) | Manage a local rider profile, open the guide and preview Snowpack messages. |
 | Resorts | [src/features/explore](src/features/explore/) | Choose an area, manage favourites and try the learning question. |
 | Help | [src/features/help](src/features/help/) | Simulate help actions without placing calls. |
 | Shared controls | [src/ui](src/ui/) | Use large touch targets and readable text labels for state, time and source. |

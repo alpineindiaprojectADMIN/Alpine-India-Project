@@ -36,3 +36,7 @@ Use a clean installation for each run. Keep the device in another time zone for 
 Record the build, device class, OS version, test duration, results and limitations. Assign an owner to each unresolved failure. Use synthetic data and keep identifying logs and screenshots out of Git.
 
 Stop beta distribution if testers interpret an absent warning as an all-clear, mistake an expired lift notice for current status or believe AIP received a request for rescue.
+
+## Profile and Snowpack checks
+
+The browser suite covers profile editing, clearing, offline restart, keyboard use, layout from 320 to 1280 px and the exact share payload with a simulated share sheet. Verify the real keyboard and share sheet on both platforms with a fictional nickname. Cancel without sending. Check large text, private browsing, cold startup, scroll smoothness and the external district and operator links on a local connection. Physical device checks and in-person ticket confirmation remain open.
