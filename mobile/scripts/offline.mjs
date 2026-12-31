@@ -24,6 +24,12 @@ output(
   html.replace(
     "</head>",
     `
+    <style>
+      /* A browser handoff can scroll the outer page on an installed app.
+         Pin the shell and let only the app's scroll views move. */
+      html, body { overflow: hidden; overscroll-behavior-y: none; }
+      #root { position: fixed; inset: 0; height: auto; height: 100dvh; }
+    </style>
     <meta name="theme-color" content="#105343">
     <meta name="robots" content="noindex">
     <link rel="manifest" href="/manifest.webmanifest">
