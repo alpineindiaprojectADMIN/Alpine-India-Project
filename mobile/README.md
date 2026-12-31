@@ -6,11 +6,11 @@
 
 ## Profile and Snowpack
 
-Open **Profile** to save a nickname, sport and home resort. The home shortcut selects a forecast. The app keeps this optional profile in device preferences. Other people using the same browser or device can read it. Use **Edit profile → Remove profile** to keep favourites and alerts, or **Resorts → Clear local data** for a full reset.
+As a guest, open **Profile** to save a nickname, sport and home resort on this device. The home shortcut selects a forecast. Other people using the same browser or device can read this profile. **Edit profile → Remove profile** leaves favourites and alerts in place.
 
-The optional [Snowpack account pilot](snowpack/README.md) opens in the browser from **Profile**. Sign in or register with Google, approve connections and share a manual resort check-in with a selected friend. Keep the pilot restricted pending review.
+The [private account pilot](snowpack/README.md) connects Profile, favourites and Snowpack with one Google or verified email sign-in. Use **Continue in AIP** to stay signed in on the web app for up to seven days. Guest imports are optional. Native development previews open the account service in a browser. Keep the pilot restricted pending review.
 
-Under **Guest invitations**, choose a resort and preview a wave for today or an invitation for another date. Only share or copy if you want to send the displayed text in your own chat. Neither action includes profile details or device coordinates. Guest invitations use your chat and keep no guest list.
+Under **Private invitations**, choose a resort and preview a wave for today or an invitation for another date. Only share or copy if you want to send the displayed text in your own chat. Neither action includes profile details or device coordinates. Guest invitations use your chat and keep no guest list.
 
 **How to read the app** works offline. **AIP Academy** opens the website. In **Resorts**, expand **Resort info & tickets** for a Google Maps search and [official sources and fare limits](src/data/README.md#resort-links-and-ticket-evidence).
 
@@ -75,7 +75,7 @@ Run `npm start` inside `mobile/` for the Expo development server, or `npm run we
 | Navigation | [src/app](src/app/) | Three tabs with persistent Help, local preferences and on-demand forecasts. |
 | Forecast | [src/features/today](src/features/today/) | Review snow, sunshine and wind by date and prepare an invitation. |
 | Map | [src/features/map](src/features/map/) | Switch between an area map and a list of facilities with the same filters. |
-| Profile | [src/features/profile](src/features/profile/) | Manage a local rider profile, open the guide and preview Snowpack messages. |
+| Profile | [src/features/profile](src/features/profile/) | Manage a guest or synced profile, open the guide and use Snowpack. |
 | Resorts | [src/features/explore](src/features/explore/) | Choose an area, manage favourites and try the learning question. |
 | Help | [src/features/help](src/features/help/) | Simulate help actions without placing calls. |
 | Shared controls | [src/ui](src/ui/) | Use large touch targets and readable text labels for state, time and source. |

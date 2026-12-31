@@ -71,8 +71,8 @@
   },
   "transparency.html": {
     "checked": "2026-12-31",
-    "basis": "Owner-supplied funding disclosures and support URL, confirmed by owner. Public access limitations in docs/transparency.md. Cloudflare’s published collection practices, actual page exclusions and the opt-in mobile counters verified against the app and Worker. See docs/analytics.md. Alert settings, retention and destinations verified against the mobile client and mobile/alerts/worker.mjs. Offline maps and one-time location verified against mobile/src/features/map/. Snowpack pilot fields, consent, deletion and expiry reviewed against mobile/snowpack/ and its tests. Live sign-in and rollout require owner review.",
-    "digest": "b0adba365902bdab721cab79c3a2683ab52b8a15d95e11245b4fda9ae804fa2f"
+    "basis": "Owner-supplied funding disclosures and support URL, confirmed by owner. Public access limitations in docs/transparency.md. Cloudflare’s published collection practices, actual page exclusions and the opt-in mobile counters verified against the app and Worker. See docs/analytics.md. Alert settings, retention and destinations verified against the mobile client and mobile/alerts/worker.mjs. Offline maps and one-time location verified against mobile/src/features/map/. Snowpack pilot fields, consent, deletion and expiry reviewed against mobile/snowpack/ and its tests. Reviewed the shared web session, guest import and Firebase email handling against mobile/src/data/account.ts, mobile/snowpack/email.mjs and mobile/snowpack/README.md. Email delivery and wider rollout require owner review.",
+    "digest": "9ba35e76fb89b26bbac72c29a7cdd05afe57632b1b1d1e17a7c3f454a000b0e3"
   },
   "vision.html": {
     "checked": "2026-12-30",

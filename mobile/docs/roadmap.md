@@ -56,7 +56,7 @@ Evaluate licensed offline maps, dated webcam images [#46](https://github.com/alp
 
 ## 5 · Explore touring and community reports
 
-The [private Snowpack pilot](../snowpack/README.md) adds a Google account in a separate browser window, mutual connections, waves and optional per-friend resort check-ins. Guest invitations remain available. Verify consent, privacy, blocking, real devices and deletion with a small pilot before considering public access. Group chats, distance estimates, automatic presence and background GPS remain outside this pilot.
+The [private Snowpack pilot](../snowpack/README.md) connects a web profile and favourites to one Google or verified email login. It supports mutual connections, waves and optional check-ins per friend. Guest invitations remain available. Check email delivery, recovery, device sign-in, blocking and deletion with consenting testers before public access. Group chats, distance estimates, automatic presence and background GPS remain outside this pilot.
 
 Before adding in-app ride groups, evaluate identity, participant consent, joining and leaving, moderation, reporting and deletion. Keep the private chat option available without an account.
 

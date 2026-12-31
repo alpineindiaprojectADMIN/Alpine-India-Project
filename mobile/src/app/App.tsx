@@ -12,6 +12,8 @@ import { Profile } from "../features/profile/Profile";
 import { Explore } from "../features/explore/Explore";
 import { device, unsubscribe } from "../data/push";
 import { usePull } from "./usePull";
+import { useAccount } from "./useAccount";
+import { forgetAccount } from "../data/account";
 import { useForecast } from "./useForecast";
 import { Help } from "../features/help/Help";
 import { Button, T, c, s } from "../ui/kit";
@@ -48,7 +50,7 @@ function Companion() {
     <BetaCounts key={counts} mode={counts} change={value => setCounts(setChoice(value))} />
   );
   const [initial] = useState(restore);
-  const [prefs, setPrefs] = useState<Preferences>(initial.prefs);
+  const [guest, setPrefs] = useState<Preferences>(initial.prefs);
   const [error, setError] = useState(initial.message);
   const [cache, setCache] = useState(storage.readyLabel);
   const [tab, setTab] = useState<Tab>(() =>
@@ -73,10 +75,12 @@ function Companion() {
   }, [tab]);
   useEffect(() => storage.watchCache(setCache), []);
   const [help, setHelp] = useState(false);
-  const id = prefs.selected;
+  const id = guest.selected;
   const [now, setNow] = useState(Date.now);
   const network = useNetworkState();
   const offline = network.isConnected === false || network.isInternetReachable === false;
+  const auth=useAccount(offline);
+  const prefs:Preferences=auth.account ? {selected:id, favourites:auth.account.favourites,rider:auth.account.rider} : guest;
   const [active, setActive] = useState(AppState.currentState === "active");
   const viewing = tab === "Forecast" && !help;
   const forecast = useForecast(id, now, active && !help, offline);
@@ -126,10 +130,15 @@ function Companion() {
   }
   function choose(selected: ResortID) {
     void signal(selected);
-    update({ ...prefs, selected });
+    update({ ...guest, selected });
     setTab("Forecast");
   }
   function toggle(area: ResortID) {
+    if(auth.restoring || auth.busy)return;
+    if(auth.account){
+      void auth.run({op:prefs.favourites.includes(area)?"unpin":"pin",area});
+      return;
+    }
     const favourites = prefs.favourites.includes(area)
       ? prefs.favourites.filter((v) => v !== area)
       : [...prefs.favourites, area];
@@ -159,9 +168,9 @@ function Companion() {
             onPress={() => setHelp(!help)}
           />
         </View>
-        {error !== "" && (
+        {(error || auth.error) !== "" && (
           <View accessibilityRole="alert" style={{ padding: 12, backgroundColor: "#FBECE8" }}>
-            <T tone={c.red}>{error}</T>
+            <T tone={c.red}>{error || auth.error}</T>
           </View>
         )}
         <ScrollView
@@ -197,9 +206,15 @@ function Companion() {
             />
           )}
           {tab === "Map" && <AreaMap key={id} id={id} report={forecast.report} upper={forecast.upper} />}
-          {tab === "Profile" && (
-            <Profile prefs={prefs} now={now} choose={choose}
-              save={rider => update({ ...prefs, rider })} />
+          {tab === "Profile" && auth.restoring && <T>Checking account…</T>}
+          {tab === "Profile" && !auth.restoring && (
+            <Profile prefs={prefs} now={now} choose={choose} auth={auth} guest={guest}
+              key={auth.account?"account":"guest"}
+              save={async rider => {
+                if(auth.account)return rider ? auth.run({op:"profile",...rider}) : false;
+                update({ ...guest, rider });
+                return true;
+              }} />
           )}
           {tab === "Resorts" && (
             <>
@@ -213,16 +228,17 @@ function Companion() {
                   <T size={14}>iPhone · In Safari, tap Share, then Add to Home Screen.</T>
                   <T size={14}>Android · In Chrome, open the menu and choose Add to Home screen or Install app.</T>
                   <T size={13} tone={c.muted}>
-                    Open the app once while connected and wait for offline readiness. Maps and favourites
-                    work offline. New forecasts need a connection. Help is a simulation.
+                    Open the app once while connected and wait for offline readiness. Maps and guest favourites
+                    work offline. Account sync and new forecasts need a connection. Help is a simulation.
                   </T>
                 </View>
               )}
               {settings}
               {clear && (
-                <T>Remove your rider profile, favourites, weather settings, saved forecasts, the selected resort, phone alerts, beta count settings and any local notes from the older demo? Manage your Snowpack account separately in Profile.</T>
+                <T>Remove your rider profile, favourites, weather settings, saved forecasts, the selected resort, phone alerts, beta count settings and any local notes from the older demo? This removes the device key. A connected profile also signs out everywhere. Your online AIP account will remain.</T>
               )}
               <Button
+                disabled={auth.busy || auth.restoring}
                 label={clear ? "Confirm clear" : "Clear local data"}
                 kind="danger"
                 onPress={async () => {
@@ -237,6 +253,8 @@ function Companion() {
                       return;
                     }
                   }
+                  if(auth.account && !await auth.run({op:"logout"}))return;
+                  try {await forgetAccount();} catch {setError("Could not clear the device sign-in.");return;}
                   update(decode(null), true);
                   setClear(false);
                 }}

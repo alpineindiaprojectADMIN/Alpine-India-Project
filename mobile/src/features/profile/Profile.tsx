@@ -4,11 +4,14 @@ import { ArrowRight, LockKeyhole, MountainSnow, Pencil, Users } from "lucide-rea
 import Svg, { Path } from "react-native-svg";
 import { ids, readRider, resorts, sports, type Preferences, type ResortID, type Rider } from "../../data/resorts";
 import { Button, Card, T, c, s } from "../../ui/kit";
+import { supported, endpoint } from "../../data/account";
+import type {useAccount} from "../../app/useAccount";
 import { External } from "../../ui/External";
 import { Ride } from "../today/Ride";
 import { Guide } from "./Guide";
 
-function Editor({ initial, save, cancel }: {
+function Editor({ initial, save, cancel, online }: {
+  online: boolean;
   initial: Rider;
   save: (value?: Rider) => void;
   cancel: () => void;
@@ -19,7 +22,7 @@ function Editor({ initial, save, cancel }: {
   return (
     <Card>
       <T heading size={21}>Rider profile</T>
-      <T size={14} tone={c.muted}>Use a nickname. Anyone with this device can see it.</T>
+      <T size={14} tone={c.muted}>{online?"Your nickname is visible to your Snowpack. Sport and home resort stay private.":"Use a nickname. Anyone with this device can see it."}</T>
       <T bold size={14}>Nickname</T>
       <TextInput accessibilityLabel="Nickname" value={draft.nickname} style={s.input} maxLength={24}
         autoComplete="off" autoCorrect={false} placeholder="Up to 24 characters" placeholderTextColor={c.muted}
@@ -50,7 +53,7 @@ function Editor({ initial, save, cancel }: {
           <Button label="Save profile" disabled={!valid} onPress={() => valid && save(valid)} />
           <View style={s.wrap}>
             <Button label="Cancel" kind="plain" onPress={cancel} />
-            {!!initial.nickname && <Button label="Remove profile" kind="danger" onPress={() => setRemove(true)} />}
+            {!online && !!initial.nickname && <Button label="Remove profile" kind="danger" onPress={() => setRemove(true)} />}
           </View>
         </>
       )}
@@ -71,7 +74,8 @@ const Contours = memo(function Contours() {
   );
 });
 
-function RiderCard({ rider, edit, home }: {
+function RiderCard({ rider, edit, home, online }: {
+  online:boolean;
   rider?: Rider;
   edit: () => void;
   home: () => void;
@@ -82,7 +86,7 @@ function RiderCard({ rider, edit, home }: {
       <View style={s.spread}>
         <View style={[s.row, { flex: 1, gap: 6 }]}>
           <LockKeyhole size={14} color={c.orange} />
-          <T size={12} tone={c.white} bold>ON THIS DEVICE</T>
+          <T size={12} tone={c.white} bold>{online?"AIP ACCOUNT":"ON THIS DEVICE"}</T>
         </View>
         <MountainSnow size={26} color={c.orange} />
       </View>
@@ -106,38 +110,59 @@ function RiderCard({ rider, edit, home }: {
   );
 }
 
-export function Profile({ prefs: { rider, selected }, now, choose, save }: {
+export function Profile({ prefs: { rider, selected, favourites }, now, choose, save, auth, guest }: {
+  auth:ReturnType<typeof useAccount>;
+  guest:Preferences;
   prefs: Preferences;
   now: number;
   choose: (id: ResortID) => void;
-  save: (value?: Rider) => void;
+  save: (value?: Rider) => Promise<boolean>;
 }) {
   const [editing, setEditing] = useState(false);
+  const [copying,setCopying]=useState(false);
+  const online=!!auth.account;
+  const missing=guest.favourites.filter(pin=>!favourites.includes(pin));
   const [area, setArea] = useState(selected);
   if (editing) {
     return (
-      <Editor initial={rider ?? { nickname: "", sport: "Ski", home: selected }}
-        cancel={() => setEditing(false)} save={value => { save(value); setEditing(false); }} />
+      <Editor online={online} initial={(copying?guest.rider:rider) ?? { nickname: "", sport: "Ski", home: selected }}
+        cancel={() => setEditing(false)} save={async value => { if(await save(value))setEditing(false); }} />
     );
   }
   return (
     <>
       <T heading size={28}>Profile</T>
-      <RiderCard rider={rider} edit={() => setEditing(true)} home={() => rider && choose(rider.home)} />
+      <RiderCard online={online} rider={rider} edit={() => {setCopying(false);setEditing(true);}} home={() => rider && choose(rider.home)} />
+      {online ? (
+        <Card>
+          <View style={s.row}>
+            <Users color={c.green} size={22} />
+            <T heading size={21}>My Snowpack</T>
+          </View>
+          <T size={14} tone={c.muted}>Your AIP profile and favourites sync across devices. Only friends you choose can see a check-in.</T>
+          <Button label="Open Snowpack" disabled={auth.busy} onPress={()=>void auth.run("open")} />
+          {!rider && guest.rider && <Button label="Review guest profile to import" kind="plain" onPress={()=>{setCopying(true);setEditing(true);}} />}
+          {!!missing.length && <Button label={"Add guest favourites ("+missing.length+")"} kind="plain" disabled={auth.busy} onPress={()=>void auth.run({op:"import", favourites:missing})} />}
+          <View style={s.wrap}>
+            <Button label="Sync now" kind="plain" disabled={auth.busy} onPress={()=>void auth.run({op:"read"})}/>
+            <Button label="Sign out everywhere" kind="danger" disabled={auth.busy} onPress={()=>void auth.run({op:"logout"})} />
+          </View>
+        </Card>
+      ) : (
+        <Card>
+          <View style={s.row}>
+            <Users color={c.green} size={22} />
+            <T heading size={21}>One AIP account</T>
+          </View>
+          <T tone={c.muted} size={14}>Use Google or email and password for Profile, favourites and Snowpack. Private pilot code required.</T>
+          {supported ? <Button label="Sign in or create account" disabled={auth.busy} onPress={()=>void auth.run("connect")} /> :
+            <External label="Sign in or create account" url={endpoint} />}
+          <T size={13} tone={c.muted}>{supported?"Stay signed in for up to seven days. Guest details stay here until you choose to import them.":"Open the installed web app to sync your profile. This preview opens your account in the browser."}</T>
+        </Card>
+      )}
+      <Guide />
       <Card>
-        <View style={s.row}>
-          <Users color={c.green} size={22} />
-          <T heading size={21}>Snowpack</T>
-        </View>
-        <T tone={c.muted} size={14}>
-          Private pilot · Add friends, wave and share a resort until 6 pm IST. Hidden by default. No GPS.
-        </T>
-        <External label="Google sign-in & Snowpack account" url="https://aip-snowpack.alpine-india-project.workers.dev/" />
-        <T size={13} tone={c.muted}>
-          Sign in or sign up in your browser with a test code. Your guest profile stays on this device.
-        </T>
-        <View style={s.divider} />
-        <T bold>Guest invitations</T>
+        <T bold>Private invitations</T>
         <T tone={c.muted} size={14}>
           Preview a wave or ride invitation for your own chat.
         </T>
@@ -149,7 +174,6 @@ export function Profile({ prefs: { rider, selected }, now, choose, save }: {
         </View>
         <Ride key={area} id={area} now={now} snowpack />
       </Card>
-      <Guide />
     </>
   );
 }
