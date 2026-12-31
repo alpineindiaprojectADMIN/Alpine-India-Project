@@ -1,3 +1,4 @@
+import { instructions, mailFields } from "./email.mjs";
 import { areas, cutoff, sports, minute } from "./data.mjs";
 const escape = (value) =>
   String(value)
@@ -29,13 +30,36 @@ code{user-select:all;font-size:17px}a{display:inline-block;padding:10px 0}footer
 <a href="https://alpineindiaproject.com/transparency.html#snowpack">Privacy</a></footer>
 <script src="/account.js" defer></script></body></html>`;
 
-export const guest = (pilot) => `<section><h2>Your riding circle</h2>
-<p>Sign in or create a Snowpack account with Google. New riders start hidden. Your local profile stays on your device.</p>
-<p>Google verifies your identity. AIP keeps a coded account ID and your chosen profile, connections and temporary check-ins on Cloudflare. AIP discards your Google email and photo. Sessions last seven days. Share your resort only with friends you choose until 6 pm IST. You can delete your account here.</p>
+export const connectPage = (
+  me,
+  csrf,
+) => `<section><h2>Use this account in AIP?</h2>
+<p>${escape(me.nickname || "New rider")} · Keep this device signed in for the remaining session, up to seven days. Profile, favourites and Snowpack will use the same account. Guest details stay local unless you import them.</p>
+<form method="post" action="/"><input type="hidden" name="csrf" value="${csrf}"><button name="action" value="connect">Continue in AIP</button>
+<button name="action" value="skip" class="soft">Cancel</button></form></section>`;
+export const goBack =
+  '<section id="connected"><h2>Device signed in</h2><a href="https://alpineindiaproject.com/app/#profile">Return to Profile</a></section>';
+
+export const guest = (
+  pilot,
+  mail = false,
+) => `<section><h2>Your riding circle</h2>
+<p>One AIP account for your profile, favourites and Snowpack. New riders start hidden. Sign in or create an account with Google${mail ? " or a verified email and password" : ""}.</p>
+<p>Your chosen provider verifies your identity. AIP keeps a coded account ID and your chosen profile, favourites, device key identifier, connections and temporary check-ins on Cloudflare. AIP discards your Google email and photo. Sessions last seven days. Share your resort only with friends you choose until 6 pm IST. You can delete your account here.</p>
 <form method="post" action="/">
 ${pilot ? '<label>Private test code<input name="pilot" type="password" required autocomplete="off"></label>' : ""}
-<label><input required type="checkbox" name="consent" value="yes"> I want a Snowpack account and agree to the data use described above.</label>
-<button name="action" value="begin">Continue to Google sign-in</button></form></section>
+<label><input required type="checkbox" name="consent" value="yes"> I want an AIP account and agree to the data use described above.</label>
+<button name="action" value="begin">Continue to Google sign-in</button></form>
+${
+  mail
+    ? `<details><summary>Email and password</summary>${instructions}
+<p>Already use Google? Sign in with Google first and add an email login under Privacy &amp; account to keep your existing profile.</p>
+<form method="post" action="/">
+${pilot ? '<label>Pilot access code<input name="pilot" type="password" required autocomplete="off"></label>' : ""}
+<label><input required type="checkbox" name="consent" value="yes"> I agree to the data use described above.</label>
+${mailFields()}</form></details>`
+    : ""
+}</section>
 <a href="https://alpineindiaproject.com/app/#profile">Continue as a guest</a>`;
 
 export const signIn = (client, nonce) => `<section><h2>Sign in or sign up</h2>
@@ -46,7 +70,8 @@ export const signIn = (client, nonce) => `<section><h2>Sign in or sign up</h2>
 <input type="hidden" name="credential"></form>
 <noscript>Enable JavaScript for Google sign-in.</noscript><a href="/">Cancel</a></section>`;
 
-export const appScript = `const button=document.getElementById("google");
+export const appScript = `if(document.getElementById("connected"))location.replace("https://alpineindiaproject.com/app/#profile");
+const button=document.getElementById("google");
 if(button){
  const sdk=document.createElement("script");
  const message=document.getElementById("message");
@@ -85,7 +110,7 @@ const options = (entries, selected) =>
   ).join("");
 const areaOptions = (id) => options(areas, id);
 
-export function dashboard(me, links, now, csrf) {
+export function dashboard(me, links, now, csrf, mail = false, linked = false) {
   const form = (
     contents,
     id = "",
@@ -165,7 +190,16 @@ export function dashboard(me, links, now, csrf) {
       : `<section><h2>Create your account profile</h2>${profile}</section>`
   }
     <details><summary>Privacy & account</summary><p>Signing out ends all sessions, stops sharing and cancels your code. Delete your account to remove your profile and connections too. Your local guest profile stays on your device.</p>
+    ${
+      linked
+        ? "<p>Email sign-in is linked to this account.</p>"
+        : mail
+          ? `<details><summary>Add email sign-in</summary>${instructions}
+    <p>Create an email login, verify the email, then return here and choose Link verified email. Only link an email you control. Link within ten minutes of signing in with Google.</p>
+    ${form(mailFields(true))}</details>`
+          : ""
+    }
     ${form(button("logout", "Sign out everywhere", "soft"))}
-    ${form(`<label><input type="checkbox" required name="confirm" value="delete"> Permanently remove my Snowpack account.</label>${button("delete", "Delete account", "stop")}`)}
+    ${form(`${linked ? '<p>Confirm your linked login to also remove it from Firebase.</p><label>Email<input name="email" type="email" required autocomplete="username"></label><label>Password<input type="password" name="password" required autocomplete="current-password"></label>' : ""}<label><input type="checkbox" required name="confirm" value="delete"> Permanently remove my AIP account, favourites and Snowpack connections.</label>${button("delete", "Delete account", "stop")}`)}
     <a href="https://alpineindiaproject.com/community.html">Report a concern privately</a></details></div>`;
 }

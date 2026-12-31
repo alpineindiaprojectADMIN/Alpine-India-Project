@@ -1,3 +1,6 @@
+import { deviceRequest, confirmDevice, appOrigin, pairing } from "./device.mjs";
+import { emailAction } from "./email.mjs";
+import { connectPage, goBack } from "./views.mjs";
 import { createRemoteJWKSet, jwtVerify } from "jose";
 import {
   action,
@@ -14,6 +17,11 @@ const googleKeys = createRemoteJWKSet(
   new URL("https://www.googleapis.com/oauth2/v3/certs"),
 );
 const session = "__Host-aip";
+const clear = () => [
+  cookie(session, "", 0),
+  cookie(attempt, "", 0),
+  cookie(pairing, "", 0),
+];
 const attempt = "__Host-attempt";
 const cookie = (name, value, seconds) =>
   name +
@@ -132,7 +140,12 @@ export async function handle(req, env, now = Date.now(), keys = googleKeys) {
   if (url.protocol !== "https:" || url.search) return denied();
   if (req.method === "GET" && url.pathname === "/account.js")
     return response(appScript, 200, [], false, true);
-  if (url.pathname !== "/" || !["GET", "POST"].includes(req.method))
+  const devicePath = ["/connect", "/open", "/device"].includes(url.pathname);
+  if (
+    devicePath
+      ? req.method !== "POST"
+      : url.pathname !== "/" || !["GET", "POST"].includes(req.method)
+  )
     return denied();
   const pilot = env.ACCESS === "pilot";
   if (
@@ -141,28 +154,43 @@ export async function handle(req, env, now = Date.now(), keys = googleKeys) {
     (pilot ? !env.PILOT_CODE : env.ACCESS !== "open")
   )
     return offline();
-  const raw = getCookie(req, session);
+  const raw = !devicePath && getCookie(req, session);
   const me =
     isToken(raw) &&
     (await env.DB.prepare(
-      `SELECT r.id,r.nickname,r.sport,r.home,r.until_ms
+      `SELECT r.id,r.nickname,r.sport,r.home,r.until_ms,s.expires
     FROM sessions s JOIN riders r ON r.id=s.rider WHERE s.digest=? AND s.expires>?`,
     )
       .bind(await digest(raw), now)
       .first());
   const csrf = me ? await digest("form:" + raw) : "";
+  const device = getCookie(req, pairing);
+  const mail = !!env.FIREBASE_KEY;
   if (req.method === "GET") {
+    if (me && device) return response(page(connectPage(me, csrf)));
+    const linked =
+      me &&
+      (await env.DB.prepare("SELECT 1 AS active FROM passwords WHERE rider=?")
+        .bind(me.id)
+        .first());
     return response(
       page(
         me
-          ? dashboard(me, await contacts(env.DB, me.id, now), now, csrf)
-          : guest(pilot),
+          ? dashboard(
+              me,
+              await contacts(env.DB, me.id, now),
+              now,
+              csrf,
+              mail,
+              !!linked,
+            )
+          : guest(pilot, mail),
       ),
     );
   }
 
   if (
-    req.headers.get("Origin") !== url.origin ||
+    req.headers.get("Origin") !== (devicePath ? appOrigin : url.origin) ||
     !req.headers
       .get("Content-Type")
       ?.startsWith("application/x-www-form-urlencoded") ||
@@ -186,7 +214,50 @@ export async function handle(req, env, now = Date.now(), keys = googleKeys) {
   const form = new URLSearchParams(
     new TextDecoder().decode(bytes.subarray(0, length)),
   );
+  if (devicePath)
+    return deviceRequest(req, env.DB, form, now, cookie, response);
   const op = form.get("action");
+  if (me && form.get("csrf") !== csrf) return denied();
+  if (me && (op === "connect" || op === "skip")) {
+    if (op === "connect") {
+      if (!device || !(await confirmDevice(env.DB, device, raw, now)))
+        return denied();
+      return response(page(goBack), 200, [cookie(pairing, "", 0)]);
+    }
+    return response("", 303, [cookie(pairing, "", 0)]);
+  }
+  if (
+    mail &&
+    (["register", "reset", "resend"].includes(op) ||
+      (me ? op === "link" : op === "login"))
+  ) {
+    if (
+      !me &&
+      (form.get("consent") !== "yes" ||
+        (pilot && form.get("pilot") !== env.PILOT_CODE))
+    )
+      return denied();
+    const result = await emailAction(env, form, me, now);
+    if (result.linked) return response("", 303);
+    if (!result.id)
+      return response(
+        page(
+          '<section><p role="status">' +
+            result.message +
+            '</p><a href="/">Back to AIP account</a></section>',
+        ),
+      );
+    const secret = random();
+    await env.DB.prepare(
+      "INSERT INTO sessions(digest,rider,expires) VALUES(?,?,?)",
+    )
+      .bind(await digest(secret), result.id, now + 7 * day)
+      .run();
+    return response("", 303, [
+      cookie(session, secret, 604800),
+      cookie(attempt, "", 0),
+    ]);
+  }
   if (op === "begin" && !me) {
     if (
       form.get("consent") !== "yes" ||
@@ -208,14 +279,25 @@ export async function handle(req, env, now = Date.now(), keys = googleKeys) {
   }
   if (op === "google" && !me) return authenticate(req, env, form, now, keys);
   if (!me || form.get("csrf") !== csrf) return denied();
+  if (
+    op === "delete" &&
+    (await env.DB.prepare("SELECT 1 FROM passwords WHERE rider=?")
+      .bind(me.id)
+      .first())
+  ) {
+    if (!mail || !(await emailAction(env, form, me, now)).remove)
+      return error(
+        400,
+        "Confirm the linked email and password to delete your account.",
+      );
+  }
   const outcome = await action(env.DB, me, form, now);
   if (!outcome)
     return error(
       400,
       "No change made. Check the details or refresh to see the current options.",
     );
-  if (outcome === "signed-out")
-    return response("", 303, [cookie(session, "", 0), cookie(attempt, "", 0)]);
+  if (outcome === "signed-out") return response("", 303, clear());
   if (outcome.code)
     return response(
       page(`<section><h2>One-time invitation</h2>

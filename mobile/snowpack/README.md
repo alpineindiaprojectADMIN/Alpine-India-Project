@@ -1,6 +1,11 @@
 # Snowpack private pilot
 
-In **Profile**, open **Google sign-in & Snowpack account**. The system browser opens the [account service](https://aip-snowpack.alpine-india-project.workers.dev/). Sign in with Google to create or reopen an account, then choose a nickname, sport and home resort. Anyone can continue using AIP as a guest. The existing local profile, weather alerts and usage preferences stay separate.
+In the [web app](https://alpineindiaproject.com/app/#profile), choose **Profile → Sign in or create account**. Enter the private pilot code, review the data use and choose Google or email. For a new email login, verify the address from your inbox and return to sign in. Choose **Continue in AIP** on a trusted device. **Open Snowpack** uses that same account.
+
+- **Already use Google?** Keep using the same Google account. To add a password, open **Snowpack → Privacy & account → Add email sign-in**. Create an email login and verify it, then choose **Link verified email** there within ten minutes of signing in with Google. Sign in with Google again if needed. Signing in separately with email first creates a different rider. Matching email addresses never combine accounts.
+- **Started with email?** Continue with that method. Use **Reset password** with your email. After changing it, sign in with email again to end older sessions. You can also sign out everywhere directly.
+- **Guest mode** works without signing in. Review and save a guest profile into an empty account or add missing favourites explicitly. The originals remain on the device. Alerts, usage choices and the last selected resort stay local. Sync needs a connection.
+- **Shared device?** Use **Sign out everywhere** while online before leaving. Clearing device storage alone cannot end other sessions. The app and your browser may have separate storage. If the browser returns to a different window, reopen the original app and refresh.
 
 ## Ride with a friend
 
@@ -15,21 +20,26 @@ In **Profile**, open **Google sign-in & Snowpack account**. The system browser o
 
 ```mermaid
 flowchart LR
-    A[Profile] -->|Open browser| B[Snowpack Worker]
-    B -->|After consent| C[Google sign-in]
-    C -->|Signed identity| B
-    B --> D[(Private D1)]
+    A[Profile and favourites] <-->|Signed requests| B[AIP account service]
+    B <-->|Google sign-in| C[Google]
+    B <-->|Email sign-in| F[Firebase Auth]
+    B --> D[(Private Snowpack D1)]
 ```
 
-The Worker serves a small account page. No Google SDK or account credentials enter the mobile export. The sign-in page loads Google Identity Services only after consent and the private access check. The server validates the token with jose and Google's public keys. It checks issuer, client ID, signature, age, expiry and a server-issued browser challenge. It derives a stable identifier from the Google subject and discards the token and Google profile fields. Treat that identifier as personal data. The server stores a digest of the session credential. The browser uses a seven-day Secure, HttpOnly, host-only cookie. Account writes require a matching origin and a session-bound form value. Browser responses prohibit storage, embedding and geolocation. Cloudflare processes network requests.
+The Worker serves a small account page. The static app contains no provider credentials. The sign-in page loads Google Identity Services only after consent and the private access check. The server validates the token with jose and Google's public keys. It checks issuer, client ID, signature, age, expiry and a server-issued browser challenge. It derives a stable identifier from the Google subject and discards the token and Google profile fields. Treat that identifier as personal data. The server stores a digest of the session credential. The browser uses a seven-day Secure, HttpOnly, host-only cookie. Account writes require a matching origin and a session-bound form value. Browser responses prohibit storage, embedding and geolocation. Cloudflare processes network requests.
 
-D1 stores account preferences, connections, blocks and temporary signals. Scheduled cleanup runs every 15 minutes. Expired records are filtered on reads even if cleanup is late. Sign out everywhere to invalidate sessions, cancel outstanding codes and withdraw outgoing signals. Account deletion removes active records and related connections through cascading foreign keys. Cloudflare recovery copies may remain for the provider's recovery window. Clearing guest data has no effect on the online account.
+The installed web app uses IndexedDB to retain a non-exportable signing key. A top-level form opens the account service. After approval, D1 associates the public key thumbprint with the existing session. Signed requests are bound to the AIP origin, endpoint and operation. A short lifetime and single-use request IDs limit replay. Opening Snowpack restores the browser cookie without extending the session. The app never receives a provider token. The whole website shares the app origin. Review all scripts on that origin before widening access. Expo previews open the account service separately.
+
+For email, the Worker passes credentials to [Firebase Authentication](https://firebase.google.com/docs/auth/web/password-auth). The Worker checks verification through the provider before creating or linking a rider. D1 stores a digest of the provider identifier and a password change marker. The first verified email login after a reset revokes older sessions and outgoing signals. A reset request alone leaves sessions active. Deleting an email-linked account requires its password and removes the Firebase login before the D1 rider. Review incomplete registrations and failed deletions privately, as a Firebase account can exist without a D1 rider.
+
+D1 stores favourites, account preferences, connections, blocks and temporary signals. Scheduled cleanup runs every 15 minutes. Expired records are filtered on reads even if cleanup is late. Sign out everywhere to invalidate sessions, cancel outstanding codes and withdraw outgoing signals. Account deletion removes active records and related connections through cascading foreign keys. Cloudflare recovery copies may remain for the provider's recovery window. Clearing local data removes the key and signs out a connected profile without deleting the account.
 
 ## Maintainer checklist
 
 - Use the pinned mobile packages. Run the mobile unit and browser suites, then the repository quality checks. The tests use generated local identities and an in-memory SQLite database.
 - Use a private copy of [wrangler.jsonc](wrangler.jsonc) with a dedicated D1 database. Apply the exported schema in [data.mjs](data.mjs) before deployment. Do not reuse analytics or push storage. Keep invocation logs and preview URLs disabled. Monitor free allowances before increasing the pilot size.
 - In [Google Auth Platform](https://console.cloud.google.com/auth/clients), use External, Testing and a Web application client. The sole JavaScript origin for this deployment is `https://aip-snowpack.alpine-india-project.workers.dev`. The JavaScript callback needs no redirect URI or OAuth client secret. See [Google setup](https://developers.google.com/identity/gsi/web/guides/get-google-api-clientid), [token verification](https://developers.google.com/identity/gsi/web/guides/verify-google-id-token) and [audience exceptions](https://support.google.com/cloud/answer/15549945).
+- On the existing Firebase Spark project, enable Email/Password only and keep billing off. Set FIREBASE_KEY as a Worker secret from the matching Firebase web app. Without it, the service hides email sign-in. Never include keys, credentials or provider responses in logs. Check [email limits](https://firebase.google.com/docs/auth/limits) before inviting testers.
 - Configure GOOGLE_CLIENT_ID and a strong private PILOT_CODE outside Git. Keep ACCESS set to pilot. Missing configuration fails closed. Pilot codes grant access to sign-in only. Never post a code or a real account screenshot in GitHub. Rotating the code does not end existing sessions.
 - Review real Google sign-in and sign-out, deletion, blocking, privacy text, large type and the browser return link on Android and iPhone with consenting testers. Test both matching and different resorts. Verify stale screens after withdrawal and expiry. Recheck the [free D1 limits](https://developers.cloudflare.com/d1/platform/pricing/).
 - Before wider access, require separate owner approval, abuse and privacy review, operational rate limits, support for reports, age and consent review, and testing under load. To pause access set ACCESS to closed. Preserve cleanup and a private deletion path. Never use check-ins to establish safety or rescue coverage.

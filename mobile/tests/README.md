@@ -40,3 +40,5 @@ Stop beta distribution if testers interpret an absent warning as an all-clear, m
 ## Profile and Snowpack checks
 
 The browser suite covers profile editing, clearing, offline restart, keyboard use, layout from 320 to 1280 px and the exact share payload with a simulated share sheet. Verify the real keyboard and share sheet on both platforms with a fictional nickname. Cancel without sending. Check large text, private browsing, cold startup, scroll smoothness and the external district and operator links on a local connection. Physical device checks and in-person ticket confirmation remain open.
+
+The account tests use generated identities, simulated Firebase responses and a temporary local database. Check consent, verification, explicit linking, replay rejection, session expiry, guest imports, reopening Snowpack and sign-out across devices. Before widening the pilot, test real email delivery, reset links, deletion and device return on installed Safari and Chrome web apps. Make sure a cancelled or expired sign-in leaves guest data unchanged. Use consenting testers and keep credentials out of test output.

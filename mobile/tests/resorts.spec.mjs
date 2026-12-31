@@ -330,7 +330,7 @@ test("Account entry is isolated from guest data and back links restore Profile",
   await page.goto("/#profile");
   await expect(page.getByRole("tab", { name: "Profile" })).toHaveAttribute("aria-selected", "true");
   await page.evaluate(() => { window.open = url => window.destination = url; });
-  await button(page, "Google sign-in & Snowpack account").click();
+  await button(page, "Sign in or create account").click();
   expect(await page.evaluate(() => window.destination)).toBe("https://aip-snowpack.alpine-india-project.workers.dev/");
   await tab(page, "Forecast");
   await expect(button(page, "Load Gulmarg forecast")).toBeVisible();

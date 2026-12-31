@@ -9,7 +9,7 @@
 
 ## Mobile planning
 
-[AIP Mobile v0.4](../mobile/README.md) has an [installable web beta](https://alpineindiaproject.com/app/) for Gulmarg, Auli and Solang Valley. It offers [optional weather alerts](../mobile/alerts/README.md), offline weather summaries, forecasts at two model elevations, daily sunshine and snow comparisons, [offline terrain and dated satellite maps](../mobile/cartography/README.md), favourites, private ride invitations and simulated Help. The web beta includes [optional usage counts](analytics.md#mobile-beta) with private reporting. The separate [Snowpack account pilot](../mobile/snowpack/README.md) is restricted to private testing. Real Google sign-in, physical devices and native store distribution still need verification.
+[AIP Mobile v0.4](../mobile/README.md) has an [installable web beta](https://alpineindiaproject.com/app/) for Gulmarg, Auli and Solang Valley. It offers [optional weather alerts](../mobile/alerts/README.md), offline weather summaries, forecasts at two model elevations, daily sunshine and snow comparisons, [offline terrain and dated satellite maps](../mobile/cartography/README.md), favourites, private ride invitations and simulated Help. The web beta includes [optional usage counts](analytics.md#mobile-beta) with private reporting. The [private account pilot](../mobile/snowpack/README.md) shares one Google or verified email login across the web app’s Profile, favourites and Snowpack. Guest mode remains available. Live email verification, password recovery, device testing and native distribution remain open.
 
 ## Follow-up checks
 

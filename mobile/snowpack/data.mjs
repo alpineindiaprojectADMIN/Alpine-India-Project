@@ -8,6 +8,17 @@ export const schema = [
     digest TEXT PRIMARY KEY, rider INTEGER NOT NULL REFERENCES riders(id) ON DELETE CASCADE,
     expires INTEGER NOT NULL
   )`,
+  `CREATE TABLE IF NOT EXISTS devices (
+    device TEXT PRIMARY KEY, session TEXT NOT NULL REFERENCES sessions(digest) ON DELETE CASCADE
+  )`,
+  `CREATE TABLE IF NOT EXISTS favourites (
+    rider INTEGER NOT NULL REFERENCES riders(id) ON DELETE CASCADE,
+    area TEXT NOT NULL CHECK(area IN ('gulmarg','auli','solang')), PRIMARY KEY(rider,area)
+  )`,
+  `CREATE TABLE IF NOT EXISTS passwords (
+    identity TEXT PRIMARY KEY, rider INTEGER UNIQUE NOT NULL REFERENCES riders(id) ON DELETE CASCADE,
+    changed TEXT NOT NULL
+  )`,
   "CREATE INDEX IF NOT EXISTS session_owner ON sessions(rider)",
   "CREATE TABLE IF NOT EXISTS used (nonce TEXT PRIMARY KEY, expires INTEGER NOT NULL)",
   `CREATE TABLE IF NOT EXISTS links (

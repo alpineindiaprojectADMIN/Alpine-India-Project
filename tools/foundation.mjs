@@ -155,9 +155,14 @@ const transparency =
         "mobile-weather",
       ],
       [
-        "Snowpack accounts",
-        "Guest profiles stay on your device. The optional Snowpack pilot opens in a separate browser page. Google verifies sign-in and sends profile details to the account service. AIP keeps a coded account identifier, your chosen nickname, sport, home resort, connections and blocks on Cloudflare. AIP discards the Google token, email and photo. Sessions use a secure cookie for seven days. Your nickname is visible to requests and friends. Share a resort manually with one accepted friend at a time. No GPS is sent. Check-ins end at 6 pm India time, waves after 30 minutes, codes after 15 minutes and pending requests after a day. Expired records are hidden and scheduled for cleanup every 15 minutes. Sign out to end all sessions and stop sharing. Use Delete account in Snowpack to remove active account data. Clearing local app data does not delete your account. Cloudflare processes network requests and may retain database recovery copies.",
+        "AIP accounts and Snowpack",
+        "Guest profiles and favourites stay on your device unless you choose to import them. In the private pilot, one sign-in covers Profile, favourites and Snowpack. Google verifies Google sign-in. AIP discards the Google token, email and photo. For email sign-in, the AIP account service forwards your email and password to Firebase. Firebase keeps your email, manages your password and sends verification and reset links. AIP keeps coded account and device identifiers, a password change timestamp for email logins, your chosen nickname, sport, home resort, favourites, connections and blocks on Cloudflare. A secure browser cookie and a device key let you stay signed in for up to seven days.",
         "snowpack",
+      ],
+      [
+        "Sharing and deleting your account",
+        "Friends and people involved in a request can see your nickname. Choose which friend can see a resort check-in. No GPS is sent. Check-ins end at 6 pm India time, waves after 30 minutes, codes after 15 minutes and pending requests after a day. Expired records are hidden and scheduled for cleanup every 15 minutes. Sign out everywhere to end sessions and stop sharing. In Snowpack, use Privacy &amp; account to delete active account data and any linked Firebase login. Clearing local app data leaves the account intact. Cloudflare processes network requests and may retain database recovery copies.",
+        "snowpack-sharing",
       ],
       [
         "Mobile beta counts",
