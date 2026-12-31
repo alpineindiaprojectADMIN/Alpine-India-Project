@@ -155,6 +155,11 @@ const transparency =
         "mobile-weather",
       ],
       [
+        "Snowpack accounts",
+        "Guest profiles stay on your device. The optional Snowpack pilot opens in a separate browser page. Google verifies sign-in and sends profile details to the account service. AIP keeps a coded account identifier, your chosen nickname, sport, home resort, connections and blocks on Cloudflare. AIP discards the Google token, email and photo. Sessions use a secure cookie for seven days. Your nickname is visible to requests and friends. Share a resort manually with one accepted friend at a time. No GPS is sent. Check-ins end at 6 pm India time, waves after 30 minutes, codes after 15 minutes and pending requests after a day. Expired records are hidden and scheduled for cleanup every 15 minutes. Sign out to end all sessions and stop sharing. Use Delete account in Snowpack to remove active account data. Clearing local app data does not delete your account. Cloudflare processes network requests and may retain database recovery copies.",
+        "snowpack",
+      ],
+      [
         "Mobile beta counts",
         "In the mobile web app, counting is off until you allow it. Cloudflare receives your connection, including your IP address. AIP stores daily totals for 90 days for app opens, first standalone launches, browser install signals, platform, version, resort selections, feature use and feedback buttons. No device ID, GPS, Help activity or invitation details are collected by these counters. Your browser stores your choice, the last active day and install markers. Turn counts off in Resorts to stop sharing and remove the markers. Earlier totals cannot be linked back to you.",
         "mobile-counts",

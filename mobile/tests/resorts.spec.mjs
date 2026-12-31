@@ -219,3 +219,119 @@ test("Switch heights, compare sunshine and carry the right forecast into the map
   await tab(page, "Resorts");
   await expect(page.getByText(/cm depth/)).toHaveCount(0);
 });
+
+test("Local rider profile, home resort, offline guide and independent removal", async ({ page, context }) => {
+  await button(page, "Favourite Gulmarg").click();
+  await tab(page, "Resorts");
+  await expect(page.getByText("Preview ready offline")).toBeVisible();
+  await tab(page, "Profile");
+  await button(page, "Create profile").click();
+  await expect(button(page, "Save profile")).toBeDisabled();
+  await page.getByRole("textbox", { name: "Nickname" }).fill("Glacier");
+  await button(page, "Snowboard").click();
+  await button(page, "Auli").click();
+  await axe(page);
+  await button(page, "Save profile").click();
+  await context.setOffline(true);
+  await page.reload();
+  await tab(page, "Profile");
+  await expect(page.getByText("Glacier", { exact: true })).toBeVisible();
+  await expect(page.getByText("Snowboard", { exact: true })).toBeVisible();
+  await button(page, "How to read the app").focus();
+  await page.keyboard.press("Enter");
+  await button(page, "Snow on the ground").click();
+  await expect(page.getByText(/82 cm on the ground and 0 cm/)).toBeVisible();
+  await axe(page);
+  await button(page, "Home · Auli forecast").click();
+  await expect(button(page, "Load Auli forecast")).toBeDisabled();
+  await tab(page, "Profile");
+  await button(page, "Edit profile").click();
+  await page.getByRole("textbox").fill("Creek");
+  await button(page, "Cancel").click();
+  await expect(page.getByText("Glacier", { exact: true })).toBeVisible();
+  await button(page, "Edit profile").click();
+  await button(page, "Remove profile").click();
+  await button(page, "Confirm removal").click();
+  await page.reload();
+  await tab(page, "Profile");
+  await expect(button(page, "Create profile")).toBeVisible();
+  await tab(page, "Resorts");
+  await expect(button(page, "Remove Gulmarg")).toBeVisible();
+});
+
+test("Snowpack shares only the preview when requested, without GPS or profile data", async ({ page }) => {
+  await page.evaluate(() => {
+    window.calls = [];
+    Object.defineProperty(navigator, "share", { value: async data => window.calls.push(data) });
+    Object.defineProperty(navigator, "geolocation", { get() { window.calls.push("GPS"); } });
+  });
+  await tab(page, "Profile");
+  await button(page, "Create profile").click();
+  await page.getByRole("textbox").fill("Glacier");
+  await button(page, "Save profile").click();
+  await button(page, "Wave").click();
+  await expect(page.getByText(/Anyone riding at Gulmarg/)).toBeVisible();
+  await button(page, "Solang Valley").click();
+  await expect(button(page, "Share wave")).toHaveCount(0);
+  await button(page, "Wave").click();
+  const wave = await page.getByText(/Anyone riding at Solang Valley today/).innerText();
+  expect(await page.evaluate(() => window.calls)).toEqual([]);
+  await button(page, "Share wave").click();
+  await button(page, "Close wave").click();
+  await button(page, "Ride together").click();
+  const invitation = await page.getByText(/Ride together at Solang Valley on/).innerText();
+  await button(page, "Share invitation").click();
+  const calls = await page.evaluate(() => window.calls);
+  expect(calls).toEqual([{ text: wave }, { text: invitation }]);
+  expect(JSON.stringify(calls)).not.toContain("Glacier");
+  await tab(page, "Resorts");
+  await button(page, "Clear local data").click();
+  await button(page, "Confirm clear").click();
+  await tab(page, "Profile");
+  await expect(button(page, "Create profile")).toBeVisible();
+});
+
+test("Profile and resort guides fit narrow screens and open only chosen links", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.evaluate(() => {
+    window.links = [];
+    window.open = url => window.links.push(url);
+  });
+  await tab(page, "Profile");
+  await expect(button(page, "AIP Academy")).toBeVisible();
+  expect(await page.evaluate(() => window.links)).toEqual([]);
+  await button(page, "AIP Academy").click();
+  for (const width of [320, 360, 390, 430, 540, 768, 1280]) {
+    await page.setViewportSize({ width, height: 812 });
+    await tab(page, "Profile");
+    await button(page, "How to read the app").click();
+    await button(page, "Updates, gaps").click();
+    const fits = () => page.evaluate(() => [...document.querySelectorAll('div')].every(
+      el => el.scrollWidth <= el.clientWidth + 1 || el.clientWidth === 0));
+    expect(await fits()).toBe(true);
+    await tab(page, "Resorts");
+    for (const name of ["Gulmarg", "Auli", "Solang Valley"]) {
+      await button(page, "Resort info & tickets · " + name).click();
+    }
+    expect(await fits()).toBe(true);
+    await expect(page.getByText(/Ski pass price and opening status unconfirmed/)).toHaveCount(3);
+    await expect(page.getByText(/2026 archive lists return travel/)).toBeVisible();
+  }
+  await axe(page);
+  for (const link of await button(page, "Google Maps").all()) await link.click();
+  const [academy, ...maps] = await page.evaluate(() => window.links);
+  expect(academy).toBe("https://alpineindiaproject.com/academy.html");
+  expect(maps.map(url => new URL(url).searchParams.get("query"))).toEqual([
+    "Gulmarg, Jammu and Kashmir, India", "Auli, Uttarakhand, India", "Solang Valley, Himachal Pradesh, India",
+  ]);
+});
+
+test("Account entry is isolated from guest data and back links restore Profile", async ({ page }) => {
+  await page.goto("/#profile");
+  await expect(page.getByRole("tab", { name: "Profile" })).toHaveAttribute("aria-selected", "true");
+  await page.evaluate(() => { window.open = url => window.destination = url; });
+  await button(page, "Google sign-in & Snowpack account").click();
+  expect(await page.evaluate(() => window.destination)).toBe("https://aip-snowpack.alpine-india-project.workers.dev/");
+  await tab(page, "Forecast");
+  await expect(button(page, "Load Gulmarg forecast")).toBeVisible();
+});

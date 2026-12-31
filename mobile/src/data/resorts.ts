@@ -36,7 +36,16 @@ export const resorts = {
 export type ResortID = keyof typeof resorts;
 export const ids = Object.keys(resorts) as ResortID[];
 export const key = "aip.resorts.v1";
-export type Preferences = { selected: ResortID; favourites: ResortID[] };
+export const sports = ["Ski", "Snowboard", "Both"] as const;
+export type Rider = { nickname: string; sport: (typeof sports)[number]; home: ResortID };
+export type Preferences = { selected: ResortID; favourites: ResortID[]; rider?: Rider };
+
+export function readRider(value: Rider | undefined): Rider | undefined {
+  if (typeof value?.nickname !== "string" || !ids.includes(value.home) || !sports.includes(value.sport)) return;
+  const nickname = value.nickname.trim();
+  if (!nickname || nickname.length > 24 || /[\p{Cc}\p{Bidi_Control}]/u.test(nickname)) return;
+  return { nickname, sport: value.sport, home: value.home };
+}
 
 export function decode(raw: string | null): Preferences {
   if (!raw) return { selected: "gulmarg", favourites: [] };
@@ -47,7 +56,8 @@ export function decode(raw: string | null): Preferences {
     !prefs.favourites.every((id: ResortID) => ids.includes(id))
   )
     throw Error("Invalid selection");
-  return { selected: prefs.selected, favourites: [...new Set<ResortID>(prefs.favourites)] };
+  const rider = readRider(prefs.rider);
+  return { selected: prefs.selected, favourites: [...new Set<ResortID>(prefs.favourites)], ...(rider && { rider }) };
 }
 
 export function satelliteURL(id: ResortID) {

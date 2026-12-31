@@ -168,3 +168,15 @@ test("Validate each altitude, shared grid cells, daily extremes and snow windows
   assert.equal(parseBoth().upper, undefined);
   assert.equal(parseBoth().resort.depth, 82);
 });
+
+test("Rider preferences preserve older favourites and discard invalid or unexpected fields", () => {
+  const previous = { selected: "gulmarg", favourites: ["solang"] };
+  const rider = { nickname: "Glacier", sport: "Both", home: "auli" };
+  const restore = value => decode(JSON.stringify({ ...previous, rider: value }));
+  assert.deepEqual(restore(undefined), previous);
+  assert.deepEqual(restore({ ...rider, nickname: " Glacier ", other: true }), { ...previous, rider });
+  for (const invalid of [null, { sport: "x" }, { home: "x" }, { nickname: " " },
+    { nickname: "a".repeat(25) }, { nickname: "a\nb" }, { nickname: 3 }]) {
+    assert.deepEqual(restore(invalid && { ...rider, ...invalid }), previous);
+  }
+});
