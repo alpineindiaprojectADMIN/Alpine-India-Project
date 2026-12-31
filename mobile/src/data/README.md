@@ -12,7 +12,7 @@
 
 Read elevation from each [forecast response](https://open-meteo.com/en/docs). It represents model terrain above sea level. Lift station elevations may differ. Grid centres can be kilometres away and both points can use the same cell, as seen at Solang Valley. The UI flags this and never interpolates across pistes. Hide an invalid or missing upper series and preserve a valid resort forecast.
 
-Manual loading, pull-to-refresh and optional foreground auto-refresh use the same fixed points. The separate [alert service](../../alerts/README.md) fetches shared forecasts for subscribers. [Open-Meteo](https://open-meteo.com/en/docs) receives both sets of coordinates and the network address of the request. Forecasts never request device location. Only the optional map button can request a one-time fix. Review the [non-commercial API terms](https://open-meteo.com/en/terms) before distribution or commercial use. Forecast data © Open-Meteo, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+Manual loading, pull-to-refresh and optional foreground auto-refresh use the same fixed points. The separate [alert service](../../alerts/README.md) fetches shared forecasts for subscribers. [Open-Meteo](https://open-meteo.com/en/docs) receives both sets of coordinates and the network address of the request. Forecasts never request device location. My location stays on the device. The private web pilot offers separate opt-in [Snowpack GPS sharing](../../snowpack/README.md#sharing-your-position). Review the [non-commercial API terms](https://open-meteo.com/en/terms) before distribution or commercial use. Forecast data © Open-Meteo, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 [Weather processing](weather.ts) checks the returned grid point, elevation, India time offset, dates, hourly continuity, units and value ranges. The request includes seven past days and eight forecast dates so the midnight reading after the seventh displayed date closes its last interval.
 
@@ -54,3 +54,17 @@ Reviewed 31 December 2026. Open **Resorts → Resort info & tickets** for each a
 | Solang Valley | [Kullu district](https://hpkullu.nic.in/places-of-interest/) places the valley near Manali. The [public works record](https://hppwd.hp.gov.in/sites/default/files/Newsolang%20ropeway%20inspection%20%281%29.pdf) identifies the ropeway. | No dated operator tariff verified. |
 
 Recheck the sources before publication. Only list a current ski pass with a dated operator tariff for the relevant season, lift, ticket type and rider category. Keep current prices and operating status unknown until independently verified.
+
+## District advisories
+
+The [Snowpack Worker](../../snowpack/advisories.mjs) checks the [NDMA Sachet national feed](https://sachet.ndma.gov.in/cap_public_website/rss/rss_india.xml) every 15 minutes. See the [authority record](https://alertingauthority.wmo.int/authorities.php?recId=331) and [integration guide](https://sachet.ndma.gov.in/docs/Integration_Guide_For_Agencies.pdf). The app requests one public list when someone opens the panel. It sends no account details or GPS.
+
+| Map | District used for matching |
+| --- | --- |
+| Gulmarg | [Baramulla](https://baramulla.nic.in/tourist-place/gulmarg/) |
+| Auli | [Chamoli](https://chamoli.gov.in/tourist-place/auli/) |
+| Solang Valley | [Kullu](https://hpkullu.nic.in/places-of-interest/) |
+
+The Worker checks up to 12 matching bulletin links, revalidates cached XML with ETags when provided and clears unused entries after three days. It accepts current public English Common Alerting Protocol records marked Actual. Matching uses district names in headlines or area descriptions. The Worker removes superseded records when it receives a matching update or cancellation. It filters expired notices and withholds snapshots at least 20 minutes old.
+
+Coverage is partial. Notices using other names, languages or only polygon boundaries may be missed. A district notice may apply only to specific elevations or places. Read the original bulletin and local instructions. AIP provides no slope rating, all-clear, live access status or official push alerts. For direct warnings, visit [Sachet](https://sachet.ndma.gov.in/).

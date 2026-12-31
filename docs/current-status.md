@@ -9,7 +9,11 @@
 
 ## Mobile planning
 
-[AIP Mobile v0.4](../mobile/README.md) has an [installable web beta](https://alpineindiaproject.com/app/) for Gulmarg, Auli and Solang Valley. It offers [optional weather alerts](../mobile/alerts/README.md), offline weather summaries, forecasts at two model elevations, daily sunshine and snow comparisons, [offline terrain and dated satellite maps](../mobile/cartography/README.md), favourites, private ride invitations and simulated Help. The web beta includes [optional usage counts](analytics.md#mobile-beta) with private reporting. The [private account pilot](../mobile/snowpack/README.md) shares one Google or verified email login across the web app’s Profile, favourites and Snowpack. Guest mode remains available. Live email verification, password recovery, device testing and native distribution remain open.
+[AIP Mobile](../mobile/README.md) has an [installable web beta](https://alpineindiaproject.com/app/) for Gulmarg, Auli and Solang Valley. It offers [optional weather alerts](../mobile/alerts/README.md), offline weather summaries, forecasts at two model elevations, daily sunshine and snow comparisons, [offline terrain and dated satellite maps](../mobile/cartography/README.md), favourites, private ride invitations and simulated Help. The web beta includes [optional usage counts](analytics.md#mobile-beta) with private reporting. The [private account pilot](../mobile/snowpack/README.md) shares one Google or verified email login across the web app’s Profile, favourites and Snowpack. Guest mode remains available. Live email verification, password recovery, device testing and native distribution remain open.
+
+### v0.8 review · 31 December 2026
+
+The proposed app update adds [district notices](../mobile/src/data/README.md#district-advisories) for the three resorts. The private Snowpack pilot adds packs, trips and optional GPS sharing with individual recipients on the web. Discovery stays inside the pilot. No new analytics events were added. Keep access restricted until safety, privacy and on-device reviews are complete. See the [test plan](../mobile/tests/README.md#district-notices-and-snowpack).
 
 ## Follow-up checks
 

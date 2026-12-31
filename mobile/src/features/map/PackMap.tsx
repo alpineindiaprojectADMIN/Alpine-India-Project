@@ -69,8 +69,17 @@ export function PackMap({
   async function refresh() {
     const index = ++sequence.current;
     try {
+      const requested = Date.now();
       const next = await gpsRequest<List>({ op: "gps-list" });
       if (index !== sequence.current || document.hidden) return;
+      // Start the server's remaining lifetime at request time. A slow
+      // connection or a slow device clock must never prolong a shared pin.
+      next.pins = next.pins
+        .map((p) => ({
+          ...p,
+          expires: requested + (p.expires - next.now),
+        }))
+        .filter((p) => p.expires > Date.now());
       set(next);
       setPins(
         next.pins.filter((p) => p.area === area && p.expires > Date.now()),

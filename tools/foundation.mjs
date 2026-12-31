@@ -146,12 +146,12 @@ const transparency =
       ]] : []),
       [
         "Resort maps and location",
-        "The mobile app includes offline terrain and dated satellite views. Use My location to request a single position from your device. AIP shows the fix on the resort map for up to a minute. AIP does not save it, send it to a server or use it for weather or analytics. Location is optional. Your device or browser may use its own location services. External maps open separately.",
+        "The mobile app includes offline terrain and dated satellite views. Use My location to request a single position from your device. AIP shows the fix on the resort map for up to a minute. This button keeps the point on your device. Sharing a point in Snowpack requires a separate choice. Your device or browser may use its own location services. External maps open separately.",
         "mobile-maps",
       ],
       [
         "Weather and phone alerts",
-        "The mobile app saves forecasts and alert choices on this device. Forecasts expire within 30 minutes. You can view an older copy for up to a day. A refresh sends two fixed resort points and your IP address to Open-Meteo. Auto-refresh is optional. Phone notifications are a separate choice. Cloudflare stores a private browser subscription, selected resort and alert settings for 90 days from your last save. Your browser’s push service delivers the messages. Use Weather alerts &amp; refresh to remove phone alerts before clearing browser data. Delivery can fail. These model estimates cannot replace official warnings.",
+        "The mobile app saves forecasts and alert choices on this device. Forecasts expire within 30 minutes. You can view an older copy for up to a day. A refresh sends two fixed resort points and your IP address to Open-Meteo. Auto-refresh is optional. Phone notifications are a separate choice. Cloudflare stores a private browser subscription, selected resort and alert settings for 90 days from your last save. Your browser’s push service delivers the messages. Use Weather alerts &amp; refresh to remove phone alerts before clearing browser data. Delivery can fail. These model estimates cannot replace official warnings. Opening Avalanche &amp; area advisories requests a shared list of district notices from AIP on Cloudflare without sending your position or account details.",
         "mobile-weather",
       ],
       [
@@ -161,8 +161,18 @@ const transparency =
       ],
       [
         "Sharing and deleting your account",
-        "Friends and people involved in a request can see your nickname. Choose which friend can see a resort check-in. No GPS is sent. Check-ins end at 6 pm India time, waves after 30 minutes, codes after 15 minutes and pending requests after a day. Expired records are hidden and scheduled for cleanup every 15 minutes. Sign out everywhere to end sessions and stop sharing. In Snowpack, use Privacy &amp; account to delete active account data and any linked Firebase login. Clearing local app data leaves the account intact. Cloudflare processes network requests and may retain database recovery copies.",
+        "Friends and people involved in a request can see your nickname. Choose which friend can see a resort check-in. This manual check-in sends no GPS. Check-ins end at 6 pm India time, waves after 30 minutes, codes after 15 minutes and pending requests after a day. Expired records are hidden and scheduled for cleanup every 15 minutes. Sign out everywhere to end sessions and stop sharing. In Snowpack, use Privacy &amp; account to delete active account data and any linked Firebase login. Clearing local app data leaves the account intact. Cloudflare processes network requests and may retain database recovery copies.",
         "snowpack-sharing",
+      ],
+      [
+        "Packs and ride plans",
+        "Packs start private. An admin can show the pack name to other riders in the pilot. Some public packs let any pilot rider join immediately. Requests show your nickname to the admin for up to a day. Members can see nicknames, trip attendance, resorts, meeting places and times. Use a public meeting place. AIP keeps pack and trip details on Cloudflare. Leave to remove your membership, trips and reservations. Admins can delete a pack. Trips expire a day after the start.",
+        "snowpack-packs",
+      ],
+      [
+        "Optional GPS sharing",
+        "Joining a pack leaves GPS off. In Map, open Snowpack map, choose people and confirm before sharing. AIP keeps your latest precise point, accuracy, time, resort and selected recipients on Cloudflare. A one-time point lasts up to 15 minutes even if you leave Map. Live sharing updates about once a minute while the map is open. Choose 15 minutes, one hour or until 6 pm India time. Leaving the map stops updates. The last live point expires within two minutes. Use Stop GPS sharing while online to remove it sooner. Recipients can copy points and may see an old point until they refresh. Expired points are scheduled for cleanup every 15 minutes. Recovery copies may remain.",
+        "snowpack-gps",
       ],
       [
         "Mobile beta counts",

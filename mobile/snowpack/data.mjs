@@ -131,11 +131,10 @@ export async function action(db, me, form, now) {
     return "signed-out";
   }
   if (op === "hide") {
-    await sql("DELETE FROM fixes WHERE rider=?", id).run();
-    await sql(
-      "UPDATE signals SET area=NULL,expires=NULL WHERE rider=?",
-      id,
-    ).run();
+    await db.batch([
+      sql("DELETE FROM fixes WHERE rider=?", id),
+      sql("UPDATE signals SET area=NULL,expires=NULL WHERE rider=?", id),
+    ]);
     return true;
   }
   if (op === "profile") {

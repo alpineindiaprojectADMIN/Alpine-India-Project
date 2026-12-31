@@ -174,6 +174,9 @@ test("Only current session can refresh the last point, stops cannot be undone by
     )),
   );
   await gps(1, "start", start);
+  await action(DB, { id: 1 }, new URLSearchParams({ action: "hide" }), now);
+  assert.equal((await gps(2, "list")).pins.length, 0);
+  assert.ok(await gps(1, "start", start));
   await action(DB, { id: 1 }, new URLSearchParams({ action: "logout" }), now);
   assert.equal(db.prepare("SELECT count(*) n FROM fixes").get().n, 0);
 });

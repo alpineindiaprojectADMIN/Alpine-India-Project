@@ -12,9 +12,30 @@ In the [web app](https://alpineindiaproject.com/app/#profile), choose **Profile 
 1. Choose **Add a friend**. Send a one-time code to one person in a private chat. Only the newest code works. It expires after 15 minutes.
 2. Your friend enters the code and sends a request. Check their nickname privately before accepting. Nicknames can repeat. Pending requests expire after 24 hours.
 3. Each accepted connection has its own controls. A wave remains visible for 30 minutes. Use **Refresh Snowpack** to check replies. There is no background notification.
-4. To check in, open **Share a resort** for that friend, select an area and confirm the named recipient. The other person sees only your manually selected resort. If you both share the same resort with each other, both screens indicate a match. No GPS, distance, precise position, tracking or navigation.
+4. To check in, open **Share a resort** for that friend, select an area and confirm the named recipient. The other person sees only your manually selected resort. If you both share the same resort with each other, both screens indicate a match. This check-in uses no GPS. Map sharing has separate controls.
 5. Stop sharing with one person or everyone. A check-in ends at 18:00 India time. The service rejects new check-ins after that cutoff until midnight. Each request reads current permissions and expiry. A page already open may show an earlier snapshot for up to five minutes. Sharing cannot recall a screenshot.
 6. Remove or block a friend under **Manage connection**. Use the [private community contact](https://alpineindiaproject.com/community.html) to report a concern. Keep identifying details and codes out of public issues.
+
+## Packs and trips
+
+**Profile → Open Snowpack → Packs & trips** opens the pilot. Use a group nickname. Private packs require a single-use invitation code valid for 15 minutes and admin approval. Public names are visible inside the pilot. An admin can enable direct joining on a public pack before other members join. Changing visibility keeps members, clears outstanding invitations and requests, and restores approval. Requests expire after 24 hours. Each pack has room for 20 riders.
+
+Members see nicknames and ride plans. Choose a public meeting point and India time within the next 90 days. Capacity includes the host. A member can leave a trip, and its host or the pack admin can cancel it. Trips expire one day after the start. Leaving or removal deletes that rider’s hosted trips and reservations. Deleting the pack removes its memberships and trips. Never put contact details, private addresses or routes in a plan.
+
+## Sharing your position
+
+On the signed-in web app, open **Map → Snowpack map**. Check the resort, select up to 19 individual friends or members and confirm the people and duration. Use only people you trust. GPS starts off. Admins cannot switch it on for members. Joining a pack or trip grants no location access.
+
+| Choice | What others can see |
+| --- | --- |
+| Once | A single point for up to 15 minutes, even after leaving Map |
+| Live | The latest point, refreshed about once a minute while the map stays open, for 15 minutes, one hour or until 18:00 IST |
+
+AIP accepts a recent fix within the map bounds with reported accuracy of 200 m or better. D1 holds one point per sender with time, accuracy, resort, expiry and individual grants. Updates replace the last point. Closing the panel, hiding the app or changing tabs ends live updates and attempts to withdraw the point. A live point becomes unavailable after two minutes without an update. All shares end by session expiry. Cleanup runs every 15 minutes. Recovery copies may persist.
+
+Use **Stop GPS sharing** on Map or **Stop all sharing** in Snowpack while online. The latter also ends resort check-ins. Removing a friendship or leaving a pack revokes access based on that link. A new member cannot inherit a grant. Recipients may copy a point or see a stale screen until they refresh. Never rely on this feature for rescue or navigation.
+
+At most 20 people can share simultaneously. The cap limits load but cannot guarantee availability within shared [Worker](https://developers.cloudflare.com/workers/platform/limits/) and [D1](https://developers.cloudflare.com/d1/platform/pricing/) allowances. Keep the free plan, watch usage and pause the pilot if necessary.
 
 ## Architecture and limits
 

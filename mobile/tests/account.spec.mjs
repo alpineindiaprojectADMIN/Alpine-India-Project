@@ -195,6 +195,20 @@ test("One device login restores Profile, favourites and Snowpack without exposin
   await button("Stop GPS sharing").click();
   await expect(button("Stop GPS sharing")).toHaveCount(0);
   expect(db.prepare("SELECT COUNT(*) n FROM fixes").get().n).toBe(0);
+  // Live mode must stop when the map is hidden, without a second tap.
+  await button("Lake · Friend · #2").click();
+  await button("1 hour").click();
+  await button("Review sharing").click();
+  await button("Confirm GPS sharing").click();
+  await expect(page.getByText(/Sharing while Map is visible/)).toBeVisible();
+  expect(db.prepare("SELECT once_only FROM fixes").get().once_only).toBe(0);
+  await page.evaluate(() =>
+    window.dispatchEvent(new PageTransitionEvent("pagehide")),
+  );
+  await expect
+    .poll(() => db.prepare("SELECT COUNT(*) n FROM fixes").get().n)
+    .toBe(0);
+  await expect(button("Snowpack map")).toBeVisible();
   await menu.getByRole("tab", { name: "Profile" }).click();
   await button("Sign out everywhere").click();
   await expect(button("Sign in or create account")).toBeVisible();
